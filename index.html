@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prisma Finance — Portal Contábil, Diagnosticador Fiscal & Reforma 2027</title>
     <meta name="description" content="Plataforma completa para escritórios de contabilidade e seus clientes: gestão de documentos, diagnosticador de notas fiscais, matriz dos 27 Estados, chat integrado e mesa de negociações da Reforma Tributária 2027.">
+    <meta name="theme-color" content="#030712">
+
+    <!-- Open Graph / Prévia profissional no WhatsApp e LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prisma Finance — Inteligência Fiscal e Reforma 2027 para Contabilidades">
+    <meta property="og:description" content="Seu escritório contrata uma vez e entrega portal de documentações, Diagnosticador de Notas (27 Estados), Chat e Mesa de Negociações CBS/IBS para toda a carteira.">
+    <meta property="og:image" content="https://raulpaivafelix.github.io/prisma-finance/assets/prisma-brasao.png">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="icon" type="image/png" href="assets/prisma-brasao.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/prisma-brasao.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/prisma-brasao.png">
@@ -50,7 +60,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(3, 7, 18, 0.85);
+            background: rgba(3, 7, 18, 0.88);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
@@ -68,34 +78,52 @@
             text-decoration: none;
             color: var(--text-main);
         }
-        .brand img {
-            width: 38px;
-            height: 38px;
-            border-radius: 9px;
-            object-fit: cover;
-        }
+        .brand img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
         .brand strong { font-size: 1.15rem; font-weight: 800; display: block; line-height: 1.1; }
         .brand small { font-size: 0.72rem; color: var(--primary); font-weight: 700; }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
+        .nav-links { display: flex; align-items: center; gap: 22px; }
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             font-weight: 600;
             transition: color 0.2s;
         }
         .nav-links a:hover { color: var(--text-main); }
 
-        .nav-actions {
-            display: flex;
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .btn-hamburger {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            cursor: pointer;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
         }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            display: none;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px 22px;
+        }
+        .mobile-drawer.open { display: block; }
+        .mobile-drawer nav { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .mobile-drawer nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-drawer-actions { display: flex; flex-direction: column; gap: 10px; }
 
         /* Buttons */
         .btn {
@@ -120,7 +148,7 @@
         .btn-whatsapp { background: var(--whatsapp); color: #052e16; }
         .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
         .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
-        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.2); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.22); }
         .btn-lg { padding: 14px 24px; font-size: 0.96rem; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
@@ -130,12 +158,7 @@
             background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
                         radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.14), transparent 45%);
         }
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 44px;
-            align-items: center;
-        }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
         .eyebrow {
             display: inline-flex;
             align-items: center;
@@ -157,29 +180,12 @@
             margin-bottom: 18px;
         }
         .hero h1 span { color: var(--primary); }
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.04rem;
-            margin-bottom: 28px;
-            max-width: 600px;
-        }
-        .hero-ctas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-        .hero-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 26px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border);
-        }
-        .hero-stat strong { display: block; font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
+        .hero-desc { color: var(--text-muted); font-size: 1.04rem; margin-bottom: 28px; max-width: 600px; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+        .hero-stats { display: flex; flex-wrap: wrap; gap: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+        .hero-stat strong { display: block; font-size: 1.25rem; font-weight: 800; }
         .hero-stat span { font-size: 0.8rem; color: var(--text-muted); }
 
-        /* Hero Preview Panel */
         .preview-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -195,7 +201,6 @@
             margin-bottom: 16px;
             border-bottom: 1px solid var(--border);
         }
-        .preview-head strong { font-size: 0.95rem; }
         .pill {
             display: inline-block;
             padding: 3px 9px;
@@ -216,31 +221,17 @@
             margin-bottom: 12px;
         }
         .preview-row:last-child { margin-bottom: 0; }
-        .preview-row-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
+        .preview-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
         .preview-row strong { font-size: 0.9rem; }
         .preview-row p { font-size: 0.82rem; color: var(--text-muted); }
 
         /* Sections */
         .section { padding: 72px 0; border-top: 1px solid var(--border); }
-        .section-head {
-            text-align: center;
-            max-width: 740px;
-            margin: 0 auto 38px;
-        }
-        .section-head h2 {
-            font-size: clamp(1.6rem, 3vw, 2.3rem);
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
+        .section-head { text-align: center; max-width: 740px; margin: 0 auto 38px; }
+        .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 12px; }
         .section-head p { color: var(--text-muted); font-size: 0.98rem; }
 
-        /* Grids */
+        /* Grids & Cards */
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
         .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
@@ -252,10 +243,7 @@
             padding: 26px;
             transition: border-color 0.2s, transform 0.2s;
         }
-        .feature-card:hover {
-            border-color: rgba(16, 185, 129, 0.4);
-            transform: translateY(-2px);
-        }
+        .feature-card:hover { border-color: rgba(16, 185, 129, 0.45); transform: translateY(-2px); }
         .feature-icon {
             width: 46px;
             height: 46px;
@@ -274,14 +262,8 @@
         .check-list li { font-size: 0.84rem; color: #d1d5db; display: flex; gap: 8px; align-items: flex-start; }
         .check-list li::before { content: "✓"; color: var(--primary); font-weight: 800; flex-shrink: 0; }
 
-        /* Steps */
         .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-        .step-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-        }
+        .step-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
         .step-num {
             display: inline-flex;
             align-items: center;
@@ -298,7 +280,6 @@
         .step-card h3 { font-size: 1rem; margin-bottom: 6px; }
         .step-card p { font-size: 0.86rem; color: var(--text-muted); }
 
-        /* Two Portals Comparison */
         .portal-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -311,7 +292,7 @@
         .portal-card.firm { border-top: 3px solid var(--accent); }
         .portal-card.client { border-top: 3px solid var(--primary); }
 
-        /* Interactive Live Demo */
+        /* Demo */
         .demo-box {
             background: var(--bg-surface);
             border: 1px solid rgba(16, 185, 129, 0.35);
@@ -329,11 +310,7 @@
             font-size: 0.86rem;
             cursor: pointer;
         }
-        .demo-tab-btn.active {
-            background: var(--primary-soft);
-            border-color: var(--primary);
-            color: #6ee7b7;
-        }
+        .demo-tab-btn.active { background: var(--primary-soft); border-color: var(--primary); color: #6ee7b7; }
         .demo-pane { display: none; }
         .demo-pane.active { display: block; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
@@ -349,34 +326,14 @@
             outline: none;
         }
         .field input:focus, .field select:focus { border-color: var(--primary); }
-
-        .demo-output {
-            margin-top: 18px;
-            padding: 18px;
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.28);
-            border: 1px solid var(--border);
-        }
-        .demo-metrics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 12px;
-        }
-        .demo-metric {
-            background: var(--bg-card);
-            padding: 12px;
-            border-radius: 10px;
-        }
+        .demo-output { margin-top: 18px; padding: 18px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border); }
+        .demo-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+        .demo-metric { background: var(--bg-card); padding: 12px; border-radius: 10px; }
         .demo-metric small { display: block; font-size: 0.74rem; color: var(--text-muted); }
         .demo-metric strong { display: block; font-size: 1.15rem; margin-top: 4px; }
 
-        /* Billing Cycle Toggle */
-        .billing-toggle-wrap {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 32px;
-        }
+        /* Billing Toggle & Pricing */
+        .billing-toggle-wrap { display: flex; justify-content: center; margin-bottom: 32px; }
         .billing-toggle {
             display: inline-flex;
             align-items: center;
@@ -400,24 +357,10 @@
             align-items: center;
             gap: 8px;
         }
-        .billing-btn.active {
-            background: var(--primary);
-            color: #022c22;
-        }
-        .discount-tag {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: rgba(16, 185, 129, 0.2);
-            color: #6ee7b7;
-        }
-        .billing-btn.active .discount-tag {
-            background: #022c22;
-            color: #6ee7b7;
-        }
+        .billing-btn.active { background: var(--primary); color: #022c22; }
+        .discount-tag { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .billing-btn.active .discount-tag { background: #022c22; color: #6ee7b7; }
 
-        /* Pricing Cards */
         .plan-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -430,45 +373,39 @@
             border-color: var(--primary);
             box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 18px 40px rgba(16, 185, 129, 0.1);
         }
-        .plan-capacity {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #d1d5db;
-        }
-        .plan-old-price {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            text-decoration: line-through;
-            min-height: 20px;
-            margin-top: 6px;
-        }
-        .plan-price {
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 2px 0 4px;
-            line-height: 1.1;
-        }
-        .plan-price span {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-        .plan-annual-info {
-            font-size: 0.77rem;
-            color: #93c5fd;
-            font-weight: 600;
-            min-height: 20px;
-            margin-bottom: 4px;
-        }
-        .plan-unit-note {
-            font-size: 0.77rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
+        .plan-capacity { margin-top: 12px; font-size: 0.9rem; font-weight: 700; color: #d1d5db; }
+        .plan-old-price { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; min-height: 20px; margin-top: 6px; }
+        .plan-price { font-size: 2rem; font-weight: 800; margin: 2px 0 4px; line-height: 1.1; }
+        .plan-price span { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+        .plan-annual-info { font-size: 0.77rem; color: #93c5fd; font-weight: 600; min-height: 20px; margin-bottom: 4px; }
+        .plan-unit-note { font-size: 0.77rem; color: var(--primary); font-weight: 700; margin-bottom: 12px; }
         .plan-desc { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; }
         .plan-card .btn { margin-top: auto; width: 100%; }
+
+        /* FAQ Accordion */
+        .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .faq-item summary {
+            list-style: none;
+            padding: 18px 22px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: "+"; color: var(--primary); font-size: 1.35rem; font-weight: 800; transition: transform 0.2s; }
+        .faq-item[open] summary::after { content: "−"; }
+        .faq-item[open] { border-color: rgba(16, 185, 129, 0.35); }
+        .faq-body { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
 
         /* Commercial Contact Banner */
         .contact-banner {
@@ -501,7 +438,7 @@
         }
         .phone-chip:hover { border-color: var(--primary); }
 
-        /* Floating WhatsApp Button */
+        /* Floating WhatsApp */
         .whatsapp-float {
             position: fixed;
             bottom: 22px;
@@ -522,20 +459,13 @@
         }
         .whatsapp-float:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
-        /* Footer */
         footer {
             border-top: 1px solid var(--border);
-            padding: 36px 0 84px;
+            padding: 36px 0 88px;
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
         .footer-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
         .footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
         .footer-links a:hover { color: var(--text-main); }
@@ -565,32 +495,25 @@
             padding: 30px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
         }
-        .modal-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .modal-close {
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; line-height: 1; }
+        .link-btn {
             background: none;
             border: none;
-            color: var(--text-muted);
-            font-size: 1.6rem;
+            color: #93c5fd;
+            font-size: 0.82rem;
+            font-weight: 700;
             cursor: pointer;
-            line-height: 1;
+            padding: 0;
         }
-        .msg-box {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.84rem;
-            display: none;
-        }
+        .link-btn:hover { text-decoration: underline; }
+        .msg-box { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; display: none; }
         .msg-box.error { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: #fecaca; }
         .msg-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid var(--primary); color: #a7f3d0; }
 
-        @media (max-width: 960px) {
-            .nav-links { display: none; }
+        @media (max-width: 980px) {
+            .nav-links, .nav-actions { display: none; }
+            .btn-hamburger { display: inline-flex; }
             .hero-grid { grid-template-columns: 1fr; }
             .hero { padding: 48px 0 42px; }
         }
@@ -609,16 +532,35 @@
             </a>
 
             <nav class="nav-links">
-                <a href="#recursos">O que o sistema faz</a>
-                <a href="#portais">Escritório &amp; Clientes</a>
-                <a href="#simulador">Simulador ao Vivo</a>
-                <a href="#planos">Planos &amp; Preços</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#portais">Portais</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#planos">Planos</a>
+                <a href="#faq">Dúvidas</a>
                 <a href="#contato">Contato</a>
             </nav>
 
             <div class="nav-actions">
                 <a href="admin.html" class="btn btn-outline">Portal do Escritório</a>
                 <button type="button" class="btn btn-primary" data-open-login>Entrar</button>
+            </div>
+
+            <button type="button" class="btn-hamburger" id="btn-mobile-menu" aria-label="Abrir menu">☰</button>
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <nav>
+                <a href="#recursos" data-close-drawer>O que o sistema faz</a>
+                <a href="#portais" data-close-drawer>Escritório &amp; Clientes</a>
+                <a href="#simulador" data-close-drawer>Simulador ao Vivo</a>
+                <a href="#planos" data-close-drawer>Planos &amp; Preços</a>
+                <a href="#faq" data-close-drawer>Perguntas Frequentes</a>
+                <a href="#contato" data-close-drawer>Contato Comercial</a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <button type="button" class="btn btn-primary" data-open-login data-close-drawer>Entrar no Portal</button>
+                <a href="admin.html" class="btn btn-accent">Portal do Escritório (Admin)</a>
             </div>
         </div>
     </header>
@@ -630,7 +572,7 @@
                 <div class="eyebrow">🚀 Plataforma B2B2B para Escritórios de Contabilidade</div>
                 <h1>Seu escritório contrata uma vez e entrega <span>inteligência fiscal</span> para todos os seus clientes.</h1>
                 <p class="hero-desc">
-                    Unifique o portal de documentações da carteira, o <strong>Diagnosticador de Notas Fiscais</strong> com reconhecimento automático dos <strong>27 Estados</strong>, o canal direto de atendimento e a <strong>Mesa de Negociações da Reforma Tributária 2027</strong> em um só sistema.
+                    Unifique o portal de documentações da carteira, o <strong>Diagnosticador de Notas Fiscais</strong> com reconhecimento automático dos <strong>27 Estados</strong>, o canal direto de atendimento em tempo real e a <strong>Mesa de Negociações da Reforma Tributária 2027</strong>.
                 </p>
 
                 <div class="hero-ctas">
@@ -646,11 +588,11 @@
                     </div>
                     <div class="hero-stat">
                         <strong>NF-e, NFC-e, CT-e e NFS-e</strong>
-                        <span>Leitura instantânea + cancelamentos</span>
+                        <span>Leitura instantânea + Raio-X em PDF</span>
                     </div>
                     <div class="hero-stat">
                         <strong>CBS / IBS 2027</strong>
-                        <span>Parecer oficial do contador por negociação</span>
+                        <span>Comparador A × B + Parecer oficial</span>
                     </div>
                 </div>
             </div>
@@ -658,34 +600,34 @@
             <div class="preview-card">
                 <div class="preview-head">
                     <strong>Fluxo Integrado em Tempo Real</strong>
-                    <span class="pill green">100% Web</span>
+                    <span class="pill green">100% Web + App</span>
                 </div>
                 <div class="preview-row">
                     <div class="preview-row-top">
                         <strong>🔍 Diagnosticador de Notas Fiscais</strong>
-                        <span class="pill">XML + Chave 44</span>
+                        <span class="pill">XML + PDF + Excel</span>
                     </div>
-                    <p>Classifica Entrada, Saída e Devolução, barra notas canceladas e traduz mais de 16 tributos em português claro.</p>
+                    <p>Classifica Entrada, Saída e Devolução, barra notas canceladas, gera espelho em PDF e exporta relatórios Excel (CSV).</p>
                 </div>
                 <div class="preview-row">
                     <div class="preview-row-top">
                         <strong>🗺️ Matriz Tributária dos 27 Estados</strong>
                         <span class="pill warn">ICMS / DIFAL / FCP</span>
                     </div>
-                    <p>Reconhece automaticamente origem e destino (4%, 7% ou 12% interestadual) e compara com a alíquota interna de cada Estado.</p>
+                    <p>Reconhece origem e destino (4%, 7% ou 12% interestadual) e compara automaticamente com a alíquota interna do Estado.</p>
                 </div>
                 <div class="preview-row">
                     <div class="preview-row-top">
                         <strong>⚖️ Mesa de Negociações Reforma 2027</strong>
                         <span class="pill green">Cliente ↔ Contador</span>
                     </div>
-                    <p>O empresário simula a compra antes de fechar e envia em 1 clique para receber o parecer oficial do escritório.</p>
+                    <p>O empresário compara fornecedores lado a lado e envia em 1 clique para receber o parecer oficial do escritório.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- O QUE O SISTEMA FAZ -->
+    <!-- RECURSOS -->
     <section id="recursos" class="section">
         <div class="container">
             <div class="section-head">
@@ -697,81 +639,78 @@
                 <article class="feature-card">
                     <div class="feature-icon">🏢</div>
                     <h3>Acesso Automático para Toda a Carteira</h3>
-                    <p>O escritório de contabilidade contrata o plano e todos os profissionais e empresas atendidas passam a operar dentro da plataforma.</p>
+                    <p>O escritório contrata uma única licença e todos os profissionais e empresas atendidas passam a operar dentro da plataforma.</p>
                     <ul class="check-list">
-                        <li>Equipe contábil inteira no Portal do Escritório</li>
-                        <li>Cofre isolado por CNPJ para cada cliente</li>
-                        <li>Controle granular de acessos (Master, Financeiro, Compras)</li>
+                        <li>Equipe contábil ilimitada no Portal do Escritório</li>
+                        <li>Cadastro rápido com preenchimento automático de CNPJ</li>
+                        <li>Cofre isolado por CNPJ (Master, Financeiro, Compras)</li>
                     </ul>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon blue">🔍</div>
                     <h3>Diagnosticador de Notas Fiscais (Raio-X)</h3>
-                    <p>Leitura local e imediata de XMLs com roteamento automático por CNPJ no portal do contador e visualização clara para o empresário.</p>
+                    <p>Leitura local e imediata de XMLs com roteamento automático por CNPJ no portal do contador e visualização simples para o cliente.</p>
                     <ul class="check-list">
-                        <li>NF-e (55), NFC-e (65), CT-e (57) e NFS-e</li>
-                        <li>Detecção automática de notas canceladas e denegadas</li>
+                        <li>NF-e (55), NFC-e (65), CT-e (57), NFS-e e cancelamentos</li>
                         <li>Validador de Chave de 44 dígitos (Módulo 11 SEFAZ)</li>
-                        <li>Deduplicação por hash SHA-256 (nunca duplica nota)</li>
+                        <li>Reabertura de Raio-X salvo, impressão PDF e Excel (CSV)</li>
                     </ul>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon">🗺️</div>
-                    <h3>Reconhecimento Automático dos 27 Estados</h3>
-                    <p>O sistema identifica a UF de origem e de destino pelo XML, pela chave de acesso ou pelo cadastro das empresas.</p>
+                    <h3>Reconhecimento dos 27 Estados</h3>
+                    <p>O sistema identifica UF de origem e destino pelo XML, pela chave de 44 dígitos ou pelo cadastro das empresas.</p>
                     <ul class="check-list">
-                        <li>Alíquota modal interna atualizada de todas as 27 UFs</li>
+                        <li>Alíquota modal interna atualizada das 27 UFs</li>
                         <li>Cálculo interestadual automático (4%, 7% ou 12%)</li>
-                        <li>Estimativa de DIFAL, FCP/FECOEP e transição 2026–2033</li>
-                        <li>Alerta automático de divergência tributária na nota</li>
+                        <li>DIFAL, FCP/FECOEP e transição gradual 2026–2033</li>
                     </ul>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon blue">⚖️</div>
                     <h3>Mesa de Negociações — Reforma 2027</h3>
-                    <p>Antes de fechar compra ou precificar venda, o cliente simula o custo líquido real considerando créditos de CBS e IBS.</p>
+                    <p>Antes de fechar compra ou precificar venda, o empresário compara fornecedores pelo custo líquido real com CBS e IBS.</p>
                     <ul class="check-list">
-                        <li>Compara fornecedor Simples Fechado vs. Híbrido/Real/Presumido</li>
+                        <li>Comparador Fornecedor A × Fornecedor B lado a lado</li>
                         <li>Botão "Pedir Auxílio Oficial do Escritório" em 1 clique</li>
-                        <li>Parecer formal do contador: Aprovado, Renegociar ou Não Recomendado</li>
-                        <li>Sugestão de preço-alvo registrada no histórico</li>
+                        <li>Parecer formal do contador + preço-alvo sugerido</li>
                     </ul>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon">💬</div>
-                    <h3>Central de Contato &amp; Notas Internas</h3>
-                    <p>Chega de dúvidas perdidas no WhatsApp. Cada conversa nasce organizada por CNPJ, categoria e vinculada à nota ou negociação.</p>
+                    <h3>Atendimento em Tempo Real &amp; Notas Internas</h3>
+                    <p>Cada dúvida nasce organizada por CNPJ, assunto e nota fiscal — com atualização instantânea sem precisar recarregar.</p>
                     <ul class="check-list">
-                        <li>Canal direto entre cliente e equipe contábil</li>
+                        <li>Chat em tempo real entre cliente e equipe contábil</li>
                         <li>Atalho "Tirar Dúvida" dentro de cada nota diagnosticada</li>
-                        <li>Notas internas visíveis exclusivamente para a equipe do escritório</li>
+                        <li>Notas internas visíveis apenas para a equipe do escritório</li>
                     </ul>
                 </article>
 
                 <article class="feature-card">
                     <div class="feature-icon blue">🛡️</div>
-                    <h3>Auditoria, Governança &amp; Segurança</h3>
-                    <p>Arquitetura pensada para crescer de 20 para milhares de CNPJs com rastreabilidade total e proteção de dados corporativos.</p>
+                    <h3>Segurança Multi-Tenant &amp; LGPD</h3>
+                    <p>Isolamento rigoroso de banco de dados (Row-Level Security) garantindo privacidade total entre escritórios e empresas.</p>
                     <ul class="check-list">
-                        <li>Auditoria global de lançamentos com exclusão controlada</li>
-                        <li>Separação estrita entre área do contador e área do cliente</li>
-                        <li>Pronto para Progressive Web App (ícone no celular e desktop)</li>
+                        <li>Trava de rota separando equipe contábil e clientes</li>
+                        <li>Deduplicação SHA-256 contra envio repetido de XMLs</li>
+                        <li>Ativação de conta e redefinição de senha seguras</li>
                     </ul>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- DOIS AMBIENTES -->
+    <!-- DOIS PORTAIS -->
     <section id="portais" class="section">
         <div class="container">
             <div class="section-head">
                 <h2>Dois ambientes conectados em tempo real</h2>
-                <p>Cada perfil enxerga exatamente o que precisa para trabalhar com agilidade e clareza.</p>
+                <p>Cada perfil enxerga exatamente o que precisa para trabalhar com agilidade no computador ou no celular.</p>
             </div>
 
             <div class="grid-2">
@@ -781,15 +720,15 @@
                         <h3 style="font-size:1.35rem; margin-top:10px;">Portal do Escritório (Torre de Controle)</h3>
                     </div>
                     <p style="color:var(--text-muted); font-size:0.92rem;">
-                        Acesso completo para sócios, coordenadores e analistas operarem toda a carteira em um só painel.
+                        Acesso protegido para sócios, coordenadores e analistas operarem toda a carteira em um só painel.
                     </p>
                     <ul class="check-list">
                         <li>Torre de Controle com volume auditado, impostos e pendências</li>
-                        <li>Cadastro de empresas com UF, regime tributário e gestão de logins</li>
-                        <li>Gestão da equipe de profissionais do escritório</li>
-                        <li>Diagnosticador em Lote: arraste XMLs misturados e o sistema separa por CNPJ</li>
-                        <li>Fila de pareceres da Reforma Tributária 2027 com notificação automática</li>
-                        <li>Central de chamados com alternância rápida entre clientes e notas internas</li>
+                        <li>Cadastro com Auto-CNPJ, edição de clientes e gestão de logins</li>
+                        <li>Diagnosticador em Lote com roteamento automático por CNPJ</li>
+                        <li>Filtros avançados, espelho Raio-X em PDF e exportação Excel</li>
+                        <li>Fila de pareceres da Reforma 2027 com notificação ao cliente</li>
+                        <li>Central de chamados em tempo real + notas internas da equipe</li>
                     </ul>
                     <div style="margin-top:8px;">
                         <a href="admin.html" class="btn btn-accent">Acessar Portal do Escritório →</a>
@@ -802,15 +741,15 @@
                         <h3 style="font-size:1.35rem; margin-top:10px;">Portal do Cliente (Cofre da Empresa)</h3>
                     </div>
                     <p style="color:var(--text-muted); font-size:0.92rem;">
-                        Experiência simples e transparente para o empresário, financeiro e compras acompanharem tudo do próprio CNPJ.
+                        Experiência clara e transparente para o empresário, financeiro e compras acompanharem tudo do próprio CNPJ.
                     </p>
                     <ul class="check-list">
                         <li>Visão executiva com gráficos mensais, impostos e créditos CBS/IBS</li>
-                        <li>Acompanhamento de todas as documentações e notas da empresa</li>
-                        <li>Diagnosticador individual de XML e validador de chave de 44 dígitos</li>
-                        <li>Simulador de negociações da Reforma 2027 com regras dos 27 Estados</li>
-                        <li>Envio de pedidos de auxílio e leitura dos pareceres oficiais do contador</li>
-                        <li>Chat direto com o escritório organizado por assunto</li>
+                        <li>Documentações pesquisáveis com Raio-X em PDF e Excel</li>
+                        <li>Diagnosticador de XML e validador de chave de 44 dígitos</li>
+                        <li>Comparador Fornecedor A × B com regras dos 27 Estados</li>
+                        <li>Solicitação de parecer oficial do contador em 1 clique</li>
+                        <li>Chat em tempo real direto com a equipe do escritório</li>
                     </ul>
                     <div style="margin-top:8px;">
                         <button type="button" class="btn btn-primary" data-open-login>Acessar Portal do Cliente →</button>
@@ -834,7 +773,6 @@
                     <button type="button" class="demo-tab-btn" data-demo-tab="chave">🔑 Validador de Chave SEFAZ (44 dígitos)</button>
                 </div>
 
-                <!-- PANE 1: SIMULADOR ESTADUAL -->
                 <div id="demo-pane-estados" class="demo-pane active">
                     <div class="form-grid">
                         <div class="field">
@@ -861,7 +799,6 @@
                     <div id="demo-estados-output" class="demo-output"></div>
                 </div>
 
-                <!-- PANE 2: VALIDADOR DE CHAVE 44 -->
                 <div id="demo-pane-chave" class="demo-pane">
                     <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
                         <div class="field" style="flex:1; min-width:260px;">
@@ -888,17 +825,17 @@
                 <div class="step-card">
                     <div class="step-num">1</div>
                     <h3>O Escritório ativa a plataforma</h3>
-                    <p>A contabilidade cadastra sua equipe e importa sua carteira de clientes com UF e regime tributário.</p>
+                    <p>A contabilidade cadastra sua equipe e importa sua carteira de clientes com Auto-CNPJ, UF e regime tributário.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">2</div>
                     <h3>Clientes herdam acesso imediato</h3>
-                    <p>Cada empresa recebe seus logins isolados para acompanhar documentações e notas em tempo real.</p>
+                    <p>Cada empresa recebe logins isolados para acompanhar documentações, notas e impostos em tempo real.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">3</div>
                     <h3>Notas e negociações entram no radar</h3>
-                    <p>XMLs são diagnosticados com regras estaduais e o cliente solicita auxílio antes de fechar compras na Reforma 2027.</p>
+                    <p>XMLs são diagnosticados com regras estaduais e o cliente compara fornecedores antes de fechar compras.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">4</div>
@@ -917,7 +854,6 @@
                 <p>Assinatura única para a contabilidade — equipe ilimitada e todos os clientes da faixa inclusos. Economize <strong>20%</strong> no plano anual.</p>
             </div>
 
-            <!-- SELETOR MENSAL / ANUAL -->
             <div class="billing-toggle-wrap">
                 <div class="billing-toggle" role="group" aria-label="Periodicidade de cobrança">
                     <button type="button" class="billing-btn" data-billing="mensal">Mensal</button>
@@ -926,7 +862,6 @@
             </div>
 
             <div class="grid-4">
-                <!-- PLANO ESSENCIAL (20 CNPJs) -->
                 <div class="plan-card" data-plan="essencial">
                     <span class="pill">Essencial • Entrada</span>
                     <div class="plan-capacity">Até 20 CNPJs ativos</div>
@@ -938,14 +873,13 @@
                     <ul class="check-list" style="margin-bottom:22px;">
                         <li>Equipe ilimitada do escritório</li>
                         <li>Portal do Cliente para até 20 CNPJs</li>
-                        <li>Diagnosticador Fiscal (XML + Chave 44 + 27 UFs)</li>
-                        <li>Mesa Reforma 2027 (CBS/IBS) + Chat</li>
+                        <li>Diagnosticador Fiscal (XML + PDF + 27 UFs)</li>
+                        <li>Mesa Reforma 2027 (Comparador A × B) + Chat</li>
                         <li>CNPJ adicional: R$ 11,90/mês</li>
                     </ul>
                     <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-plan-cta>Contratar Essencial</a>
                 </div>
 
-                <!-- PLANO STARTER (50 CNPJs) -->
                 <div class="plan-card" data-plan="starter">
                     <span class="pill">Starter</span>
                     <div class="plan-capacity">Até 50 CNPJs ativos</div>
@@ -957,14 +891,13 @@
                     <ul class="check-list" style="margin-bottom:22px;">
                         <li>Tudo do plano Essencial</li>
                         <li>Portal do Cliente para até 50 CNPJs</li>
-                        <li>Central de Chamados por categoria</li>
+                        <li>Exportação Excel (CSV) e filtros avançados</li>
                         <li>Histórico completo de pareceres</li>
                         <li>CNPJ adicional: R$ 9,90/mês</li>
                     </ul>
                     <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-plan-cta>Contratar Starter</a>
                 </div>
 
-                <!-- PLANO GROWTH (150 CNPJs) -->
                 <div class="plan-card featured" data-plan="growth">
                     <span class="pill green">Mais Escolhido • Growth</span>
                     <div class="plan-capacity">Até 150 CNPJs ativos</div>
@@ -977,13 +910,12 @@
                         <li>Tudo do plano Starter</li>
                         <li>Portal do Cliente para até 150 CNPJs</li>
                         <li>Diagnosticador em Lote com roteamento por CNPJ</li>
-                        <li>Notas internas da equipe no chat</li>
+                        <li>Notas internas da equipe no chat em tempo real</li>
                         <li>Suporte prioritário no WhatsApp</li>
                     </ul>
                     <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-plan-cta>Contratar Growth</a>
                 </div>
 
-                <!-- PLANO SCALE / ENTERPRISE (500 CNPJs) -->
                 <div class="plan-card" data-plan="enterprise">
                     <span class="pill">Scale / Enterprise</span>
                     <div class="plan-capacity">Até 500 CNPJs (expansível)</div>
@@ -1017,6 +949,43 @@
         </div>
     </section>
 
+    <!-- PERGUNTAS FREQUENTES (FAQ) -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Perguntas Frequentes</h2>
+                <p>Respostas diretas sobre implantação, segurança dos dados, Reforma Tributária e contratação.</p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Os meus clientes precisam pagar alguma mensalidade para usar o portal?</summary>
+                    <div class="faq-body">Não. O contrato é feito exclusivamente com o escritório de contabilidade. Todas as empresas clientes cadastradas na faixa do seu plano herdam o acesso automaticamente — e você pode inclusive usar o portal como diferencial para reajustar seus honorários consultivos.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Um cliente consegue enxergar notas, impostos ou mensagens de outro cliente?</summary>
+                    <div class="faq-body">Nunca. O banco de dados opera com isolamento rigoroso por CNPJ e escritório (Row-Level Security). Além disso, notas internas trocadas entre os analistas no chat ficam bloqueadas no próprio banco e jamais aparecem no painel do empresário.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Como o sistema acompanha as alíquotas diferentes de cada Estado?</summary>
+                    <div class="faq-body">O Prisma Finance possui uma Matriz Tributária com as 27 UFs brasileiras (alíquotas internas modais, FCP/FECOEP e regras interestaduais de 4%, 7% e 12%), além da tabela de transição da Reforma Tributária (CBS/IBS 2026–2033). Ao subir um XML ou simular uma compra, a rota estadual é reconhecida automaticamente.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>O cálculo da Reforma Tributária substitui a análise do contador?</summary>
+                    <div class="faq-body">Pelo contrário: ele valoriza o trabalho do contador. O sistema faz a conta pesada instantaneamente para o cliente e envia o cenário estruturado para a fila do escritório, onde o contador emite o parecer oficial (Aprovado, Renegociar ou Não Recomendado) com preço-alvo sugerido.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Preciso instalar algum programa no computador do escritório ou dos clientes?</summary>
+                    <div class="faq-body">Não. A plataforma roda 100% no navegador (computador, tablet e celular) e pode ser adicionada à tela inicial do celular como aplicativo (PWA).</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Posso começar em um plano menor e subir depois conforme a carteira crescer?</summary>
+                    <div class="faq-body">Sim. Você pode iniciar no plano Essencial (20 CNPJs) ou Starter (50 CNPJs) e migrar de faixa a qualquer momento sem perder nenhum histórico de notas, pareceres ou conversas.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer>
         <div class="container footer-inner">
@@ -1028,6 +997,7 @@
                 <a href="#recursos">Recursos</a>
                 <a href="#simulador">Simulador</a>
                 <a href="#planos">Planos</a>
+                <a href="#faq">Dúvidas</a>
                 <a href="admin.html">Portal do Escritório</a>
                 <a href="#" data-open-login>Portal do Cliente</a>
             </div>
@@ -1039,29 +1009,46 @@
         💬 <span>(46) 9 9140-0928</span>
     </a>
 
-    <!-- MODAL DE LOGIN UNIFICADO -->
+    <!-- MODAL DE LOGIN UNIFICADO + ESQUECI MINHA SENHA -->
     <div id="modal-login" class="modal-overlay" aria-hidden="true">
         <div class="modal-box">
             <div class="modal-head">
                 <div>
-                    <h2 style="font-size:1.3rem;">Entrar no Prisma Finance</h2>
-                    <p style="color:var(--text-muted); font-size:0.84rem;">Identificamos automaticamente se seu acesso é de Escritório ou Cliente.</p>
+                    <h2 id="login-modal-title" style="font-size:1.3rem;">Entrar no Prisma Finance</h2>
+                    <p id="login-modal-sub" style="color:var(--text-muted); font-size:0.84rem;">Identificamos automaticamente se seu acesso é de Escritório ou Cliente.</p>
                 </div>
                 <button type="button" class="modal-close" id="btn-fechar-login" aria-label="Fechar">&times;</button>
             </div>
 
+            <!-- FORMULÁRIO DE LOGIN -->
             <form id="login-form" style="margin-top:16px;">
                 <div class="field" style="margin-bottom:14px;">
                     <label for="login-email">E-mail corporativo</label>
                     <input type="email" id="login-email" required autocomplete="email" placeholder="voce@empresa.com.br">
                 </div>
-                <div class="field" style="margin-bottom:18px;">
+                <div class="field" style="margin-bottom:10px;">
                     <label for="login-password">Senha</label>
                     <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
                 </div>
+                <div style="text-align:right; margin-bottom:16px;">
+                    <button type="button" class="link-btn" id="btn-modo-recuperar">Esqueci minha senha</button>
+                </div>
                 <button type="submit" id="btn-entrar" class="btn btn-primary" style="width:100%; padding:13px;">Entrar no Sistema</button>
-                <div id="login-msg" class="msg-box"></div>
             </form>
+
+            <!-- FORMULÁRIO DE RECUPERAÇÃO DE SENHA -->
+            <form id="recovery-form" style="display:none; margin-top:16px;">
+                <div class="field" style="margin-bottom:16px;">
+                    <label for="recovery-email">E-mail cadastrado</label>
+                    <input type="email" id="recovery-email" required autocomplete="email" placeholder="voce@empresa.com.br">
+                </div>
+                <button type="submit" id="btn-enviar-recovery" class="btn btn-accent" style="width:100%; padding:13px;">Enviar Link de Redefinição</button>
+                <div style="text-align:center; margin-top:12px;">
+                    <button type="button" class="link-btn" id="btn-voltar-login">← Voltar para o login</button>
+                </div>
+            </form>
+
+            <div id="login-msg" class="msg-box"></div>
 
             <div style="text-align:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
                 <a href="admin.html" style="color:#93c5fd; font-size:0.84rem; font-weight:700; text-decoration:none;">Acesso direto ao Portal do Escritório →</a>
@@ -1081,6 +1068,16 @@
             const Matriz = window.PrismaMatrizEstados;
             const Diag = window.PrismaDiagnosticador;
             const WHATSAPP_NUM = '5546991400928';
+
+            // --- MENU MOBILE ---
+            const drawer = document.getElementById('mobile-drawer');
+            const btnMenu = document.getElementById('btn-mobile-menu');
+            if (btnMenu && drawer) {
+                btnMenu.addEventListener('click', () => drawer.classList.toggle('open'));
+                document.querySelectorAll('[data-close-drawer]').forEach((el) => {
+                    el.addEventListener('click', () => drawer.classList.remove('open'));
+                });
+            }
 
             // --- TABELA DINÂMICA DE PLANOS (MENSAL vs ANUAL 20% OFF) ---
             const PLANOS_CONFIG = {
@@ -1121,20 +1118,14 @@
                     const unitNoteEl = card.querySelector('[data-unit-note]');
                     const ctaEl = card.querySelector('[data-plan-cta]');
 
-                    if (oldPriceEl) {
-                        oldPriceEl.textContent = isAnual ? ('De ' + formatarInteiroBR(cfg.mensal) + '/mês') : '';
-                    }
-                    if (priceValEl) {
-                        priceValEl.textContent = formatarInteiroBR(precoAtual);
-                    }
+                    if (oldPriceEl) oldPriceEl.textContent = isAnual ? ('De ' + formatarInteiroBR(cfg.mensal) + '/mês') : '';
+                    if (priceValEl) priceValEl.textContent = formatarInteiroBR(precoAtual);
                     if (annualInfoEl) {
                         annualInfoEl.textContent = isAnual
                             ? (formatarInteiroBR(totalAnual) + '/ano • Economize ' + formatarInteiroBR(economiaAnual))
                             : 'Sem fidelidade • Cancele quando quiser';
                     }
-                    if (unitNoteEl) {
-                        unitNoteEl.textContent = formatarUnitarioBR(custoUnitario) + ' por CNPJ (carteira cheia)';
-                    }
+                    if (unitNoteEl) unitNoteEl.textContent = formatarUnitarioBR(custoUnitario) + ' por CNPJ (carteira cheia)';
                     if (ctaEl) {
                         const cicloLabel = isAnual
                             ? ('Anual com 20% OFF (' + formatarInteiroBR(cfg.anualMes) + '/mês)')
@@ -1151,13 +1142,38 @@
                 });
             });
 
-            // --- MODAL DE LOGIN ---
+            // --- MODAL DE LOGIN & RECUPERAÇÃO ---
             const modalLogin = document.getElementById('modal-login');
             const formLogin = document.getElementById('login-form');
+            const formRecovery = document.getElementById('recovery-form');
             const btnEntrar = document.getElementById('btn-entrar');
+            const btnRecovery = document.getElementById('btn-enviar-recovery');
             const msgBox = document.getElementById('login-msg');
 
+            function showMsg(text, isError) {
+                msgBox.textContent = text;
+                msgBox.className = 'msg-box ' + (isError ? 'error' : 'ok');
+            }
+
+            function alternarModoLogin(modoRecuperar) {
+                msgBox.className = 'msg-box';
+                if (modoRecuperar) {
+                    formLogin.style.display = 'none';
+                    formRecovery.style.display = 'block';
+                    document.getElementById('login-modal-title').textContent = 'Redefinir Senha';
+                    document.getElementById('login-modal-sub').textContent = 'Enviaremos um link seguro para você criar uma nova senha.';
+                    const emailAtual = document.getElementById('login-email').value.trim();
+                    if (emailAtual) document.getElementById('recovery-email').value = emailAtual;
+                } else {
+                    formRecovery.style.display = 'none';
+                    formLogin.style.display = 'block';
+                    document.getElementById('login-modal-title').textContent = 'Entrar no Prisma Finance';
+                    document.getElementById('login-modal-sub').textContent = 'Identificamos automaticamente se seu acesso é de Escritório ou Cliente.';
+                }
+            }
+
             function abrirLogin() {
+                alternarModoLogin(false);
                 modalLogin.classList.add('ativo');
                 modalLogin.setAttribute('aria-hidden', 'false');
                 const inputEmail = document.getElementById('login-email');
@@ -1169,11 +1185,6 @@
                 modalLogin.setAttribute('aria-hidden', 'true');
             }
 
-            function showMsg(text, isError) {
-                msgBox.textContent = text;
-                msgBox.className = 'msg-box ' + (isError ? 'error' : 'ok');
-            }
-
             document.querySelectorAll('[data-open-login]').forEach((el) => {
                 el.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -1182,6 +1193,8 @@
             });
 
             document.getElementById('btn-fechar-login').addEventListener('click', fecharLogin);
+            document.getElementById('btn-modo-recuperar').addEventListener('click', () => alternarModoLogin(true));
+            document.getElementById('btn-voltar-login').addEventListener('click', () => alternarModoLogin(false));
             modalLogin.addEventListener('click', (e) => {
                 if (e.target === modalLogin) fecharLogin();
             });
@@ -1242,10 +1255,7 @@
                 msgBox.className = 'msg-box';
 
                 try {
-                    const { data, error } = await Cfg.db.auth.signInWithPassword({
-                        email: email,
-                        password: password
-                    });
+                    const { data, error } = await Cfg.db.auth.signInWithPassword({ email: email, password: password });
                     if (error) throw error;
                     showMsg('Acesso autorizado! Carregando seu ambiente...', false);
                     await redirecionarUsuario(data.user ? data.user.email : email);
@@ -1256,7 +1266,29 @@
                 }
             });
 
-            // --- SIMULADOR INTERATIVO NA PÁGINA INICIAL ---
+            formRecovery.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('recovery-email').value.trim().toLowerCase();
+                if (!Cfg || !Cfg.db) {
+                    showMsg('Falha ao conectar com a nuvem.', true);
+                    return;
+                }
+                btnRecovery.disabled = true;
+                btnRecovery.textContent = 'Enviando link...';
+                try {
+                    const redirectUrl = Cfg.getBaseUrl() + 'ativar-conta.html';
+                    const { error } = await Cfg.db.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl });
+                    if (error) throw error;
+                    showMsg('Link de redefinição enviado! Verifique sua caixa de entrada e spam.', false);
+                } catch (err) {
+                    showMsg('Não foi possível enviar o link: ' + (err.message || 'verifique o e-mail.'), true);
+                } finally {
+                    btnRecovery.disabled = false;
+                    btnRecovery.textContent = 'Enviar Link de Redefinição';
+                }
+            });
+
+            // --- SIMULADOR INTERATIVO NA CAPA ---
             document.querySelectorAll('[data-demo-tab]').forEach((btn) => {
                 btn.addEventListener('click', (e) => {
                     const target = e.currentTarget.getAttribute('data-demo-tab');
