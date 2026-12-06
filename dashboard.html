@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal do Cliente | Prisma OS</title>
+    <meta name="theme-color" content="#030712">
     <link rel="icon" type="image/png" href="assets/prisma-brasao.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/prisma-brasao.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/prisma-brasao.png">
@@ -17,7 +18,9 @@
             --bg-surface: #111827;
             --bg-card: #1f2937;
             --primary: #10b981;
+            --primary-soft: rgba(16, 185, 129, 0.14);
             --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.14);
             --warning: #f59e0b;
             --danger: #ef4444;
             --text-main: #f9fafb;
@@ -25,32 +28,84 @@
             --border: rgba(255, 255, 255, 0.08);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; }
+        body { background: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        /* Mobile Topbar */
+        .mobile-topbar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1200;
+        }
+        .mobile-brand { display: flex; align-items: center; gap: 10px; }
+        .mobile-brand img { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; }
+        .mobile-brand strong { font-size: 0.98rem; }
+        .btn-menu-mobile {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1300;
+        }
+        .sidebar-backdrop.open { display: block; }
 
         /* Sidebar */
         .sidebar {
-            width: 270px;
+            width: 276px;
             background: var(--bg-surface);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             padding: 20px;
             flex-shrink: 0;
+            z-index: 1400;
         }
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 10px;
             padding-bottom: 18px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             border-bottom: 1px solid var(--border);
         }
-        .logo-area img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
-        .logo-area strong { font-size: 1.1rem; display: block; }
-        .logo-area small { color: var(--primary); font-size: 0.74rem; font-weight: 700; }
+        .logo-left { display: flex; align-items: center; gap: 12px; }
+        .logo-left img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
+        .logo-left strong { font-size: 1.08rem; display: block; line-height: 1.15; }
+        .logo-left small { color: var(--primary); font-size: 0.74rem; font-weight: 700; }
+        .btn-close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
 
         .menu-section {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             color: var(--text-muted);
@@ -60,22 +115,32 @@
         .menu-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
             padding: 11px 14px;
             color: var(--text-muted);
             text-decoration: none;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             cursor: pointer;
             transition: 0.2s;
             margin-bottom: 4px;
             border-left: 3px solid transparent;
         }
         .menu-item:hover, .menu-item.active {
-            background: rgba(16, 185, 129, 0.12);
+            background: var(--primary-soft);
             color: var(--primary);
             border-left-color: var(--primary);
+        }
+        .badge-unread {
+            background: var(--danger);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            display: none;
         }
 
         .company-box {
@@ -94,10 +159,10 @@
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 700;
-            background: rgba(59, 130, 246, 0.18);
+            background: var(--accent-soft);
             color: #93c5fd;
         }
-        .pill.green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+        .pill.green { background: var(--primary-soft); color: #6ee7b7; }
         .pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
         .pill.red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
         .btn-logout {
@@ -112,25 +177,26 @@
             font-size: 0.8rem;
             cursor: pointer;
         }
+        .btn-logout:hover { background: rgba(239, 68, 68, 0.12); }
 
         /* Main */
-        .main-content { flex: 1; padding: 30px 36px; overflow-y: auto; max-height: 100vh; }
+        .main-content { flex: 1; padding: 28px 34px; overflow-y: auto; max-height: 100vh; width: 100%; }
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
-        .topbar h1 { font-size: 1.7rem; font-weight: 800; }
-        .topbar p { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
+        .topbar h1 { font-size: 1.65rem; font-weight: 800; }
+        .topbar p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
 
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
 
         /* Cards & Grids */
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
         .card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -144,45 +210,99 @@
             border-radius: 14px;
             padding: 20px;
         }
-        .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
-        .kpi-value { font-size: 1.65rem; font-weight: 800; margin-top: 8px; }
-        .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+        .kpi-label { font-size: 0.81rem; color: var(--text-muted); font-weight: 600; }
+        .kpi-value { font-size: 1.6rem; font-weight: 800; margin-top: 8px; }
+        .kpi-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 6px; }
 
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
 
-        /* Forms & Buttons */
+        /* Forms & Controls */
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-        .field label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+        .field label { display: block; font-size: 0.79rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
         .field input, .field select, .field textarea {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border-radius: 9px;
             border: 1px solid var(--border);
             background: var(--bg-card);
             color: var(--text-main);
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             outline: none;
         }
         .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
+        .input-action-row { display: flex; gap: 6px; }
+        .input-action-row input { flex: 1; }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .filter-bar input, .filter-bar select {
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .filter-bar input { flex: 1; min-width: 210px; }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 10px 16px;
+            padding: 10px 15px;
             border-radius: 9px;
             border: 1px solid transparent;
             font-weight: 700;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             cursor: pointer;
             transition: 0.2s;
+            white-space: nowrap;
         }
         .btn-primary { background: var(--primary); color: #022c22; }
+        .btn-primary:hover { filter: brightness(1.06); }
         .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { filter: brightness(1.08); }
         .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
-        .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); }
+        .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Sub-tabs inside Reforma */
+        .subtab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .subtab-btn {
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .subtab-btn.active { background: var(--primary-soft); border-color: var(--primary); color: #6ee7b7; }
+        .subtab-pane { display: none; }
+        .subtab-pane.active { display: block; }
+
+        /* Comparator Cards */
+        .cmp-card {
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .cmp-card.winner {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.06);
+        }
+        .cmp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
 
         /* Dropzone */
         .dropzone {
@@ -192,6 +312,7 @@
             text-align: center;
             background: rgba(16, 185, 129, 0.05);
             cursor: pointer;
+            display: block;
             transition: 0.2s;
         }
         .dropzone:hover { background: rgba(16, 185, 129, 0.1); }
@@ -199,26 +320,58 @@
 
         /* Tables */
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        th { text-align: left; padding: 11px 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.78rem; text-transform: uppercase; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+        th { text-align: left; padding: 11px 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.76rem; text-transform: uppercase; }
         td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 
-        /* Alerts & Chat */
+        /* Alerts & Sim Results */
         .alert-box {
             padding: 12px 14px;
             border-radius: 10px;
             margin-top: 10px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             line-height: 1.45;
             background: rgba(245, 158, 11, 0.12);
             border: 1px solid rgba(245, 158, 11, 0.35);
             color: #fde68a;
         }
         .alert-box.critico { background: rgba(239, 68, 68, 0.14); border-color: var(--danger); color: #fecaca; }
-        .alert-box.info { background: rgba(59, 130, 246, 0.14); border-color: var(--accent); color: #bfdbfe; }
+        .alert-box.info { background: var(--accent-soft); border-color: var(--accent); color: #bfdbfe; }
+        .alert-box.success { background: var(--primary-soft); border-color: var(--primary); color: #a7f3d0; }
 
+        .sim-result {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+        .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+        .sim-metric { background: rgba(0, 0, 0, 0.25); padding: 12px; border-radius: 10px; }
+        .sim-metric small { display: block; color: var(--text-muted); font-size: 0.74rem; }
+        .sim-metric strong { display: block; font-size: 1.12rem; margin-top: 4px; }
+
+        /* Chat */
+        .realtime-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+        }
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
+        }
         .chat-box {
-            height: 390px;
+            height: 400px;
             overflow-y: auto;
             background: rgba(0, 0, 0, 0.25);
             border: 1px solid var(--border);
@@ -240,17 +393,35 @@
         .msg-bubble.escritorio { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border); }
         .msg-meta { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
 
-        .sim-result {
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 12px;
+        /* Modal Raio-X */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 18px;
-            margin-top: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
-        .sim-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
-        .sim-metric { background: rgba(0, 0, 0, 0.25); padding: 12px; border-radius: 10px; }
-        .sim-metric small { display: block; color: var(--text-muted); font-size: 0.75rem; }
-        .sim-metric strong { display: block; font-size: 1.15rem; margin-top: 4px; }
+        .modal-overlay.ativo { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; }
 
         /* Toast */
         .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; }
@@ -261,42 +432,73 @@
             padding: 13px 18px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.88rem;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            font-size: 0.87rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
             transform: translateX(120%);
             transition: transform 0.28s ease;
         }
         .custom-toast.show { transform: translateX(0); }
         .custom-toast.error { border-color: var(--danger); color: #fecaca; }
 
-        @media (max-width: 900px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-            .main-content { max-height: none; padding: 20px; }
+        @media (max-width: 960px) {
+            body { display: block; padding-top: 60px; }
+            .mobile-topbar { display: flex; }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                transform: translateX(-105%);
+                transition: transform 0.25s ease;
+                box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .btn-close-sidebar { display: inline-block; }
+            .main-content { max-height: none; padding: 18px 16px 34px; }
+            .topbar h1 { font-size: 1.35rem; }
+            .msg-bubble { max-width: 90%; }
         }
     </style>
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="logo-area">
+    <!-- BARRA SUPERIOR MOBILE -->
+    <div class="mobile-topbar">
+        <div class="mobile-brand">
             <img src="assets/prisma-brasao.png" alt="Prisma OS" onerror="this.style.display='none'">
-            <div>
-                <strong id="brand-firm-name">Prisma Finance</strong>
-                <small>Portal do Cliente</small>
+            <strong id="mobile-brand-name">Prisma Finance</strong>
+        </div>
+        <button type="button" class="btn-menu-mobile" id="btn-open-sidebar" aria-label="Abrir menu">☰</button>
+    </div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="app-sidebar" class="sidebar">
+        <div class="logo-area">
+            <div class="logo-left">
+                <img src="assets/prisma-brasao.png" alt="Prisma OS" onerror="this.style.display='none'">
+                <div>
+                    <strong id="brand-firm-name">Prisma Finance</strong>
+                    <small>Portal do Cliente</small>
+                </div>
             </div>
+            <button type="button" class="btn-close-sidebar" id="btn-close-sidebar" aria-label="Fechar menu">&times;</button>
         </div>
 
         <nav>
             <div class="menu-section">Acompanhamento</div>
-            <a class="menu-item active" data-tab="visao">📊 Visão Geral & Documentos</a>
-            <a class="menu-item" data-tab="diagnosticador">🔍 Diagnosticador de Notas</a>
+            <a class="menu-item active" data-tab="visao"><span>📊 Visão Geral &amp; Docs</span></a>
+            <a class="menu-item" data-tab="diagnosticador"><span>🔍 Diagnosticador Fiscal</span></a>
 
-            <div class="menu-section">Consultoria & Apoio</div>
-            <a class="menu-item" data-tab="reforma">⚖️ Negociações Reforma 2027</a>
-            <a class="menu-item" data-tab="contato">💬 Falar com o Escritório</a>
+            <div class="menu-section">Consultoria &amp; Apoio</div>
+            <a class="menu-item" data-tab="reforma"><span>⚖️ Reforma 2027</span></a>
+            <a class="menu-item" data-tab="contato">
+                <span>💬 Falar com Escritório</span>
+                <span class="badge-unread" id="badge-chat-unread">0</span>
+            </a>
 
             <div class="menu-section">Cadastro</div>
-            <a class="menu-item" data-tab="empresa">🏢 Minha Empresa (UF/Regime)</a>
+            <a class="menu-item" data-tab="empresa"><span>🏢 Minha Empresa</span></a>
         </nav>
 
         <div class="company-box">
@@ -310,14 +512,15 @@
         </div>
     </aside>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
         <header class="topbar">
             <div>
-                <h1 id="page-title">Visão Geral & Documentações</h1>
+                <h1 id="page-title">Visão Geral &amp; Documentações</h1>
                 <p id="page-subtitle">Acompanhe notas fiscais, impostos e pareceres enviados pelo seu escritório contábil.</p>
             </div>
-            <div>
-                <button type="button" class="btn btn-outline" id="btn-refresh-all">🔄 Atualizar Dados</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" id="btn-refresh-all">🔄 Atualizar</button>
             </div>
         </header>
 
@@ -354,8 +557,29 @@
             <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                     <h3>Minhas Documentações Fiscais</h3>
-                    <button type="button" class="btn btn-primary btn-sm" id="btn-atalho-diag">+ Diagnosticar Nova Nota (XML)</button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-exportar-csv-cliente">📥 Exportar Excel (CSV)</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-atalho-diag">+ Diagnosticar XML</button>
+                    </div>
                 </div>
+
+                <!-- FILTROS E BUSCA -->
+                <div class="filter-bar">
+                    <input type="text" id="filtro-busca-doc" placeholder="Buscar por chave, UF (ex: SP), data ou valor...">
+                    <select id="filtro-direcao-doc">
+                        <option value="todas">Todas as Direções</option>
+                        <option value="entrada">Entradas (Compras)</option>
+                        <option value="saida">Saídas (Vendas)</option>
+                        <option value="devolucao">Devoluções</option>
+                    </select>
+                    <select id="filtro-status-doc">
+                        <option value="todos">Todos os Status</option>
+                        <option value="autorizada">Autorizadas</option>
+                        <option value="cancelada">Canceladas</option>
+                        <option value="denegada">Denegadas</option>
+                    </select>
+                </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -365,7 +589,7 @@
                                 <th>Valor Total</th>
                                 <th>Impostos (R$ / %)</th>
                                 <th>Status SEFAZ</th>
-                                <th>Ações Rápidas</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-docs-cliente"></tbody>
@@ -379,27 +603,27 @@
             <div class="grid-2">
                 <div class="card">
                     <h3 style="margin-bottom: 10px;">1. Importar XML de Nota Fiscal</h3>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;">
-                        Reconhece NF-e (55), NFC-e (65), CT-e (57), NFS-e e Eventos de Cancelamento, aplicando automaticamente as alíquotas dos 27 Estados.
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 14px;">
+                        Reconhece NF-e (55), NFC-e (65), CT-e (57), NFS-e e Eventos de Cancelamento, conferindo automaticamente as alíquotas dos 27 Estados.
                     </p>
                     <label class="dropzone" for="input-xml-cliente">
                         <div style="font-size: 2rem; margin-bottom: 6px;">📄</div>
                         <strong>Clique para selecionar um ou mais arquivos .XML</strong>
-                        <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Leitura 100% local com gravação automática no seu cofre</p>
+                        <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px;">Leitura local instantânea com gravação automática no seu cofre</p>
                         <input type="file" id="input-xml-cliente" accept=".xml" multiple>
                     </label>
                 </div>
 
                 <div class="card">
                     <h3 style="margin-bottom: 10px;">2. Validar Chave de Acesso (44 dígitos)</h3>
-                    <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 14px;">
                         Decodifica o Estado emissor pelo código IBGE, modelo fiscal, competência e valida o dígito verificador Módulo 11 da SEFAZ.
                     </p>
                     <div class="field">
                         <label for="input-chave-44">Chave de 44 dígitos</label>
                         <input type="text" id="input-chave-44" maxlength="55" placeholder="Cole os 44 números da nota fiscal">
                     </div>
-                    <button type="button" class="btn btn-accent" style="margin-top: 12px;" id="btn-validar-chave">Validar Chave & Estado</button>
+                    <button type="button" class="btn btn-accent" style="margin-top: 12px;" id="btn-validar-chave">Validar Chave &amp; Estado</button>
                     <div id="resultado-chave-44" style="margin-top: 14px;"></div>
                 </div>
             </div>
@@ -408,11 +632,12 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                     <div>
                         <h3 id="diag-titulo">Diagnóstico da Nota</h3>
-                        <p id="diag-subtitulo" style="color: var(--text-muted); font-size: 0.86rem;"></p>
+                        <p id="diag-subtitulo" style="color: var(--text-muted); font-size: 0.85rem;"></p>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-accent btn-sm" id="btn-diag-reforma">⚖️ Levar para Negociação 2027</button>
-                        <button type="button" class="btn btn-outline btn-sm" id="btn-diag-chat">💬 Tirar Dúvida com Contador</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-diag-pdf">🖨️ Imprimir / PDF</button>
+                        <button type="button" class="btn btn-accent btn-sm" id="btn-diag-reforma">⚖️ Levar para Reforma 2027</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-diag-chat">💬 Tirar Dúvida</button>
                     </div>
                 </div>
 
@@ -446,88 +671,174 @@
         <!-- ABA 3: MESA DE NEGOCIAÇÕES — REFORMA TRIBUTÁRIA 2027 -->
         <section id="tab-reforma" class="tab-panel">
             <div class="card">
-                <h3 style="margin-bottom: 6px;">Simulador & Pedido de Auxílio — Reforma Tributária (CBS/IBS + 27 Estados)</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
-                    Simule o custo líquido real considerando o Estado do fornecedor, seu Estado, DIFAL/FCP e o crédito de CBS/IBS — e envie em 1 clique para parecer oficial do seu contador.
-                </p>
+                <div class="subtab-bar">
+                    <button type="button" class="subtab-btn active" data-reforma-pane="individual">📩 Simulador &amp; Pedido ao Contador</button>
+                    <button type="button" class="subtab-btn" data-reforma-pane="comparador">⚖️ Comparador Fornecedor A × B</button>
+                </div>
 
-                <form id="form-negociacao">
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="neg-titulo">Título da Negociação</label>
-                            <input type="text" id="neg-titulo" required placeholder="Ex: Compra de insumos lote abril">
+                <!-- SUB-ABA A: SIMULADOR INDIVIDUAL + PEDIDO -->
+                <div id="reforma-pane-individual" class="subtab-pane active">
+                    <p style="color: var(--text-muted); font-size: 0.87rem; margin-bottom: 16px;">
+                        Informe o CNPJ da contraparte para preenchimento automático via Receita Federal, simule DIFAL/FCP + crédito CBS/IBS e peça parecer oficial ao seu escritório.
+                    </p>
+
+                    <form id="form-negociacao">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="neg-titulo">Título da Negociação</label>
+                                <input type="text" id="neg-titulo" required placeholder="Ex: Compra de insumos lote abril">
+                            </div>
+                            <div class="field">
+                                <label for="neg-tipo">Tipo de Operação</label>
+                                <select id="neg-tipo">
+                                    <option value="compra_fornecedor">Compra de Fornecedor</option>
+                                    <option value="venda_precificacao">Formação de Preço de Venda</option>
+                                    <option value="contrato">Revisão de Contrato Recorrente</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="neg-forn-cnpj">CNPJ da Contraparte (Auto-preencher)</label>
+                                <div class="input-action-row">
+                                    <input type="text" id="neg-forn-cnpj" placeholder="00.000.000/0001-00">
+                                    <button type="button" class="btn btn-outline btn-sm" id="btn-buscar-cnpj-neg" title="Consultar CNPJ">🔍</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="neg-forn-nome">Nome da Contraparte / Fornecedor</label>
+                                <input type="text" id="neg-forn-nome" placeholder="Ex: Distribuidora Alfa Ltda">
+                            </div>
+                            <div class="field">
+                                <label for="neg-forn-regime">Regime Tributário da Contraparte</label>
+                                <select id="neg-forn-regime">
+                                    <option value="lucro_real">Lucro Real (crédito amplo)</option>
+                                    <option value="lucro_presumido">Lucro Presumido (crédito amplo)</option>
+                                    <option value="simples_hibrido">Simples Nacional Híbrido (por fora)</option>
+                                    <option value="simples_fechado">Simples Nacional Fechado (crédito reduzido)</option>
+                                    <option value="desconhecido">Não sei informar</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="neg-uf-origem">Estado de Origem (Fornecedor)</label>
+                                <select id="neg-uf-origem"></select>
+                            </div>
+                            <div class="field">
+                                <label for="neg-uf-destino">Estado de Destino (Sua Empresa)</label>
+                                <select id="neg-uf-destino"></select>
+                            </div>
+                            <div class="field">
+                                <label for="neg-valor">Valor da Proposta (R$)</label>
+                                <input type="number" id="neg-valor" step="0.01" min="0" required placeholder="10000.00">
+                            </div>
+                            <div class="field">
+                                <label for="neg-frete">Frete (R$)</label>
+                                <input type="number" id="neg-frete" step="0.01" min="0" value="0">
+                            </div>
+                            <div class="field">
+                                <label for="neg-ncm">NCM (Opcional)</label>
+                                <input type="text" id="neg-ncm" maxlength="8" placeholder="Ex: 63026000">
+                            </div>
+                            <div class="field">
+                                <label for="neg-importado">Origem da Mercadoria</label>
+                                <select id="neg-importado">
+                                    <option value="false">Nacional (7% ou 12% interestadual)</option>
+                                    <option value="true">Importada (&gt;40% conteúdo externo — 4%)</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="field">
-                            <label for="neg-tipo">Tipo de Operação</label>
-                            <select id="neg-tipo">
-                                <option value="compra_fornecedor">Compra de Fornecedor</option>
-                                <option value="venda_precificacao">Formação de Preço de Venda</option>
-                                <option value="contrato">Revisão de Contrato Recorrente</option>
-                            </select>
+
+                        <div class="field" style="margin-top: 14px;">
+                            <label for="neg-obs">Dúvida ou contexto para o escritório de contabilidade</label>
+                            <textarea id="neg-obs" rows="3" placeholder="Ex: Esse fornecedor de SP está 5% mais barato que o local, quero saber se compensa considerando DIFAL e Reforma 2027."></textarea>
                         </div>
-                        <div class="field">
-                            <label for="neg-forn-nome">Nome da Contraparte / Fornecedor</label>
-                            <input type="text" id="neg-forn-nome" placeholder="Ex: Distribuidora Alfa Ltda">
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px;">
+                            <button type="button" class="btn btn-outline" id="btn-simular-neg">🧮 Calcular Impacto Agora</button>
+                            <button type="submit" class="btn btn-primary" id="btn-enviar-neg">📩 Pedir Auxílio Oficial do Escritório</button>
                         </div>
-                        <div class="field">
-                            <label for="neg-forn-cnpj">CNPJ da Contraparte</label>
-                            <input type="text" id="neg-forn-cnpj" placeholder="00.000.000/0001-00">
+                    </form>
+
+                    <div id="box-simulacao-preview" class="sim-result" style="display:none;"></div>
+                </div>
+
+                <!-- SUB-ABA B: COMPARADOR LADO A LADO (FORNECEDOR A x B) -->
+                <div id="reforma-pane-comparador" class="subtab-pane">
+                    <p style="color: var(--text-muted); font-size: 0.87rem; margin-bottom: 16px;">
+                        Coloque duas propostas lado a lado (ex.: fornecedor local no Simples vs. fornecedor de outro Estado no Lucro Real) para descobrir qual deixa mais caixa líquido na sua empresa.
+                    </p>
+
+                    <div class="grid-2">
+                        <!-- FORNECEDOR A -->
+                        <div class="cmp-card" id="card-cmp-a">
+                            <div class="cmp-head">
+                                <h4>Fornecedor A</h4>
+                                <span class="pill" id="badge-cmp-a">Proposta A</span>
+                            </div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="cmp-a-cnpj">CNPJ (Opcional)</label>
+                                    <div class="input-action-row">
+                                        <input type="text" id="cmp-a-cnpj" placeholder="00.000.000/0001-00">
+                                        <button type="button" class="btn btn-outline btn-sm" id="btn-cnpj-a">🔍</button>
+                                    </div>
+                                </div>
+                                <div class="field"><label for="cmp-a-nome">Nome</label><input type="text" id="cmp-a-nome" value="Fornecedor Local"></div>
+                                <div class="field"><label for="cmp-a-uf">Estado (UF Origem)</label><select id="cmp-a-uf"></select></div>
+                                <div class="field">
+                                    <label for="cmp-a-regime">Regime Tributário</label>
+                                    <select id="cmp-a-regime">
+                                        <option value="simples_fechado">Simples Nacional Fechado</option>
+                                        <option value="simples_hibrido">Simples Nacional Híbrido</option>
+                                        <option value="lucro_presumido">Lucro Presumido</option>
+                                        <option value="lucro_real">Lucro Real</option>
+                                    </select>
+                                </div>
+                                <div class="field"><label for="cmp-a-valor">Valor Proposta (R$)</label><input type="number" id="cmp-a-valor" step="0.01" value="10000"></div>
+                                <div class="field"><label for="cmp-a-frete">Frete (R$)</label><input type="number" id="cmp-a-frete" step="0.01" value="0"></div>
+                            </div>
                         </div>
-                        <div class="field">
-                            <label for="neg-forn-regime">Regime Tributário da Contraparte</label>
-                            <select id="neg-forn-regime">
-                                <option value="lucro_real">Lucro Real (crédito amplo)</option>
-                                <option value="lucro_presumido">Lucro Presumido (crédito amplo)</option>
-                                <option value="simples_hibrido">Simples Nacional Híbrido (por fora)</option>
-                                <option value="simples_fechado">Simples Nacional Fechado (crédito reduzido)</option>
-                                <option value="desconhecido">Não sei informar</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="neg-uf-origem">Estado de Origem (Fornecedor)</label>
-                            <select id="neg-uf-origem"></select>
-                        </div>
-                        <div class="field">
-                            <label for="neg-uf-destino">Estado de Destino (Sua Empresa)</label>
-                            <select id="neg-uf-destino"></select>
-                        </div>
-                        <div class="field">
-                            <label for="neg-valor">Valor da Proposta (R$)</label>
-                            <input type="number" id="neg-valor" step="0.01" min="0" required placeholder="10000.00">
-                        </div>
-                        <div class="field">
-                            <label for="neg-frete">Frete (R$)</label>
-                            <input type="number" id="neg-frete" step="0.01" min="0" value="0">
-                        </div>
-                        <div class="field">
-                            <label for="neg-ncm">NCM (Opcional)</label>
-                            <input type="text" id="neg-ncm" maxlength="8" placeholder="Ex: 63026000">
-                        </div>
-                        <div class="field">
-                            <label for="neg-importado">Origem da Mercadoria</label>
-                            <select id="neg-importado">
-                                <option value="false">Nacional (7% ou 12% interestadual)</option>
-                                <option value="true">Importada (&gt;40% conteúdo externo — 4%)</option>
-                            </select>
+
+                        <!-- FORNECEDOR B -->
+                        <div class="cmp-card" id="card-cmp-b">
+                            <div class="cmp-head">
+                                <h4>Fornecedor B</h4>
+                                <span class="pill" id="badge-cmp-b">Proposta B</span>
+                            </div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="cmp-b-cnpj">CNPJ (Opcional)</label>
+                                    <div class="input-action-row">
+                                        <input type="text" id="cmp-b-cnpj" placeholder="00.000.000/0001-00">
+                                        <button type="button" class="btn btn-outline btn-sm" id="btn-cnpj-b">🔍</button>
+                                    </div>
+                                </div>
+                                <div class="field"><label for="cmp-b-nome">Nome</label><input type="text" id="cmp-b-nome" value="Fornecedor Interestadual"></div>
+                                <div class="field"><label for="cmp-b-uf">Estado (UF Origem)</label><select id="cmp-b-uf"></select></div>
+                                <div class="field">
+                                    <label for="cmp-b-regime">Regime Tributário</label>
+                                    <select id="cmp-b-regime">
+                                        <option value="lucro_real" selected>Lucro Real</option>
+                                        <option value="lucro_presumido">Lucro Presumido</option>
+                                        <option value="simples_hibrido">Simples Nacional Híbrido</option>
+                                        <option value="simples_fechado">Simples Nacional Fechado</option>
+                                    </select>
+                                </div>
+                                <div class="field"><label for="cmp-b-valor">Valor Proposta (R$)</label><input type="number" id="cmp-b-valor" step="0.01" value="10300"></div>
+                                <div class="field"><label for="cmp-b-frete">Frete (R$)</label><input type="number" id="cmp-b-frete" step="0.01" value="250"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="field" style="margin-top: 14px;">
-                        <label for="neg-obs">Dúvida ou contexto para o escritório de contabilidade</label>
-                        <textarea id="neg-obs" rows="3" placeholder="Ex: Esse fornecedor de SP está 5% mais barato que o local do RN, mas quero saber se compensa com DIFAL e Reforma 2027."></textarea>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+                        <button type="button" class="btn btn-primary" id="btn-rodar-comparador">⚖️ Comparar Fornecedor A × B</button>
+                        <button type="button" class="btn btn-accent" id="btn-enviar-vencedor-contador" style="display:none;">📩 Levar Comparativo para Parecer do Contador</button>
                     </div>
 
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px;">
-                        <button type="button" class="btn btn-outline" id="btn-simular-neg">🧮 Calcular Impacto Agora</button>
-                        <button type="submit" class="btn btn-primary" id="btn-enviar-neg">📩 Pedir Auxílio Oficial do Escritório</button>
-                    </div>
-                </form>
-
-                <div id="box-simulacao-preview" class="sim-result" style="display:none;"></div>
+                    <div id="box-resultado-comparador" style="display:none; margin-top:16px;"></div>
+                </div>
             </div>
 
             <div class="card">
-                <h3 style="margin-bottom: 14px;">Minhas Solicitações & Pareceres do Escritório</h3>
+                <h3 style="margin-bottom: 14px;">Minhas Solicitações &amp; Pareceres do Escritório</h3>
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -536,7 +847,7 @@
                                 <th>Negociação / Rota</th>
                                 <th>Proposta</th>
                                 <th>Custo Líquido Est.</th>
-                                <th>Status & Parecer</th>
+                                <th>Status &amp; Parecer</th>
                                 <th>Orientação do Contador</th>
                             </tr>
                         </thead>
@@ -546,13 +857,16 @@
             </div>
         </section>
 
-        <!-- ABA 4: CONTATO COM O ESCRITÓRIO -->
+        <!-- ABA 4: CONTATO COM O ESCRITÓRIO (REALTIME) -->
         <section id="tab-contato" class="tab-panel">
             <div class="card">
-                <h3 style="margin-bottom: 6px;">Atendimento Direto com seu Escritório de Contabilidade</h3>
-                <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">
-                    Todas as conversas ficam registradas no histórico da sua empresa, organizadas por assunto.
-                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h3>Atendimento Direto com seu Escritório de Contabilidade</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Conversa em tempo real vinculada ao CNPJ da sua empresa.</p>
+                    </div>
+                    <span class="realtime-status" id="chat-live-badge"><span class="dot-live"></span> Ao Vivo</span>
+                </div>
 
                 <div id="chat-mensagens-cliente" class="chat-box"></div>
 
@@ -563,7 +877,7 @@
                         <option value="negociacao_reforma">Reforma Tributária</option>
                         <option value="financeiro">Financeiro</option>
                     </select>
-                    <input type="text" id="chat-input-msg" required placeholder="Digite sua dúvida ou solicitação para o contador..." style="flex:1; min-width:220px; padding:11px 14px; border-radius:9px; background:var(--bg-card); border:1px solid var(--border); color:white;">
+                    <input type="text" id="chat-input-msg" required placeholder="Digite sua dúvida ou solicitação para o contador..." style="flex:1; min-width:210px; padding:11px 14px; border-radius:9px; background:var(--bg-card); border:1px solid var(--border); color:white;">
                     <button type="submit" class="btn btn-primary">Enviar</button>
                 </form>
             </div>
@@ -574,7 +888,7 @@
             <div class="card" style="max-width: 680px;">
                 <h3 style="margin-bottom: 8px;">Perfil Fiscal da Empresa</h3>
                 <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 18px;">
-                    O Estado (UF) e o Regime Tributário definidos aqui são usados automaticamente pelo Diagnosticador de Notas e pelo Simulador da Reforma 2027.
+                    O Estado (UF) e o Regime Tributário definidos aqui alimentam automaticamente o Diagnosticador de Notas, o Simulador e o Comparador da Reforma 2027.
                 </p>
                 <form id="form-perfil-empresa">
                     <div class="form-grid">
@@ -598,6 +912,49 @@
         </section>
     </main>
 
+    <!-- MODAL: VER RAIO-X COMPLETO DE QUALQUER NOTA SALVA -->
+    <div id="modal-raiox-doc" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h3 id="modal-raiox-titulo">Raio-X do Documento Fiscal</h3>
+                    <p id="modal-raiox-sub" style="color:var(--text-muted);font-size:0.83rem;"></p>
+                </div>
+                <button type="button" class="modal-close" id="btn-fechar-raiox">&times;</button>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom:14px;">
+                <div class="kpi-card"><div class="kpi-label">Valor Total</div><div class="kpi-value" id="mr-valor" style="font-size:1.3rem;">R$ 0,00</div></div>
+                <div class="kpi-card"><div class="kpi-label">Impostos</div><div class="kpi-value" id="mr-impostos" style="font-size:1.3rem;color:var(--warning);">R$ 0,00</div></div>
+                <div class="kpi-card"><div class="kpi-label">Carga Efetiva</div><div class="kpi-value" id="mr-carga" style="font-size:1.3rem;color:var(--accent);">0,00%</div></div>
+                <div class="kpi-card"><div class="kpi-label">Crédito CBS/IBS</div><div class="kpi-value" id="mr-credito" style="font-size:1.3rem;color:var(--primary);">R$ 0,00</div></div>
+            </div>
+
+            <div id="mr-chave-box" style="background:rgba(0,0,0,0.28);padding:10px 12px;border-radius:9px;font-family:monospace;font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;word-break:break-all;"></div>
+
+            <div class="table-wrap" style="margin-bottom:16px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tributo</th>
+                            <th>Categoria</th>
+                            <th>Nominal</th>
+                            <th>Efetiva</th>
+                            <th>Valor (R$)</th>
+                            <th>Explicação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mr-tbody-tributos"></tbody>
+                </table>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" id="btn-mr-duvida">💬 Tirar Dúvida sobre esta Nota</button>
+                <button type="button" class="btn btn-primary" id="btn-mr-pdf">🖨️ Imprimir / Salvar PDF</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast-container" class="toast-container"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -616,13 +973,19 @@
             const Neg = window.PrismaNegociacoes;
 
             const state = {
+                tabAtiva: 'visao',
                 email: localStorage.getItem('emailLogado') || '',
                 cnpj: localStorage.getItem('cnpjLogado') || '',
                 empresa: null,
                 escritorio: null,
                 docs: [],
+                docsFiltrados: [],
                 negociacoes: [],
                 ultimoDiag: null,
+                docModalAtual: null,
+                ultimoComparativo: null,
+                chatNaoLidas: 0,
+                realtimeChannel: null,
                 chart: null
             };
 
@@ -639,7 +1002,45 @@
                 return Array.from(new Set([cnpjRaw, limpo, formatado].filter(Boolean)));
             }
 
+            function parseTributos(raw) {
+                if (Array.isArray(raw)) return raw;
+                if (typeof raw === 'string') {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        return Array.isArray(parsed) ? parsed : [];
+                    } catch (e) {
+                        return [];
+                    }
+                }
+                return [];
+            }
+
+            // --- MOBILE SIDEBAR DRAWER ---
+            const sidebarEl = document.getElementById('app-sidebar');
+            const backdropEl = document.getElementById('sidebar-backdrop');
+            function abrirDrawerMobile() {
+                sidebarEl.classList.add('open');
+                backdropEl.classList.add('open');
+            }
+            function fecharDrawerMobile() {
+                sidebarEl.classList.remove('open');
+                backdropEl.classList.remove('open');
+            }
+            document.getElementById('btn-open-sidebar').addEventListener('click', abrirDrawerMobile);
+            document.getElementById('btn-close-sidebar').addEventListener('click', fecharDrawerMobile);
+            backdropEl.addEventListener('click', fecharDrawerMobile);
+
+            function atualizarBadgeChat() {
+                const badge = document.getElementById('badge-chat-unread');
+                if (!badge) return;
+                badge.textContent = state.chatNaoLidas;
+                badge.style.display = state.chatNaoLidas > 0 ? 'inline-block' : 'none';
+            }
+
             function ativarAba(tabId) {
+                state.tabAtiva = tabId;
+                fecharDrawerMobile();
+
                 document.querySelectorAll('.menu-item[data-tab]').forEach((el) => {
                     el.classList.toggle('active', el.getAttribute('data-tab') === tabId);
                 });
@@ -648,24 +1049,28 @@
                 });
 
                 const titulos = {
-                    visao: ['Visão Geral & Documentações', 'Acompanhe notas fiscais, impostos e pareceres enviados pelo seu escritório contábil.'],
-                    diagnosticador: ['Diagnosticador de Notas Fiscais', 'Leitura instantânea de XMLs, conferência de alíquotas dos 27 Estados e validação de chave SEFAZ.'],
-                    reforma: ['Mesa de Negociações — Reforma 2027', 'Simule o custo líquido real por Estado + CBS/IBS e peça parecer oficial ao seu contador.'],
-                    contato: ['Central de Contato com o Escritório', 'Canal direto com a equipe contábil, vinculado ao CNPJ da sua empresa.'],
+                    visao: ['Visão Geral & Documentações', 'Acompanhe notas fiscais, impostos, gráficos e relatórios do seu escritório contábil.'],
+                    diagnosticador: ['Diagnosticador de Notas Fiscais', 'Leitura instantânea de XMLs, conferência dos 27 Estados e validação de chave SEFAZ.'],
+                    reforma: ['Mesa de Negociações — Reforma 2027', 'Compare fornecedores lado a lado por Estado + CBS/IBS e peça parecer oficial ao contador.'],
+                    contato: ['Central de Contato com o Escritório', 'Atendimento em tempo real vinculado ao CNPJ da sua empresa.'],
                     empresa: ['Perfil Fiscal da Empresa', 'Configure Estado (UF) e Regime Tributário para cálculos automáticos.']
                 };
                 if (titulos[tabId]) {
                     document.getElementById('page-title').textContent = titulos[tabId][0];
                     document.getElementById('page-subtitle').textContent = titulos[tabId][1];
                 }
-                if (tabId === 'contato') carregarChat();
+                if (tabId === 'contato') {
+                    state.chatNaoLidas = 0;
+                    atualizarBadgeChat();
+                    carregarChat();
+                }
                 if (tabId === 'reforma') carregarNegociacoes();
             }
 
             async function verificarSessaoECarregarEmpresa() {
                 const { data: sessionData } = await Cfg.db.auth.getSession();
                 if (!sessionData || !sessionData.session) {
-                    window.location.href = 'index.html';
+                    window.location.href = 'index.html?login=1';
                     return false;
                 }
 
@@ -691,9 +1096,7 @@
                         .select('*')
                         .limit(1)
                         .maybeSingle();
-                    if (primeiraEmpresa) {
-                        state.cnpj = primeiraEmpresa.cnpj;
-                    }
+                    if (primeiraEmpresa) state.cnpj = primeiraEmpresa.cnpj;
                 }
 
                 if (state.cnpj) {
@@ -719,6 +1122,7 @@
 
                 if (state.escritorio && state.escritorio.nome_fantasia) {
                     document.getElementById('brand-firm-name').textContent = state.escritorio.nome_fantasia;
+                    document.getElementById('mobile-brand-name').textContent = state.escritorio.nome_fantasia;
                 }
                 document.getElementById('sidebar-empresa-nome').textContent = emp.nome || 'Empresa Cliente';
                 document.getElementById('sidebar-empresa-cnpj').textContent = Cfg.formatCnpjCpf(emp.cnpj || state.cnpj);
@@ -728,9 +1132,12 @@
                 Matriz.popularSelectEstados(document.getElementById('cfg-uf'), uf);
                 Matriz.popularSelectEstados(document.getElementById('neg-uf-destino'), uf);
                 Matriz.popularSelectEstados(document.getElementById('neg-uf-origem'), uf);
+                Matriz.popularSelectEstados(document.getElementById('cmp-a-uf'), uf);
+                Matriz.popularSelectEstados(document.getElementById('cmp-b-uf'), uf === 'SP' ? 'MG' : 'SP');
                 document.getElementById('cfg-regime').value = regime;
             }
 
+            // --- DOCUMENTOS, FILTROS, RAIO-X MODAL E CSV ---
             async function carregarDocumentos() {
                 const tbody = document.getElementById('tbody-docs-cliente');
                 tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Carregando documentos...</td></tr>';
@@ -748,13 +1155,45 @@
 
                 state.docs = data || [];
                 renderizarKpisEGrafico();
+                aplicarFiltrosDocumentos();
+            }
 
-                if (state.docs.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Nenhum documento fiscal registrado ainda. Use o Diagnosticador para importar XMLs.</td></tr>';
+            function aplicarFiltrosDocumentos() {
+                const termo = String(document.getElementById('filtro-busca-doc').value || '').trim().toLowerCase();
+                const dirFiltro = document.getElementById('filtro-direcao-doc').value;
+                const statusFiltro = document.getElementById('filtro-status-doc').value;
+
+                state.docsFiltrados = state.docs.filter((doc) => {
+                    const dir = (doc.direcao || 'saida').toLowerCase();
+                    const status = (doc.status_sefaz || 'autorizada').toLowerCase();
+                    if (dirFiltro !== 'todas' && dir !== dirFiltro) return false;
+                    if (statusFiltro !== 'todos' && status !== statusFiltro) return false;
+                    if (termo) {
+                        const alvo = [
+                            Cfg.fmtDateBR(doc.created_at),
+                            doc.chave_acesso || '',
+                            doc.uf_origem || '',
+                            doc.uf_destino || '',
+                            String(doc.valor || ''),
+                            dir,
+                            status
+                        ].join(' ').toLowerCase();
+                        if (!alvo.includes(termo)) return false;
+                    }
+                    return true;
+                });
+
+                renderizarTabelaDocumentos();
+            }
+
+            function renderizarTabelaDocumentos() {
+                const tbody = document.getElementById('tbody-docs-cliente');
+                if (!state.docsFiltrados.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Nenhum documento encontrado para os filtros selecionados.</td></tr>';
                     return;
                 }
 
-                tbody.innerHTML = state.docs.map((doc, idx) => {
+                tbody.innerHTML = state.docsFiltrados.map((doc, idx) => {
                     const status = doc.status_sefaz || 'autorizada';
                     const badgeClass = status === 'autorizada' ? 'green' : 'red';
                     const rota = (doc.uf_origem && doc.uf_destino)
@@ -763,13 +1202,57 @@
                     const dir = Cfg.escapeHtml((doc.direcao || 'saida').toUpperCase());
                     return '<tr>' +
                         '<td>' + Cfg.escapeHtml(Cfg.fmtDateBR(doc.created_at)) + '</td>' +
-                        '<td><span class="pill">' + dir + '</span> <small style="color:var(--text-muted);margin-left:6px;">' + rota + '</small></td>' +
+                        '<td><span class="pill">' + dir + '</span> <small style="color:var(--text-muted);margin-left:5px;">' + rota + '</small></td>' +
                         '<td style="font-weight:700;">' + Cfg.escapeHtml(Cfg.fmtBRL(doc.valor || 0)) + '</td>' +
                         '<td>' + Cfg.escapeHtml(Cfg.fmtBRL(doc.total_impostos || 0)) + ' <small style="color:var(--text-muted);">(' + Cfg.escapeHtml(Cfg.fmtPct(doc.carga_efetiva_pct || 0)) + ')</small></td>' +
                         '<td><span class="pill ' + badgeClass + '">' + Cfg.escapeHtml(status.toUpperCase()) + '</span></td>' +
-                        '<td><button type="button" class="btn btn-outline btn-sm btn-duvida-doc" data-idx="' + idx + '">💬 Dúvida</button></td>' +
+                        '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-ver-raiox" data-idx="' + idx + '">🔍 Raio-X</button>' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-duvida-doc" data-idx="' + idx + '">💬</button>' +
+                        '</td>' +
                     '</tr>';
                 }).join('');
+            }
+
+            function abrirModalRaioX(doc) {
+                state.docModalAtual = doc;
+                const tributos = parseTributos(doc.detalhamento_impostos);
+                const rota = (doc.uf_origem && doc.uf_destino) ? (doc.uf_origem + ' → ' + doc.uf_destino) : 'Rota não informada';
+
+                document.getElementById('modal-raiox-titulo').textContent = 'Raio-X Fiscal • ' + String(doc.direcao || 'SAÍDA').toUpperCase();
+                document.getElementById('modal-raiox-sub').textContent =
+                    'Registrado em ' + Cfg.fmtDateBR(doc.created_at) + ' • Rota: ' + rota + ' • Status SEFAZ: ' + String(doc.status_sefaz || 'autorizada').toUpperCase();
+                document.getElementById('mr-valor').textContent = Cfg.fmtBRL(doc.valor || 0);
+                document.getElementById('mr-impostos').textContent = Cfg.fmtBRL(doc.total_impostos || 0);
+                document.getElementById('mr-carga').textContent = Cfg.fmtPct(doc.carga_efetiva_pct || 0);
+                document.getElementById('mr-credito').textContent = Cfg.fmtBRL(doc.credito_cbs_ibs || 0);
+                document.getElementById('mr-chave-box').textContent = 'Chave SEFAZ: ' + (doc.chave_acesso || 'Lançamento manual sem chave XML');
+
+                const tbody = document.getElementById('mr-tbody-tributos');
+                if (!tributos.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:14px;">Documento sem detalhamento de tags XML individuais.</td></tr>';
+                } else {
+                    tbody.innerHTML = tributos.map((t) =>
+                        '<tr>' +
+                            '<td><strong>' + Cfg.escapeHtml(t.nome || t.codigo) + '</strong></td>' +
+                            '<td><span class="pill">' + Cfg.escapeHtml(t.categoria || 'fiscal') + '</span></td>' +
+                            '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.aliquotaNominalPct || 0)) + '</td>' +
+                            '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.cargaEfetivaPct || 0)) + '</td>' +
+                            '<td style="font-weight:700;">' + Cfg.escapeHtml(Cfg.fmtBRL(t.valor || 0)) + '</td>' +
+                            '<td style="color:var(--text-muted);font-size:0.81rem;">' + Cfg.escapeHtml(t.explicacao || '—') + '</td>' +
+                        '</tr>'
+                    ).join('');
+                }
+
+                const modal = document.getElementById('modal-raiox-doc');
+                modal.classList.add('ativo');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function fecharModalRaioX() {
+                const modal = document.getElementById('modal-raiox-doc');
+                modal.classList.remove('ativo');
+                modal.setAttribute('aria-hidden', 'true');
             }
 
             function renderizarKpisEGrafico() {
@@ -785,7 +1268,6 @@
                 document.getElementById('kpi-carga-media').textContent = 'Carga efetiva média: ' + Cfg.fmtPct(cargaMedia);
                 document.getElementById('kpi-creditos').textContent = Cfg.fmtBRL(credTotal);
 
-                // Agrupa por mês para o gráfico
                 const porMes = {};
                 validos.forEach((d) => {
                     const dt = new Date(d.created_at);
@@ -823,6 +1305,7 @@
                 }
             }
 
+            // --- DIAGNOSTICADOR XML ---
             async function processarXmlsCliente(fileList) {
                 const files = Array.from(fileList || []);
                 if (!files.length) return;
@@ -855,7 +1338,7 @@
                     exibirResultadoDiagnostico(ultimo);
                 }
 
-                Cfg.notify('Processamento concluído: ' + salvos + ' salvo(s), ' + duplicados + ' já existente(s), ' + cancelamentos + ' cancelamento(s).');
+                Cfg.notify('Concluído: ' + salvos + ' salvo(s), ' + duplicados + ' duplicado(s), ' + cancelamentos + ' cancelamento(s).');
                 await carregarDocumentos();
             }
 
@@ -893,10 +1376,40 @@
                             '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.aliquotaNominalPct)) + '</td>' +
                             '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.cargaEfetivaPct)) + '</td>' +
                             '<td style="font-weight:700;">' + Cfg.escapeHtml(Cfg.fmtBRL(t.valor)) + '</td>' +
-                            '<td style="color:var(--text-muted);font-size:0.82rem;">' + Cfg.escapeHtml(t.explicacao) + '</td>' +
+                            '<td style="color:var(--text-muted);font-size:0.81rem;">' + Cfg.escapeHtml(t.explicacao) + '</td>' +
                         '</tr>'
                     ).join('');
                 }
+            }
+
+            // --- AUTO-CNPJ HELPER ---
+            async function preencherFornecedorPorCnpj(btnEl, inputCnpjId, inputNomeId, selectUfId, selectRegimeId) {
+                const raw = document.getElementById(inputCnpjId).value;
+                btnEl.disabled = true;
+                btnEl.textContent = '...';
+                try {
+                    const info = await Cfg.consultarCNPJ(raw);
+                    document.getElementById(inputCnpjId).value = info.cnpj;
+                    if (info.nomeFantasia) document.getElementById(inputNomeId).value = info.nomeFantasia;
+                    if (info.uf && document.getElementById(selectUfId)) document.getElementById(selectUfId).value = info.uf;
+                    if (info.regimeSugerido && document.getElementById(selectRegimeId)) document.getElementById(selectRegimeId).value = info.regimeSugerido;
+                    Cfg.notify('CNPJ localizado: ' + info.nomeFantasia + ' (' + info.uf + ').');
+                } catch (err) {
+                    Cfg.notify(err.message || 'Falha ao consultar CNPJ.', true);
+                } finally {
+                    btnEl.disabled = false;
+                    btnEl.textContent = '🔍';
+                }
+            }
+
+            // --- REFORMA 2027: INDIVIDUAL & COMPARADOR A x B ---
+            function ativarSubAbaReforma(pane) {
+                document.querySelectorAll('[data-reforma-pane]').forEach((b) => {
+                    b.classList.toggle('active', b.getAttribute('data-reforma-pane') === pane);
+                });
+                document.querySelectorAll('.subtab-pane').forEach((p) => {
+                    p.classList.toggle('active', p.id === 'reforma-pane-' + pane);
+                });
             }
 
             function coletarFormNegociacao() {
@@ -939,6 +1452,79 @@
                     '</div>' + alertasHtml;
             }
 
+            function executarComparadorAB() {
+                const ufDest = (state.empresa && state.empresa.uf) || 'RN';
+                const clienteRegime = (state.empresa && state.empresa.regime_tributario) || 'lucro_presumido';
+
+                const a = {
+                    nome: document.getElementById('cmp-a-nome').value.trim() || 'Fornecedor A',
+                    cnpj: document.getElementById('cmp-a-cnpj').value.trim(),
+                    ufOrigem: document.getElementById('cmp-a-uf').value,
+                    ufDestino: ufDest,
+                    fornecedorRegime: document.getElementById('cmp-a-regime').value,
+                    clienteRegime: clienteRegime,
+                    valorProposta: parseFloat(document.getElementById('cmp-a-valor').value) || 0,
+                    valorFrete: parseFloat(document.getElementById('cmp-a-frete').value) || 0,
+                    anoReferencia: 2027
+                };
+                const b = {
+                    nome: document.getElementById('cmp-b-nome').value.trim() || 'Fornecedor B',
+                    cnpj: document.getElementById('cmp-b-cnpj').value.trim(),
+                    ufOrigem: document.getElementById('cmp-b-uf').value,
+                    ufDestino: ufDest,
+                    fornecedorRegime: document.getElementById('cmp-b-regime').value,
+                    clienteRegime: clienteRegime,
+                    valorProposta: parseFloat(document.getElementById('cmp-b-valor').value) || 0,
+                    valorFrete: parseFloat(document.getElementById('cmp-b-frete').value) || 0,
+                    anoReferencia: 2027
+                };
+
+                const simA = Neg.simularNegociacao(a);
+                const simB = Neg.simularNegociacao(b);
+                const vencedorKey = simA.custoLiquidoReal <= simB.custoLiquidoReal ? 'A' : 'B';
+                const economia = Math.abs(simA.custoLiquidoReal - simB.custoLiquidoReal);
+                const vencedor = vencedorKey === 'A' ? { dados: a, sim: simA } : { dados: b, sim: simB };
+                const perdedor = vencedorKey === 'A' ? { dados: b, sim: simB } : { dados: a, sim: simA };
+
+                document.getElementById('card-cmp-a').classList.toggle('winner', vencedorKey === 'A');
+                document.getElementById('card-cmp-b').classList.toggle('winner', vencedorKey === 'B');
+                document.getElementById('badge-cmp-a').className = 'pill ' + (vencedorKey === 'A' ? 'green' : '');
+                document.getElementById('badge-cmp-a').textContent = vencedorKey === 'A' ? '✓ MELHOR CUSTO' : 'Proposta A';
+                document.getElementById('badge-cmp-b').className = 'pill ' + (vencedorKey === 'B' ? 'green' : '');
+                document.getElementById('badge-cmp-b').textContent = vencedorKey === 'B' ? '✓ MELHOR CUSTO' : 'Proposta B';
+
+                state.ultimoComparativo = { vencedor: vencedor, perdedor: perdedor, economia: economia };
+                document.getElementById('btn-enviar-vencedor-contador').style.display = 'inline-flex';
+
+                const out = document.getElementById('box-resultado-comparador');
+                out.style.display = 'block';
+                out.innerHTML =
+                    '<div class="alert-box success">' +
+                        '<strong>Veredito Automático (Destino ' + Cfg.escapeHtml(ufDest) + '): ' + Cfg.escapeHtml(vencedor.dados.nome) + ' vence com economia líquida de ' + Cfg.escapeHtml(Cfg.fmtBRL(economia)) + '</strong><br>' +
+                        'Mesmo considerando preço de face, frete, DIFAL/FCP estadual e crédito aproveitável de CBS/IBS em 2027.' +
+                    '</div>' +
+                    '<div class="grid-2" style="margin-top:12px;">' +
+                        '<div class="sim-result" style="margin-top:0;">' +
+                            '<strong>' + Cfg.escapeHtml(a.nome) + ' (' + Cfg.escapeHtml(a.ufOrigem + ' → ' + ufDest) + ')</strong>' +
+                            '<div class="sim-metrics">' +
+                                '<div class="sim-metric"><small>Proposta + Frete</small><strong>' + Cfg.escapeHtml(Cfg.fmtBRL(simA.baseCalculo)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>DIFAL + FCP</small><strong style="color:var(--warning);">' + Cfg.escapeHtml(Cfg.fmtBRL(simA.valorDifalFcp)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>Crédito CBS/IBS</small><strong style="color:var(--accent);">-' + Cfg.escapeHtml(Cfg.fmtBRL(simA.creditoCbsIbsEstimado)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>Custo Líquido</small><strong style="color:var(--primary);">' + Cfg.escapeHtml(Cfg.fmtBRL(simA.custoLiquidoReal)) + '</strong></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="sim-result" style="margin-top:0;">' +
+                            '<strong>' + Cfg.escapeHtml(b.nome) + ' (' + Cfg.escapeHtml(b.ufOrigem + ' → ' + ufDest) + ')</strong>' +
+                            '<div class="sim-metrics">' +
+                                '<div class="sim-metric"><small>Proposta + Frete</small><strong>' + Cfg.escapeHtml(Cfg.fmtBRL(simB.baseCalculo)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>DIFAL + FCP</small><strong style="color:var(--warning);">' + Cfg.escapeHtml(Cfg.fmtBRL(simB.valorDifalFcp)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>Crédito CBS/IBS</small><strong style="color:var(--accent);">-' + Cfg.escapeHtml(Cfg.fmtBRL(simB.creditoCbsIbsEstimado)) + '</strong></div>' +
+                                '<div class="sim-metric"><small>Custo Líquido</small><strong style="color:var(--primary);">' + Cfg.escapeHtml(Cfg.fmtBRL(simB.custoLiquidoReal)) + '</strong></div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            }
+
             async function carregarNegociacoes() {
                 const tbody = document.getElementById('tbody-negociacoes-cliente');
                 try {
@@ -972,6 +1558,7 @@
                 }
             }
 
+            // --- CHAT & REALTIME ---
             async function carregarChat() {
                 const box = document.getElementById('chat-mensagens-cliente');
                 try {
@@ -983,7 +1570,7 @@
                     box.innerHTML = msgs.map((m) => {
                         const isCliente = m.remetente === 'cliente';
                         return '<div class="msg-bubble ' + (isCliente ? 'cliente' : 'escritorio') + '">' +
-                            '<div class="msg-meta">' + (isCliente ? 'Você' : 'Escritório Contábil') + ' • ' + Cfg.escapeHtml(Cfg.fmtDateBR(m.created_at)) + '</div>' +
+                            '<div class="msg-meta">' + (isCliente ? 'Você' : 'Escritório Contábil') + ' • ' + Cfg.escapeHtml(Cfg.fmtDateTimeBR(m.created_at)) + '</div>' +
                             '<div>' + Cfg.escapeHtml(m.mensagem) + '</div>' +
                         '</div>';
                     }).join('');
@@ -993,7 +1580,28 @@
                 }
             }
 
-            // Listeners únicos e limpos
+            function assinarChatTempoReal() {
+                if (!Cfg.db || state.realtimeChannel) return;
+                const variantes = cnpjVariantes(state.cnpj);
+                state.realtimeChannel = Cfg.db
+                    .channel('cliente-chat-' + Cfg.onlyDigits(state.cnpj))
+                    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chamados_suporte' }, (payload) => {
+                        const nova = payload && payload.new;
+                        if (!nova || nova.nota_interna) return;
+                        if (!variantes.includes(nova.cnpj_cliente) && Cfg.onlyDigits(nova.cnpj_cliente) !== Cfg.onlyDigits(state.cnpj)) return;
+
+                        if (state.tabAtiva === 'contato') {
+                            carregarChat();
+                        } else if (nova.remetente !== 'cliente') {
+                            state.chatNaoLidas += 1;
+                            atualizarBadgeChat();
+                            Cfg.notify('Nova mensagem do seu escritório contábil!');
+                        }
+                    })
+                    .subscribe();
+            }
+
+            // --- LISTENERS ---
             document.querySelectorAll('.menu-item[data-tab]').forEach((item) => {
                 item.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -1001,14 +1609,48 @@
                 });
             });
 
+            document.querySelectorAll('[data-reforma-pane]').forEach((btn) => {
+                btn.addEventListener('click', (e) => ativarSubAbaReforma(e.currentTarget.getAttribute('data-reforma-pane')));
+            });
+
+            ['filtro-busca-doc', 'filtro-direcao-doc', 'filtro-status-doc'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', aplicarFiltrosDocumentos);
+                    el.addEventListener('change', aplicarFiltrosDocumentos);
+                }
+            });
+
+            document.getElementById('btn-exportar-csv-cliente').addEventListener('click', () => {
+                if (!state.docsFiltrados.length) {
+                    Cfg.notify('Nenhum documento na lista atual para exportar.', true);
+                    return;
+                }
+                const cabecalho = ['Data', 'Direcao', 'UF Origem', 'UF Destino', 'Chave SEFAZ', 'Valor Total (R$)', 'Impostos (R$)', 'Carga Efetiva (%)', 'Credito CBS/IBS (R$)', 'Status SEFAZ'];
+                const linhas = state.docsFiltrados.map((d) => [
+                    Cfg.fmtDateBR(d.created_at),
+                    (d.direcao || 'saida').toUpperCase(),
+                    d.uf_origem || '',
+                    d.uf_destino || '',
+                    d.chave_acesso || '',
+                    Number(d.valor || 0).toFixed(2).replace('.', ','),
+                    Number(d.total_impostos || 0).toFixed(2).replace('.', ','),
+                    Number(d.carga_efetiva_pct || 0).toFixed(2).replace('.', ','),
+                    Number(d.credito_cbs_ibs || 0).toFixed(2).replace('.', ','),
+                    (d.status_sefaz || 'autorizada').toUpperCase()
+                ]);
+                Cfg.exportarCSV('documentos_fiscais_' + Cfg.onlyDigits(state.cnpj), cabecalho, linhas);
+                Cfg.notify('Planilha Excel (CSV) exportada com sucesso!');
+            });
+
             document.getElementById('btn-atalho-diag').addEventListener('click', () => ativarAba('diagnosticador'));
             document.getElementById('btn-refresh-all').addEventListener('click', async () => {
-                await carregarDocumentos();
-                await carregarNegociacoes();
+                await Promise.all([carregarDocumentos(), carregarNegociacoes()]);
                 Cfg.notify('Painel atualizado com sucesso.');
             });
 
             document.getElementById('btn-logout-cliente').addEventListener('click', async () => {
+                if (state.realtimeChannel) Cfg.db.removeChannel(state.realtimeChannel);
                 await Cfg.db.auth.signOut();
                 localStorage.removeItem('cnpjLogado');
                 window.location.href = 'index.html';
@@ -1020,8 +1662,7 @@
             });
 
             document.getElementById('btn-validar-chave').addEventListener('click', () => {
-                const raw = document.getElementById('input-chave-44').value;
-                const res = Diag.validarChave44(raw);
+                const res = Diag.validarChave44(document.getElementById('input-chave-44').value);
                 const box = document.getElementById('resultado-chave-44');
                 if (!res.valida) {
                     box.innerHTML = '<div class="alert-box critico">' + Cfg.escapeHtml(res.erro) + '</div>';
@@ -1037,6 +1678,24 @@
                 '</div>';
             });
 
+            document.getElementById('btn-diag-pdf').addEventListener('click', () => {
+                if (!state.ultimoDiag) return;
+                const d = state.ultimoDiag;
+                Cfg.imprimirRaioX({
+                    cliente_doc: state.cnpj,
+                    direcao: d.direcao,
+                    uf_origem: d.emitUf,
+                    uf_destino: d.destUf,
+                    status_sefaz: d.statusSefaz,
+                    chave_acesso: d.chaveAcesso,
+                    valor: d.valorTotal,
+                    total_impostos: d.totalImpostos,
+                    carga_efetiva_pct: d.cargaEfetivaPct,
+                    credito_cbs_ibs: d.creditoCbsIbs,
+                    detalhamento_impostos: d.tributos
+                }, state.empresa ? state.empresa.nome : '');
+            });
+
             document.getElementById('btn-diag-reforma').addEventListener('click', () => {
                 if (!state.ultimoDiag) return;
                 const d = state.ultimoDiag;
@@ -1047,6 +1706,7 @@
                 if (d.emitUf && d.emitUf !== '—') document.getElementById('neg-uf-origem').value = d.emitUf;
                 if (d.destUf && d.destUf !== '—') document.getElementById('neg-uf-destino').value = d.destUf;
                 ativarAba('reforma');
+                ativarSubAbaReforma('individual');
                 renderizarPreviewSimulacao(Neg.simularNegociacao(coletarFormNegociacao()));
             });
 
@@ -1058,14 +1718,80 @@
                 ativarAba('contato');
             });
 
+            // Ações da tabela de documentos (Ver Raio-X e Dúvida)
             document.getElementById('tbody-docs-cliente').addEventListener('click', (e) => {
-                const btn = e.target.closest('.btn-duvida-doc');
-                if (!btn) return;
-                const doc = state.docs[Number(btn.getAttribute('data-idx'))];
-                if (!doc) return;
-                document.getElementById('chat-categoria').value = 'documentacao';
-                document.getElementById('chat-input-msg').value = 'Dúvida sobre documento de ' + Cfg.fmtDateBR(doc.created_at) + ' no valor de ' + Cfg.fmtBRL(doc.valor) + '.';
+                const btnRaio = e.target.closest('.btn-ver-raiox');
+                if (btnRaio) {
+                    const doc = state.docsFiltrados[Number(btnRaio.getAttribute('data-idx'))];
+                    if (doc) abrirModalRaioX(doc);
+                    return;
+                }
+                const btnDuvida = e.target.closest('.btn-duvida-doc');
+                if (btnDuvida) {
+                    const doc = state.docsFiltrados[Number(btnDuvida.getAttribute('data-idx'))];
+                    if (!doc) return;
+                    document.getElementById('chat-categoria').value = 'documentacao';
+                    document.getElementById('chat-input-msg').value = 'Dúvida sobre documento de ' + Cfg.fmtDateBR(doc.created_at) + ' no valor de ' + Cfg.fmtBRL(doc.valor) + '.';
+                    ativarAba('contato');
+                }
+            });
+
+            document.getElementById('btn-fechar-raiox').addEventListener('click', fecharModalRaioX);
+            document.getElementById('modal-raiox-doc').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) fecharModalRaioX();
+            });
+            document.getElementById('btn-mr-pdf').addEventListener('click', () => {
+                if (state.docModalAtual) {
+                    const docClone = Object.assign({}, state.docModalAtual, {
+                        detalhamento_impostos: parseTributos(state.docModalAtual.detalhamento_impostos)
+                    });
+                    Cfg.imprimirRaioX(docClone, state.empresa ? state.empresa.nome : '');
+                }
+            });
+            document.getElementById('btn-mr-duvida').addEventListener('click', () => {
+                if (state.docModalAtual) {
+                    document.getElementById('chat-categoria').value = 'fiscal_impostos';
+                    document.getElementById('chat-input-msg').value = 'Dúvida sobre a nota de ' + Cfg.fmtDateBR(state.docModalAtual.created_at) + ' (' + Cfg.fmtBRL(state.docModalAtual.valor) + ').';
+                }
+                fecharModalRaioX();
                 ativarAba('contato');
+            });
+
+            // Auto-CNPJ & Máscaras
+            Cfg.aplicarMascaraCnpj(document.getElementById('neg-forn-cnpj'));
+            Cfg.aplicarMascaraCnpj(document.getElementById('cmp-a-cnpj'));
+            Cfg.aplicarMascaraCnpj(document.getElementById('cmp-b-cnpj'));
+
+            document.getElementById('btn-buscar-cnpj-neg').addEventListener('click', (e) => {
+                preencherFornecedorPorCnpj(e.currentTarget, 'neg-forn-cnpj', 'neg-forn-nome', 'neg-uf-origem', 'neg-forn-regime');
+            });
+            document.getElementById('btn-cnpj-a').addEventListener('click', (e) => {
+                preencherFornecedorPorCnpj(e.currentTarget, 'cmp-a-cnpj', 'cmp-a-nome', 'cmp-a-uf', 'cmp-a-regime');
+            });
+            document.getElementById('btn-cnpj-b').addEventListener('click', (e) => {
+                preencherFornecedorPorCnpj(e.currentTarget, 'cmp-b-cnpj', 'cmp-b-nome', 'cmp-b-uf', 'cmp-b-regime');
+            });
+
+            // Comparador A x B
+            document.getElementById('btn-rodar-comparador').addEventListener('click', executarComparadorAB);
+            document.getElementById('btn-enviar-vencedor-contador').addEventListener('click', () => {
+                if (!state.ultimoComparativo) return;
+                const { vencedor, perdedor, economia } = state.ultimoComparativo;
+                document.getElementById('neg-titulo').value = 'Comparativo ' + vencedor.dados.nome + ' × ' + perdedor.dados.nome;
+                document.getElementById('neg-forn-nome').value = vencedor.dados.nome;
+                document.getElementById('neg-forn-cnpj').value = vencedor.dados.cnpj;
+                document.getElementById('neg-forn-regime').value = vencedor.dados.fornecedorRegime;
+                document.getElementById('neg-uf-origem').value = vencedor.dados.ufOrigem;
+                document.getElementById('neg-uf-destino').value = vencedor.dados.ufDestino;
+                document.getElementById('neg-valor').value = vencedor.dados.valorProposta;
+                document.getElementById('neg-frete').value = vencedor.dados.valorFrete;
+                document.getElementById('neg-obs').value =
+                    'Comparativo A × B: ' + vencedor.dados.nome + ' (' + vencedor.dados.ufOrigem + ', líquido est. ' + Cfg.fmtBRL(vencedor.sim.custoLiquidoReal) +
+                    ') vs. ' + perdedor.dados.nome + ' (' + perdedor.dados.ufOrigem + ', líquido est. ' + Cfg.fmtBRL(perdedor.sim.custoLiquidoReal) +
+                    '). Economia estimada: ' + Cfg.fmtBRL(economia) + '. Solicito validação oficial do escritório.';
+                ativarSubAbaReforma('individual');
+                renderizarPreviewSimulacao(vencedor.sim);
+                Cfg.notify('Cenário vencedor carregado! Clique em "Pedir Auxílio Oficial do Escritório" para enviar.');
             });
 
             document.getElementById('btn-simular-neg').addEventListener('click', () => {
@@ -1140,6 +1866,7 @@
                 const ok = await verificarSessaoECarregarEmpresa();
                 if (!ok) return;
                 await Promise.all([carregarDocumentos(), carregarNegociacoes()]);
+                assinarChatTempoReal();
             });
         })();
     </script>
