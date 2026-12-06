@@ -23,6 +23,7 @@
             --accent-soft: rgba(59, 130, 246, 0.14);
             --warning: #f59e0b;
             --danger: #ef4444;
+            --whatsapp: #25d366;
             --text-main: #f9fafb;
             --text-muted: #9ca3af;
             --border: rgba(255, 255, 255, 0.08);
@@ -39,7 +40,7 @@
 
         .container {
             width: 100%;
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -110,11 +111,14 @@
             cursor: pointer;
             text-decoration: none;
             transition: all 0.2s;
+            text-align: center;
         }
         .btn-primary { background: var(--primary); color: #022c22; }
         .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
         .btn-accent { background: var(--accent); color: white; }
         .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-whatsapp { background: var(--whatsapp); color: #052e16; }
+        .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
         .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
         .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.2); }
         .btn-lg { padding: 14px 24px; font-size: 0.96rem; }
@@ -227,7 +231,7 @@
         .section-head {
             text-align: center;
             max-width: 740px;
-            margin: 0 auto 44px;
+            margin: 0 auto 38px;
         }
         .section-head h2 {
             font-size: clamp(1.6rem, 3vw, 2.3rem);
@@ -236,9 +240,11 @@
         }
         .section-head p { color: var(--text-muted); font-size: 0.98rem; }
 
-        /* Feature Grid */
+        /* Grids */
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+
         .feature-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
@@ -265,7 +271,7 @@
         .feature-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
         .feature-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
         .check-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-        .check-list li { font-size: 0.85rem; color: #d1d5db; display: flex; gap: 8px; align-items: flex-start; }
+        .check-list li { font-size: 0.84rem; color: #d1d5db; display: flex; gap: 8px; align-items: flex-start; }
         .check-list li::before { content: "✓"; color: var(--primary); font-weight: 800; flex-shrink: 0; }
 
         /* Steps */
@@ -365,28 +371,161 @@
         .demo-metric small { display: block; font-size: 0.74rem; color: var(--text-muted); }
         .demo-metric strong { display: block; font-size: 1.15rem; margin-top: 4px; }
 
-        /* Pricing */
+        /* Billing Cycle Toggle */
+        .billing-toggle-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .billing-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px;
+            gap: 4px;
+        }
+        .billing-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .billing-btn.active {
+            background: var(--primary);
+            color: #022c22;
+        }
+        .discount-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+        .billing-btn.active .discount-tag {
+            background: #022c22;
+            color: #6ee7b7;
+        }
+
+        /* Pricing Cards */
         .plan-card {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 28px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
         }
         .plan-card.featured {
             border-color: var(--primary);
-            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 18px 40px rgba(16, 185, 129, 0.1);
         }
-        .plan-price { font-size: 2rem; font-weight: 800; margin: 14px 0 6px; }
-        .plan-price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
-        .plan-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .plan-capacity {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #d1d5db;
+        }
+        .plan-old-price {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            min-height: 20px;
+            margin-top: 6px;
+        }
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 2px 0 4px;
+            line-height: 1.1;
+        }
+        .plan-price span {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .plan-annual-info {
+            font-size: 0.77rem;
+            color: #93c5fd;
+            font-weight: 600;
+            min-height: 20px;
+            margin-bottom: 4px;
+        }
+        .plan-unit-note {
+            font-size: 0.77rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .plan-desc { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; }
         .plan-card .btn { margin-top: auto; width: 100%; }
+
+        /* Commercial Contact Banner */
+        .contact-banner {
+            margin-top: 34px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 18px;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .contact-banner h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; }
+        .contact-banner p { color: var(--text-muted); font-size: 0.92rem; }
+        .contact-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .phone-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 0.94rem;
+            text-decoration: none;
+        }
+        .phone-chip:hover { border-color: var(--primary); }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 950;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 18px;
+            border-radius: 999px;
+            background: var(--whatsapp);
+            color: #052e16;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-decoration: none;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .whatsapp-float:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
         /* Footer */
         footer {
             border-top: 1px solid var(--border);
-            padding: 36px 0;
+            padding: 36px 0 84px;
             color: var(--text-muted);
             font-size: 0.85rem;
         }
@@ -397,7 +536,7 @@
             flex-wrap: wrap;
             gap: 16px;
         }
-        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
         .footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
         .footer-links a:hover { color: var(--text-main); }
 
@@ -473,8 +612,8 @@
                 <a href="#recursos">O que o sistema faz</a>
                 <a href="#portais">Escritório &amp; Clientes</a>
                 <a href="#simulador">Simulador ao Vivo</a>
-                <a href="#como-funciona">Como funciona</a>
-                <a href="#planos">Planos</a>
+                <a href="#planos">Planos &amp; Preços</a>
+                <a href="#contato">Contato</a>
             </nav>
 
             <div class="nav-actions">
@@ -616,7 +755,7 @@
                 <article class="feature-card">
                     <div class="feature-icon blue">🛡️</div>
                     <h3>Auditoria, Governança &amp; Segurança</h3>
-                    <p>Arquitetura pensada para crescer de 50 para milhares de CNPJs com rastreabilidade total e proteção de dados corporativos.</p>
+                    <p>Arquitetura pensada para crescer de 20 para milhares de CNPJs com rastreabilidade total e proteção de dados corporativos.</p>
                     <ul class="check-list">
                         <li>Auditoria global de lançamentos com exclusão controlada</li>
                         <li>Separação estrita entre área do contador e área do cliente</li>
@@ -681,7 +820,7 @@
         </div>
     </section>
 
-    <!-- SIMULADOR AO VIVO (USANDO OS MÓDULOS REAIS DO SISTEMA) -->
+    <!-- SIMULADOR AO VIVO -->
     <section id="simulador" class="section">
         <div class="container">
             <div class="section-head">
@@ -770,52 +909,109 @@
         </div>
     </section>
 
-    <!-- PLANOS PARA ESCRITÓRIOS -->
+    <!-- PLANOS E PREÇOS -->
     <section id="planos" class="section">
         <div class="container">
             <div class="section-head">
-                <h2>Planos por porte de escritório</h2>
-                <p>Uma assinatura única para a contabilidade — toda a equipe e todos os clientes da faixa inclusos.</p>
+                <h2>Planos e investimento por porte de escritório</h2>
+                <p>Assinatura única para a contabilidade — equipe ilimitada e todos os clientes da faixa inclusos. Economize <strong>20%</strong> no plano anual.</p>
             </div>
 
-            <div class="grid-3">
-                <div class="plan-card">
-                    <span class="pill">Starter</span>
-                    <div class="plan-price">Até 50 <span>CNPJs ativos</span></div>
-                    <p class="plan-desc">Ideal para escritórios em expansão que querem profissionalizar o relacionamento e a consultoria fiscal.</p>
+            <!-- SELETOR MENSAL / ANUAL -->
+            <div class="billing-toggle-wrap">
+                <div class="billing-toggle" role="group" aria-label="Periodicidade de cobrança">
+                    <button type="button" class="billing-btn" data-billing="mensal">Mensal</button>
+                    <button type="button" class="billing-btn active" data-billing="anual">Anual <span class="discount-tag">20% OFF</span></button>
+                </div>
+            </div>
+
+            <div class="grid-4">
+                <!-- PLANO ESSENCIAL (20 CNPJs) -->
+                <div class="plan-card" data-plan="essencial">
+                    <span class="pill">Essencial • Entrada</span>
+                    <div class="plan-capacity">Até 20 CNPJs ativos</div>
+                    <div class="plan-old-price" data-old-price></div>
+                    <div class="plan-price"><span style="color:var(--text-main);font-size:inherit;font-weight:inherit;" data-price-val>R$ 196</span> <span>/mês</span></div>
+                    <div class="plan-annual-info" data-annual-info></div>
+                    <div class="plan-unit-note" data-unit-note></div>
+                    <p class="plan-desc">Feito para contadores autônomos e escritórios menores que querem entregar tecnologia de ponta desde o início.</p>
                     <ul class="check-list" style="margin-bottom:22px;">
                         <li>Equipe ilimitada do escritório</li>
-                        <li>Portal do Cliente para até 50 empresas</li>
-                        <li>Diagnosticador Fiscal + 27 Estados</li>
-                        <li>Mesa de Negociações Reforma 2027 + Chat</li>
+                        <li>Portal do Cliente para até 20 CNPJs</li>
+                        <li>Diagnosticador Fiscal (XML + Chave 44 + 27 UFs)</li>
+                        <li>Mesa Reforma 2027 (CBS/IBS) + Chat</li>
+                        <li>CNPJ adicional: R$ 11,90/mês</li>
                     </ul>
-                    <a href="admin.html" class="btn btn-outline">Começar no Starter</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-plan-cta>Contratar Essencial</a>
                 </div>
 
-                <div class="plan-card featured">
+                <!-- PLANO STARTER (50 CNPJs) -->
+                <div class="plan-card" data-plan="starter">
+                    <span class="pill">Starter</span>
+                    <div class="plan-capacity">Até 50 CNPJs ativos</div>
+                    <div class="plan-old-price" data-old-price></div>
+                    <div class="plan-price"><span style="color:var(--text-main);font-size:inherit;font-weight:inherit;" data-price-val>R$ 396</span> <span>/mês</span></div>
+                    <div class="plan-annual-info" data-annual-info></div>
+                    <div class="plan-unit-note" data-unit-note></div>
+                    <p class="plan-desc">Ideal para escritórios em expansão que querem padronizar documentos e escalar consultoria tributária.</p>
+                    <ul class="check-list" style="margin-bottom:22px;">
+                        <li>Tudo do plano Essencial</li>
+                        <li>Portal do Cliente para até 50 CNPJs</li>
+                        <li>Central de Chamados por categoria</li>
+                        <li>Histórico completo de pareceres</li>
+                        <li>CNPJ adicional: R$ 9,90/mês</li>
+                    </ul>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-plan-cta>Contratar Starter</a>
+                </div>
+
+                <!-- PLANO GROWTH (150 CNPJs) -->
+                <div class="plan-card featured" data-plan="growth">
                     <span class="pill green">Mais Escolhido • Growth</span>
-                    <div class="plan-price">Até 150 <span>CNPJs ativos</span></div>
-                    <p class="plan-desc">Para escritórios consolidados que querem escalar atendimento consultivo e auditoria em lote.</p>
+                    <div class="plan-capacity">Até 150 CNPJs ativos</div>
+                    <div class="plan-old-price" data-old-price></div>
+                    <div class="plan-price"><span style="color:var(--text-main);font-size:inherit;font-weight:inherit;" data-price-val>R$ 796</span> <span>/mês</span></div>
+                    <div class="plan-annual-info" data-annual-info></div>
+                    <div class="plan-unit-note" data-unit-note></div>
+                    <p class="plan-desc">Para escritórios consolidados que buscam escala no diagnóstico em lote e atendimento consultivo recorrente.</p>
                     <ul class="check-list" style="margin-bottom:22px;">
                         <li>Tudo do plano Starter</li>
-                        <li>Portal do Cliente para até 150 empresas</li>
-                        <li>Diagnosticador em lote com roteamento automático</li>
-                        <li>Notas internas da equipe e histórico completo</li>
+                        <li>Portal do Cliente para até 150 CNPJs</li>
+                        <li>Diagnosticador em Lote com roteamento por CNPJ</li>
+                        <li>Notas internas da equipe no chat</li>
+                        <li>Suporte prioritário no WhatsApp</li>
                     </ul>
-                    <a href="admin.html" class="btn btn-primary">Começar no Growth</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-plan-cta>Contratar Growth</a>
                 </div>
 
-                <div class="plan-card">
+                <!-- PLANO SCALE / ENTERPRISE (500 CNPJs) -->
+                <div class="plan-card" data-plan="enterprise">
                     <span class="pill">Scale / Enterprise</span>
-                    <div class="plan-price">500+ <span>CNPJs ativos</span></div>
-                    <p class="plan-desc">Operação de alto volume com personalização de marca do escritório e suporte dedicado.</p>
+                    <div class="plan-capacity">Até 500 CNPJs (expansível)</div>
+                    <div class="plan-old-price" data-old-price></div>
+                    <div class="plan-price"><span style="color:var(--text-main);font-size:inherit;font-weight:inherit;" data-price-val>R$ 1.752</span> <span>/mês</span></div>
+                    <div class="plan-annual-info" data-annual-info></div>
+                    <div class="plan-unit-note" data-unit-note></div>
+                    <p class="plan-desc">Operação de alto volume com identidade do escritório, integrações dedicadas e implantação assistida.</p>
                     <ul class="check-list" style="margin-bottom:22px;">
                         <li>Tudo do plano Growth</li>
-                        <li>Personalização visual do escritório</li>
-                        <li>Integrações fiscais dedicadas (SEFAZ / Open Finance)</li>
-                        <li>Implantação assistida da carteira</li>
+                        <li>Portal do Cliente para até 500 CNPJs</li>
+                        <li>Personalização visual (logo e cores)</li>
+                        <li>Integrações SEFAZ DF-e / Open Finance</li>
+                        <li>Implantação assistida e treinamento</li>
                     </ul>
-                    <a href="admin.html" class="btn btn-outline">Falar com Especialista</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-plan-cta>Falar sobre Enterprise</a>
+                </div>
+            </div>
+
+            <!-- FAIXA DE CONTATO COMERCIAL -->
+            <div id="contato" class="contact-banner">
+                <div>
+                    <h3>Quer agendar uma demonstração ou montar um plano sob medida?</h3>
+                    <p>Fale direto com nosso atendimento comercial pelo WhatsApp ou ligação e coloque seu escritório no ar hoje mesmo.</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="tel:+5546991400928" class="phone-chip">📞 (46) 9 9140-0928</a>
+                    <a href="https://wa.me/5546991400928?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20melhor%20o%20Prisma%20Finance%20para%20meu%20escrit%C3%B3rio%20de%20contabilidade." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">💬 Chamar no WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -825,16 +1021,23 @@
     <footer>
         <div class="container footer-inner">
             <div>
-                <strong style="color:var(--text-main);">Prisma Finance</strong> — Plataforma B2B2B de Inteligência Fiscal, Documentação e Reforma Tributária 2027.
+                <strong style="color:var(--text-main);">Prisma Finance</strong> — Plataforma B2B2B de Inteligência Fiscal, Documentação e Reforma Tributária 2027.<br>
+                <span>Contato comercial / WhatsApp: <a href="https://wa.me/5546991400928" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none; font-weight:700;">(46) 9 9140-0928</a></span>
             </div>
             <div class="footer-links">
                 <a href="#recursos">Recursos</a>
                 <a href="#simulador">Simulador</a>
+                <a href="#planos">Planos</a>
                 <a href="admin.html">Portal do Escritório</a>
                 <a href="#" data-open-login>Portal do Cliente</a>
             </div>
         </div>
     </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5546991400928?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Prisma%20Finance%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar no WhatsApp (46) 9 9140-0928">
+        💬 <span>(46) 9 9140-0928</span>
+    </a>
 
     <!-- MODAL DE LOGIN UNIFICADO -->
     <div id="modal-login" class="modal-overlay" aria-hidden="true">
@@ -877,6 +1080,76 @@
             const Cfg = window.PrismaConfig;
             const Matriz = window.PrismaMatrizEstados;
             const Diag = window.PrismaDiagnosticador;
+            const WHATSAPP_NUM = '5546991400928';
+
+            // --- TABELA DINÂMICA DE PLANOS (MENSAL vs ANUAL 20% OFF) ---
+            const PLANOS_CONFIG = {
+                essencial: { nome: 'Essencial', cnpjs: 20, mensal: 245, anualMes: 196 },
+                starter: { nome: 'Starter', cnpjs: 50, mensal: 495, anualMes: 396 },
+                growth: { nome: 'Growth', cnpjs: 150, mensal: 995, anualMes: 796 },
+                enterprise: { nome: 'Scale / Enterprise', cnpjs: 500, mensal: 2190, anualMes: 1752 }
+            };
+
+            function formatarInteiroBR(valor) {
+                return 'R$ ' + Number(valor).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+            }
+
+            function formatarUnitarioBR(valor) {
+                return 'R$ ' + Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function atualizarCicloPlanos(ciclo) {
+                const isAnual = ciclo === 'anual';
+
+                document.querySelectorAll('.billing-btn[data-billing]').forEach((btn) => {
+                    btn.classList.toggle('active', btn.getAttribute('data-billing') === ciclo);
+                });
+
+                document.querySelectorAll('.plan-card[data-plan]').forEach((card) => {
+                    const key = card.getAttribute('data-plan');
+                    const cfg = PLANOS_CONFIG[key];
+                    if (!cfg) return;
+
+                    const precoAtual = isAnual ? cfg.anualMes : cfg.mensal;
+                    const totalAnual = cfg.anualMes * 12;
+                    const economiaAnual = (cfg.mensal - cfg.anualMes) * 12;
+                    const custoUnitario = precoAtual / cfg.cnpjs;
+
+                    const oldPriceEl = card.querySelector('[data-old-price]');
+                    const priceValEl = card.querySelector('[data-price-val]');
+                    const annualInfoEl = card.querySelector('[data-annual-info]');
+                    const unitNoteEl = card.querySelector('[data-unit-note]');
+                    const ctaEl = card.querySelector('[data-plan-cta]');
+
+                    if (oldPriceEl) {
+                        oldPriceEl.textContent = isAnual ? ('De ' + formatarInteiroBR(cfg.mensal) + '/mês') : '';
+                    }
+                    if (priceValEl) {
+                        priceValEl.textContent = formatarInteiroBR(precoAtual);
+                    }
+                    if (annualInfoEl) {
+                        annualInfoEl.textContent = isAnual
+                            ? (formatarInteiroBR(totalAnual) + '/ano • Economize ' + formatarInteiroBR(economiaAnual))
+                            : 'Sem fidelidade • Cancele quando quiser';
+                    }
+                    if (unitNoteEl) {
+                        unitNoteEl.textContent = formatarUnitarioBR(custoUnitario) + ' por CNPJ (carteira cheia)';
+                    }
+                    if (ctaEl) {
+                        const cicloLabel = isAnual
+                            ? ('Anual com 20% OFF (' + formatarInteiroBR(cfg.anualMes) + '/mês)')
+                            : ('Mensal (' + formatarInteiroBR(cfg.mensal) + '/mês)');
+                        const msg = 'Olá! Quero contratar o plano ' + cfg.nome + ' (até ' + cfg.cnpjs + ' CNPJs) na modalidade ' + cicloLabel + ' do Prisma Finance.';
+                        ctaEl.href = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(msg);
+                    }
+                });
+            }
+
+            document.querySelectorAll('.billing-btn[data-billing]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    atualizarCicloPlanos(e.currentTarget.getAttribute('data-billing'));
+                });
+            });
 
             // --- MODAL DE LOGIN ---
             const modalLogin = document.getElementById('modal-login');
@@ -1051,6 +1324,8 @@
             });
 
             document.addEventListener('DOMContentLoaded', () => {
+                atualizarCicloPlanos('anual');
+
                 if (Matriz) {
                     Matriz.popularSelectEstados(document.getElementById('demo-uf-orig'), 'SP');
                     Matriz.popularSelectEstados(document.getElementById('demo-uf-dest'), 'RN');
