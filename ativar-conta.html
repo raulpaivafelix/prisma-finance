@@ -3,85 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prisma Finance - Ativar Conta</title>
+    <title>Ativar Conta | Prisma Finance</title>
+    <link rel="icon" type="image/png" href="assets/prisma-brasao.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/prisma-brasao.png">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #111827; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .container { background-color: #1f2937; padding: 40px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); width: 100%; max-width: 400px; text-align: center; }
-        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: 1px solid #374151; background: #111827; color: white; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background-color: #059669; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 15px; }
-        button:hover { background-color: #047857; }
-        .msg { margin-top: 15px; font-size: 0.9rem; color: #9ca3af; }
+        :root {
+            --bg-dark: #030712;
+            --bg-surface: #111827;
+            --bg-card: #1f2937;
+            --primary: #10b981;
+            --danger: #ef4444;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #0f172a 0%, var(--bg-dark) 65%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 34px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+        .brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+        .brand strong { font-size: 1.2rem; display: block; }
+        .brand small { color: var(--primary); font-size: 0.76rem; font-weight: 700; }
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.94rem;
+            outline: none;
+        }
+        .field input:focus { border-color: var(--primary); }
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #022c22;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .msg-box { margin-top: 14px; padding: 11px 13px; border-radius: 9px; font-size: 0.85rem; display: none; }
+        .msg-box.error { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: #fecaca; }
+        .msg-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid var(--primary); color: #a7f3d0; }
+        .back-link { display: block; text-align: center; margin-top: 18px; color: #93c5fd; font-size: 0.84rem; font-weight: 700; text-decoration: none; }
     </style>
 </head>
 <body>
+    <main class="card">
+        <div class="brand">
+            <img src="assets/prisma-brasao.png" alt="Prisma Finance" onerror="this.style.display='none'">
+            <div>
+                <strong>Prisma Finance</strong>
+                <small>Ativação de Conta &amp; Nova Senha</small>
+            </div>
+        </div>
 
-    <div class="container">
-        <h2 style="margin-top: 0;">Ativação de Conta</h2>
-        <p style="font-size: 0.9rem; color: #9ca3af; margin-bottom: 25px;">
-            Insira o e-mail registado no seu contrato Prisma Finance para definir a sua senha de acesso seguro.
-        </p>
+        <p class="subtitle" id="status-subtitle">Defina sua senha pessoal (mínimo de 6 caracteres) para liberar seu acesso ao Prisma Finance.</p>
 
-        <input type="email" id="emailRegistro" placeholder="Seu E-mail Profissional" required>
-        <input type="password" id="senhaRegistro" placeholder="Crie uma Senha (mín. 6 caracteres)" required>
-        <input type="password" id="senhaConfirma" placeholder="Confirme a Senha" required>
+        <form id="form-definir-senha">
+            <div class="field">
+                <label for="nova-senha">Nova Senha</label>
+                <input type="password" id="nova-senha" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+            </div>
+            <div class="field">
+                <label for="confirma-senha">Confirmar Nova Senha</label>
+                <input type="password" id="confirma-senha" required minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+            </div>
+            <button type="submit" id="btn-salvar-senha" class="btn">Salvar Senha e Entrar</button>
+            <div id="ativar-msg" class="msg-box"></div>
+        </form>
 
-        <button onclick="ativarContaCliente()">Ativar Conta e Entrar</button>
-        
-        <div id="mensagemAlerta" class="msg"></div>
-    </div>
+        <a href="index.html?login=1" class="back-link">← Voltar para a tela inicial</a>
+    </main>
 
-    <!-- SCRIPT DE CONEXÃO AO SUPABASE (Cole aqui o seu bloco com as chaves oficiais) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
     <script>
-        // Substitua pelas suas chaves reais do Supabase
-        const supabaseUrl = 'SUA_URL_AQUI';
-        const supabaseKey = 'SUA_CHAVE_AQUI';
-        const prismaDB = window.supabase.createClient(supabaseUrl, supabaseKey);
+        (function () {
+            'use strict';
 
-        async function ativarContaCliente() {
-            const email = document.getElementById('emailRegistro').value;
-            const senha = document.getElementById('senhaRegistro').value;
-            const confirma = document.getElementById('senhaConfirma').value;
-            const aviso = document.getElementById('mensagemAlerta');
+            const Cfg = window.PrismaConfig;
+            const form = document.getElementById('form-definir-senha');
+            const btn = document.getElementById('btn-salvar-senha');
+            const msg = document.getElementById('ativar-msg');
+            const subtitle = document.getElementById('status-subtitle');
 
-            if (senha !== confirma) {
-                aviso.style.color = '#ef4444';
-                aviso.innerText = "As senhas não coincidem. Tente novamente.";
-                return;
+            function showMsg(text, isError) {
+                msg.textContent = text;
+                msg.className = 'msg-box ' + (isError ? 'error' : 'ok');
             }
 
-            if (senha.length < 6) {
-                aviso.style.color = '#ef4444';
-                aviso.innerText = "A senha deve ter pelo menos 6 caracteres.";
-                return;
+            async function verificarLinkAtivo() {
+                if (!Cfg || !Cfg.db) return;
+                const { data } = await Cfg.db.auth.getSession();
+                if (data && data.session && data.session.user) {
+                    subtitle.textContent = 'Conta identificada: ' + data.session.user.email + '. Crie sua nova senha abaixo.';
+                }
             }
 
-            aviso.style.color = '#3b82f6';
-            aviso.innerText = "A criar o seu cofre seguro...";
-
-            try {
-                // Função do Supabase que cria a conta e guarda a senha encriptada
-                const { data, error } = await prismaDB.auth.signUp({
-                    email: email,
-                    password: senha
+            if (Cfg && Cfg.db) {
+                Cfg.db.auth.onAuthStateChange((event, session) => {
+                    if ((event === 'PASSWORD_RECOVERY' || event === 'SIGNED_IN') && session && session.user) {
+                        subtitle.textContent = 'Conta identificada: ' + session.user.email + '. Crie sua nova senha abaixo.';
+                    }
                 });
-
-                if (error) throw error;
-
-                aviso.style.color = '#10b981';
-                aviso.innerText = "Conta ativada com sucesso! A redirecionar...";
-                
-                // Redireciona o cliente para a página de Login após o sucesso
-                setTimeout(() => {
-                    window.location.replace('index.html'); 
-                }, 2000);
-
-            } catch (err) {
-                console.error(err);
-                aviso.style.color = '#ef4444';
-                aviso.innerText = "Erro ao ativar conta: " + err.message;
             }
-        }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const s1 = document.getElementById('nova-senha').value;
+                const s2 = document.getElementById('confirma-senha').value;
+
+                if (s1.length < 6) {
+                    showMsg('A senha precisa ter pelo menos 6 caracteres.', true);
+                    return;
+                }
+                if (s1 !== s2) {
+                    showMsg('As duas senhas não conferem.', true);
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Salvando senha...';
+                msg.className = 'msg-box';
+
+                try {
+                    const { data, error } = await Cfg.db.auth.updateUser({ password: s1 });
+                    if (error) throw error;
+
+                    showMsg('Senha definida com sucesso! Redirecionando...', false);
+                    const email = (data && data.user && data.user.email) ? data.user.email.toLowerCase() : '';
+
+                    const { data: equipe } = await Cfg.db
+                        .from('equipe_prisma')
+                        .select('email')
+                        .ilike('email', email)
+                        .limit(1)
+                        .maybeSingle();
+
+                    setTimeout(() => {
+                        if (equipe) {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    }, 1200);
+                } catch (err) {
+                    showMsg('Link expirado ou inválido. Solicite um novo link em "Esqueci minha senha".', true);
+                    btn.disabled = false;
+                    btn.textContent = 'Salvar Senha e Entrar';
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', verificarLinkAtivo);
+        })();
     </script>
 </body>
 </html>
