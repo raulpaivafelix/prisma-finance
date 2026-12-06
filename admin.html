@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal do Escritório | Prisma OS</title>
+    <meta name="theme-color" content="#030712">
     <link rel="icon" type="image/png" href="assets/prisma-brasao.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/prisma-brasao.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/prisma-brasao.png">
@@ -17,7 +18,9 @@
             --bg-surface: #111827;
             --bg-card: #1f2937;
             --primary: #3b82f6;
+            --primary-soft: rgba(59, 130, 246, 0.14);
             --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.14);
             --warning: #f59e0b;
             --danger: #ef4444;
             --text-main: #f9fafb;
@@ -25,13 +28,13 @@
             --border: rgba(255, 255, 255, 0.08);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; }
+        body { background: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; overflow-x: hidden; }
 
         /* Login Overlay */
         #admin-login-screen {
             position: fixed;
             inset: 0;
-            background: var(--bg-dark);
+            background: radial-gradient(circle at top, #0f172a 0%, var(--bg-dark) 65%);
             z-index: 200000;
             display: flex;
             align-items: center;
@@ -41,14 +44,55 @@
         .login-box {
             background: var(--bg-surface);
             border: 1px solid rgba(59, 130, 246, 0.35);
-            border-radius: 16px;
-            padding: 36px;
+            border-radius: 18px;
+            padding: 34px;
             width: 100%;
-            max-width: 420px;
+            max-width: 430px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
         }
         .login-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
-        .login-box p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+        .login-box p { color: var(--text-muted); font-size: 0.87rem; margin-bottom: 20px; line-height: 1.45; }
+
+        /* Mobile Topbar */
+        .mobile-topbar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1200;
+        }
+        .mobile-brand { display: flex; align-items: center; gap: 10px; }
+        .mobile-brand img { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; }
+        .mobile-brand strong { font-size: 0.98rem; }
+        .btn-menu-mobile {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1300;
+        }
+        .sidebar-backdrop.open { display: block; }
 
         /* Sidebar */
         .sidebar {
@@ -59,22 +103,33 @@
             flex-direction: column;
             padding: 20px;
             flex-shrink: 0;
+            z-index: 1400;
         }
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 10px;
             padding-bottom: 18px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             border-bottom: 1px solid var(--border);
         }
-        .logo-area img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
-        .logo-area strong { font-size: 1.08rem; display: block; }
-        .logo-area small { color: var(--primary); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; }
+        .logo-left { display: flex; align-items: center; gap: 12px; }
+        .logo-left img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
+        .logo-left strong { font-size: 1.08rem; display: block; line-height: 1.15; }
+        .logo-left small { color: var(--primary); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+        .btn-close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
 
         .menu-section {
             color: var(--text-muted);
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -84,19 +139,20 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding: 11px 14px;
             color: var(--text-muted);
             text-decoration: none;
             border-radius: 9px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             cursor: pointer;
             transition: 0.2s;
             margin-bottom: 4px;
             border-left: 3px solid transparent;
         }
         .menu-item:hover, .menu-item.active {
-            background: rgba(59, 130, 246, 0.12);
+            background: var(--primary-soft);
             color: var(--primary);
             border-left-color: var(--primary);
         }
@@ -118,31 +174,31 @@
             border-top: 2px solid var(--primary);
             border-radius: 12px;
         }
-        .user-profile strong { display: block; font-size: 0.88rem; }
-        .user-profile small { color: var(--primary); font-size: 0.75rem; font-weight: 700; display: block; margin-top: 2px; }
+        .user-profile strong { display: block; font-size: 0.85rem; word-break: break-all; }
+        .user-profile small { color: var(--primary); font-size: 0.74rem; font-weight: 700; display: block; margin-top: 3px; }
 
         /* Main */
-        .main-content { flex: 1; padding: 30px 36px; overflow-y: auto; max-height: 100vh; }
+        .main-content { flex: 1; padding: 28px 34px; overflow-y: auto; max-height: 100vh; width: 100%; }
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
-        .header h1 { font-size: 1.7rem; font-weight: 800; color: var(--text-main); }
-        .header p { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
+        .header h1 { font-size: 1.65rem; font-weight: 800; color: var(--text-main); }
+        .header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
         .panel {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 22px;
+            padding: 20px;
             margin-bottom: 20px;
         }
         .panel-header {
@@ -157,7 +213,7 @@
         .panel-header p { color: var(--text-muted); font-size: 0.84rem; margin-top: 3px; }
 
         .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
-        .kpi-value { font-size: 1.65rem; font-weight: 800; margin-top: 8px; }
+        .kpi-value { font-size: 1.6rem; font-weight: 800; margin-top: 8px; }
 
         /* Buttons & Forms */
         .btn {
@@ -169,36 +225,61 @@
             border-radius: 9px;
             border: 1px solid transparent;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             transition: 0.2s;
+            white-space: nowrap;
         }
         .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { filter: brightness(1.08); }
         .btn-success { background: var(--success); color: #022c22; }
+        .btn-success:hover { filter: brightness(1.06); }
         .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: var(--danger); }
+        .btn-danger:hover { background: var(--danger); color: white; }
         .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
-        .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); }
+        .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .field { margin-bottom: 14px; }
-        .field label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
+        .field label { display: block; font-size: 0.79rem; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
         .field input, .field select, .field textarea {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border-radius: 9px;
             border: 1px solid var(--border);
             background: var(--bg-card);
             color: var(--text-main);
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             outline: none;
         }
         .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+        .input-action-row { display: flex; gap: 6px; }
+        .input-action-row input { flex: 1; }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .filter-bar input, .filter-bar select {
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .filter-bar input { flex: 1; min-width: 210px; }
 
         /* Tables & Pills */
         .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-        th { text-align: left; padding: 11px 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.76rem; text-transform: uppercase; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        th { text-align: left; padding: 11px 10px; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.75rem; text-transform: uppercase; }
         td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
         .pill {
             display: inline-block;
@@ -206,10 +287,10 @@
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 700;
-            background: rgba(59, 130, 246, 0.18);
+            background: var(--primary-soft);
             color: #93c5fd;
         }
-        .pill.green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+        .pill.green { background: var(--success-soft); color: #6ee7b7; }
         .pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
         .pill.red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
@@ -222,11 +303,31 @@
             background: rgba(59, 130, 246, 0.06);
             cursor: pointer;
             display: block;
+            transition: 0.2s;
         }
+        .dropzone:hover { background: rgba(59, 130, 246, 0.11); }
         .dropzone input { display: none; }
 
-        /* Chat Split */
-        .chat-layout { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
+        /* Chat Split + Realtime */
+        .realtime-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--success-soft);
+        }
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+        .chat-layout { display: grid; grid-template-columns: 270px 1fr; gap: 18px; }
         .chat-clients {
             background: rgba(0, 0, 0, 0.22);
             border: 1px solid var(--border);
@@ -245,6 +346,10 @@
             color: var(--text-main);
             cursor: pointer;
             margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
         }
         .chat-client-btn:hover, .chat-client-btn.active { background: rgba(59, 130, 246, 0.18); }
         .chat-client-btn small { display: block; color: var(--text-muted); font-family: monospace; font-size: 0.74rem; }
@@ -277,28 +382,31 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
             z-index: 150000;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.22s ease;
+            transition: opacity 0.2s ease;
         }
         .modal-overlay.ativo { opacity: 1; pointer-events: auto; }
         .modal-box {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 26px;
+            padding: 24px;
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             max-height: 90vh;
             overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
         }
-        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .modal-box.wide { max-width: 780px; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
         .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; }
 
         /* Toast */
@@ -310,8 +418,8 @@
             padding: 13px 18px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.88rem;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            font-size: 0.87rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
             transform: translateX(120%);
             transition: transform 0.28s ease;
         }
@@ -319,10 +427,24 @@
         .custom-toast.error { border-color: var(--danger); color: #fecaca; }
 
         @media (max-width: 960px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-            .main-content { max-height: none; padding: 20px; }
+            body { display: block; padding-top: 60px; }
+            .mobile-topbar { display: flex; }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                transform: translateX(-105%);
+                transition: transform 0.25s ease;
+                box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .btn-close-sidebar { display: inline-block; }
+            .main-content { max-height: none; padding: 18px 16px 34px; }
+            .header h1 { font-size: 1.35rem; }
             .chat-layout { grid-template-columns: 1fr; }
+            .msg-bubble { max-width: 90%; }
         }
     </style>
 </head>
@@ -331,34 +453,51 @@
     <div id="admin-login-screen">
         <div class="login-box">
             <h2>Portal do Escritório</h2>
-            <p>Autentique-se com seu e-mail profissional para gerenciar clientes, notas fiscais e pareceres da Reforma Tributária.</p>
+            <p>Acesso exclusivo para sócios e analistas cadastrados na equipe contábil. Clientes são redirecionados automaticamente ao cofre da empresa.</p>
             <form id="form-login-master">
                 <div class="field">
                     <label for="master-email">E-mail Profissional</label>
-                    <input type="email" id="master-email" required placeholder="contador@escritorio.com.br">
+                    <input type="email" id="master-email" required autocomplete="email" placeholder="contador@escritorio.com.br">
                 </div>
                 <div class="field">
                     <label for="master-pwd">Senha</label>
-                    <input type="password" id="master-pwd" required placeholder="••••••••">
+                    <input type="password" id="master-pwd" required autocomplete="current-password" placeholder="••••••••">
                 </div>
                 <button type="submit" id="btn-login-master" class="btn btn-primary" style="width:100%;padding:13px;">Autenticar no Escritório</button>
             </form>
+            <div style="text-align:center;margin-top:16px;">
+                <a href="index.html" style="color:var(--text-muted);font-size:0.82rem;text-decoration:none;">← Voltar para a página inicial</a>
+            </div>
         </div>
     </div>
 
-    <aside class="sidebar">
-        <div class="logo-area">
+    <!-- BARRA SUPERIOR MOBILE -->
+    <div class="mobile-topbar">
+        <div class="mobile-brand">
             <img src="assets/prisma-brasao.png" alt="Prisma OS" onerror="this.style.display='none'">
-            <div>
-                <strong id="admin-firm-title">Prisma Finance</strong>
-                <small>Portal do Escritório</small>
+            <strong id="mobile-admin-firm">Prisma Escritório</strong>
+        </div>
+        <button type="button" class="btn-menu-mobile" id="btn-open-sidebar" aria-label="Abrir menu">☰</button>
+    </div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="app-sidebar" class="sidebar">
+        <div class="logo-area">
+            <div class="logo-left">
+                <img src="assets/prisma-brasao.png" alt="Prisma OS" onerror="this.style.display='none'">
+                <div>
+                    <strong id="admin-firm-title">Prisma Finance</strong>
+                    <small>Portal do Escritório</small>
+                </div>
             </div>
+            <button type="button" class="btn-close-sidebar" id="btn-close-sidebar" aria-label="Fechar menu">&times;</button>
         </div>
 
         <nav>
             <div class="menu-section">Gestão Contábil</div>
             <a class="menu-item active" data-tab="visao"><span>📊 Torre de Controle</span></a>
-            <a class="menu-item" data-tab="carteira"><span>🏢 Carteira & Acessos</span></a>
+            <a class="menu-item" data-tab="carteira"><span>🏢 Carteira &amp; Acessos</span></a>
             <a class="menu-item" data-tab="equipe"><span>👥 Equipe do Escritório</span></a>
 
             <div class="menu-section">Operação Fiscal</div>
@@ -367,7 +506,10 @@
                 <span>⚖️ Reforma 2027 (Pareceres)</span>
                 <span class="badge-count" id="badge-neg-pendentes">0</span>
             </a>
-            <a class="menu-item" data-tab="chamados"><span>💬 Central de Chamados</span></a>
+            <a class="menu-item" data-tab="chamados">
+                <span>💬 Central de Chamados</span>
+                <span class="badge-count" id="badge-chat-admin-unread">0</span>
+            </a>
 
             <div class="menu-section">Ações Rápidas</div>
             <a class="menu-item" id="btn-menu-novo-lancamento" style="color: var(--success);"><span>➕ Novo Lançamento</span></a>
@@ -380,13 +522,14 @@
         </div>
     </aside>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
         <header class="header">
             <div>
                 <h1 id="painel-titulo">Torre de Controle do Escritório</h1>
                 <p id="painel-subtitulo">Visão consolidada da carteira de clientes, lançamentos fiscais e demandas da Reforma Tributária.</p>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;" id="header-btn-area">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="header-btn-area">
                 <button type="button" class="btn btn-outline" id="btn-recarregar-tudo">🔄 Atualizar</button>
                 <button type="button" class="btn btn-primary" id="btn-abrir-novo-cliente">+ Novo Cliente</button>
             </div>
@@ -408,7 +551,7 @@
                     <div class="kpi-value" id="kpi-admin-impostos" style="color:var(--warning);">R$ 0,00</div>
                 </div>
                 <div class="panel" style="margin-bottom:0;">
-                    <div class="kpi-label">Negociações Aguardando Parecer</div>
+                    <div class="kpi-label">Negociações Pendentes</div>
                     <div class="kpi-value" id="kpi-admin-pendentes" style="color:var(--danger);">0</div>
                 </div>
             </div>
@@ -416,22 +559,42 @@
             <div class="panel" style="margin-top: 20px;">
                 <div class="panel-header">
                     <div>
-                        <h3>Auditoria Global de Lançamentos & Notas</h3>
-                        <p>Todos os documentos lançados ou diagnosticados para a carteira de clientes.</p>
+                        <h3>Auditoria Global de Lançamentos &amp; Notas</h3>
+                        <p>Filtre, reabra o Raio-X/PDF ou exporte os lançamentos de toda a carteira para Excel.</p>
                     </div>
-                    <button type="button" class="btn btn-success btn-sm" id="btn-atalho-lancamento">+ Novo Lançamento</button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-exportar-docs-admin">📥 Exportar Excel (CSV)</button>
+                        <button type="button" class="btn btn-success btn-sm" id="btn-atalho-lancamento">+ Novo Lançamento</button>
+                    </div>
                 </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="filtro-admin-doc-busca" placeholder="Buscar por empresa, CNPJ, chave SEFAZ ou UF...">
+                    <select id="filtro-admin-doc-dir">
+                        <option value="todas">Todas as Direções</option>
+                        <option value="entrada">Entradas</option>
+                        <option value="saida">Saídas</option>
+                        <option value="devolucao">Devoluções</option>
+                    </select>
+                    <select id="filtro-admin-doc-status">
+                        <option value="todos">Todos os Status</option>
+                        <option value="autorizada">Autorizadas</option>
+                        <option value="cancelada">Canceladas</option>
+                        <option value="denegada">Denegadas</option>
+                    </select>
+                </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>Data</th>
-                                <th>CNPJ Cliente</th>
+                                <th>Empresa / CNPJ</th>
                                 <th>Direção / Rota UF</th>
                                 <th>Valor (R$)</th>
                                 <th>Impostos</th>
                                 <th>Status</th>
-                                <th style="text-align:right;">Ação</th>
+                                <th style="text-align:right;">Ações</th>
                             </tr>
                         </thead>
                         <tbody id="tabela-historico-admin"></tbody>
@@ -446,10 +609,18 @@
                 <div class="panel-header">
                     <div>
                         <h3>Carteira de Empresas Clientes</h3>
-                        <p>Cada empresa cadastrada recebe acesso imediato ao Portal do Cliente herdando a licença do escritório.</p>
+                        <p>Cadastre com Auto-CNPJ, edite UF/regime, gerencie acessos ou exporte sua carteira.</p>
                     </div>
-                    <button type="button" class="btn btn-primary" id="btn-carteira-novo-cliente">+ Cadastrar Empresa</button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-exportar-carteira">📥 Exportar Carteira</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-carteira-novo-cliente">+ Cadastrar Empresa</button>
+                    </div>
                 </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="filtro-carteira-busca" placeholder="Filtrar empresa por nome, CNPJ, UF ou regime...">
+                </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -473,9 +644,9 @@
                 <div class="panel-header">
                     <div>
                         <h3>Profissionais do Escritório</h3>
-                        <p>Todos os contadores e analistas cadastrados têm acesso ao painel administrativo.</p>
+                        <p>Somente e-mails cadastrados aqui possuem permissão para acessar este Portal do Escritório.</p>
                     </div>
-                    <button type="button" class="btn btn-success" id="btn-abrir-novo-analista">+ Adicionar Profissional</button>
+                    <button type="button" class="btn btn-success btn-sm" id="btn-abrir-novo-analista">+ Adicionar Profissional</button>
                 </div>
                 <div class="table-wrap">
                     <table>
@@ -483,9 +654,10 @@
                             <tr>
                                 <th>Nome</th>
                                 <th>E-mail</th>
-                                <th>Cargo / Departamento</th>
+                                <th>Cargo / Setor</th>
                                 <th>Carteira Alocada</th>
                                 <th>Status</th>
+                                <th style="text-align:right;">Ações</th>
                             </tr>
                         </thead>
                         <tbody id="lista-equipe-prisma"></tbody>
@@ -504,8 +676,8 @@
                     </div>
                 </div>
 
-                <div class="field" style="max-width: 420px;">
-                    <label for="lote-cliente-padrao">Empresa de destino (opcional — deixe automático para rotear por CNPJ)</label>
+                <div class="field" style="max-width: 440px;">
+                    <label for="lote-cliente-padrao">Empresa de destino (deixe automático para rotear por CNPJ)</label>
                     <select id="lote-cliente-padrao">
                         <option value="">Automático (identificar CNPJ da carteira no XML)</option>
                     </select>
@@ -538,7 +710,7 @@
             </div>
         </section>
 
-        <!-- ABA 5: NEGOCIAÇÕES REFORMA TRIBUTÁRIA (PARECERES) -->
+        <!-- ABA 5: NEGOCIAÇÕES REFORMA TRIBUTÁRIA -->
         <section id="tab-negociacoes" class="tab-content">
             <div class="panel">
                 <div class="panel-header">
@@ -553,7 +725,7 @@
                             <tr>
                                 <th>Data</th>
                                 <th>Cliente</th>
-                                <th>Negociação & Rota</th>
+                                <th>Negociação &amp; Rota</th>
                                 <th>Proposta → Líquido Est.</th>
                                 <th>Status</th>
                                 <th style="text-align:right;">Ação</th>
@@ -565,14 +737,15 @@
             </div>
         </section>
 
-        <!-- ABA 6: CENTRAL DE CHAMADOS -->
+        <!-- ABA 6: CENTRAL DE CHAMADOS (REALTIME) -->
         <section id="tab-chamados" class="tab-content">
             <div class="panel">
                 <div class="panel-header">
                     <div>
-                        <h3>Central de Chamados & Comunicação com Clientes</h3>
-                        <p>Responda dúvidas de documentação, notas fiscais e negociações — ou salve notas internas visíveis só para a equipe.</p>
+                        <h3>Central de Chamados &amp; Comunicação com Clientes</h3>
+                        <p>Mensagens chegam em tempo real. Marque "Nota Interna" para recados visíveis somente para a equipe do escritório.</p>
                     </div>
+                    <span class="realtime-status"><span class="dot-live"></span> Ao Vivo</span>
                 </div>
                 <div class="chat-layout">
                     <div class="chat-clients" id="lista-clientes-chat"></div>
@@ -592,7 +765,7 @@
         </section>
     </main>
 
-    <!-- MODAL: NOVO CLIENTE -->
+    <!-- MODAL: NOVO CLIENTE (COM AUTO-CNPJ) -->
     <div id="modal-novo-cliente" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-head">
@@ -600,11 +773,17 @@
                 <button type="button" class="modal-close" data-close-modal="modal-novo-cliente">&times;</button>
             </div>
             <form id="form-novo-cliente">
-                <div class="field"><label for="admin-cad-nome">Razão Social / Nome Fantasia</label><input type="text" id="admin-cad-nome" required></div>
                 <div class="form-grid">
-                    <div class="field"><label for="admin-cad-cnpj">CNPJ</label><input type="text" id="admin-cad-cnpj" required placeholder="00.000.000/0001-00"></div>
+                    <div class="field">
+                        <label for="admin-cad-cnpj">CNPJ (Auto-preencher via Receita)</label>
+                        <div class="input-action-row">
+                            <input type="text" id="admin-cad-cnpj" required placeholder="00.000.000/0001-00">
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-auto-cnpj-cad" title="Consultar CNPJ">🔍</button>
+                        </div>
+                    </div>
                     <div class="field"><label for="admin-cad-limite">Limite de Usuários</label><input type="number" id="admin-cad-limite" value="5" min="1" max="50"></div>
                 </div>
+                <div class="field"><label for="admin-cad-nome">Razão Social / Nome Fantasia</label><input type="text" id="admin-cad-nome" required></div>
                 <div class="form-grid">
                     <div class="field"><label for="admin-cad-uf">Estado (UF)</label><select id="admin-cad-uf"></select></div>
                     <div class="field">
@@ -619,6 +798,34 @@
                 </div>
                 <div class="field"><label for="admin-cad-email">E-mail Master do Cliente</label><input type="email" id="admin-cad-email" required placeholder="dono@cliente.com.br"></div>
                 <button type="submit" id="btn-salvar-cliente" class="btn btn-primary" style="width:100%;">Criar Cofre e Liberar Acesso</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR EMPRESA CLIENTE -->
+    <div id="modal-editar-cliente" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>Editar Empresa Cliente</h3>
+                <button type="button" class="modal-close" data-close-modal="modal-editar-cliente">&times;</button>
+            </div>
+            <form id="form-editar-cliente">
+                <input type="hidden" id="edit-cli-cnpj-original">
+                <div class="field"><label for="edit-cli-nome">Nome da Empresa</label><input type="text" id="edit-cli-nome" required></div>
+                <div class="form-grid">
+                    <div class="field"><label for="edit-cli-uf">Estado (UF)</label><select id="edit-cli-uf"></select></div>
+                    <div class="field">
+                        <label for="edit-cli-regime">Regime Tributário</label>
+                        <select id="edit-cli-regime">
+                            <option value="simples_fechado">Simples Nacional (Fechado)</option>
+                            <option value="simples_hibrido">Simples Nacional (Híbrido)</option>
+                            <option value="lucro_presumido">Lucro Presumido</option>
+                            <option value="lucro_real">Lucro Real</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field"><label for="edit-cli-limite">Limite de Usuários</label><input type="number" id="edit-cli-limite" min="1" max="50" required></div>
+                <button type="submit" id="btn-salvar-edicao-cli" class="btn btn-primary" style="width:100%;">Salvar Alterações</button>
             </form>
         </div>
     </div>
@@ -652,19 +859,29 @@
         </div>
     </div>
 
-    <!-- MODAL: NOVO PROFISSIONAL DO ESCRITÓRIO -->
+    <!-- MODAL: NOVO / EDITAR PROFISSIONAL DO ESCRITÓRIO -->
     <div id="modal-novo-analista" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-head">
-                <h3>Adicionar Profissional ao Escritório</h3>
+                <h3 id="titulo-modal-analista">Adicionar Profissional ao Escritório</h3>
                 <button type="button" class="modal-close" data-close-modal="modal-novo-analista">&times;</button>
             </div>
             <form id="form-novo-analista">
+                <input type="hidden" id="analista-edit-id">
                 <div class="field"><label for="prisma-analista-nome">Nome Completo</label><input type="text" id="prisma-analista-nome" required></div>
                 <div class="field"><label for="prisma-analista-email">E-mail de Acesso</label><input type="email" id="prisma-analista-email" required></div>
-                <div class="field"><label for="prisma-analista-cargo">Cargo / Setor</label><input type="text" id="prisma-analista-cargo" required placeholder="Ex: Analista Fiscal / Contador Sócio"></div>
-                <div class="field"><label for="prisma-analista-clientes">Carteira Alocada</label><input type="text" id="prisma-analista-clientes" value="Todos os Clientes"></div>
-                <button type="submit" id="btn-salvar-analista" class="btn btn-success" style="width:100%;">Cadastrar Profissional</button>
+                <div class="field"><label for="prisma-analista-cargo">Cargo / Setor</label><input type="text" id="prisma-analista-cargo" required placeholder="Ex: Contador Sócio / Analista Fiscal"></div>
+                <div class="form-grid">
+                    <div class="field"><label for="prisma-analista-clientes">Carteira Alocada</label><input type="text" id="prisma-analista-clientes" value="Todos os Clientes"></div>
+                    <div class="field">
+                        <label for="prisma-analista-status">Status</label>
+                        <select id="prisma-analista-status">
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="btn-salvar-analista" class="btn btn-success" style="width:100%;">Salvar Profissional</button>
             </form>
         </div>
     </div>
@@ -733,6 +950,35 @@
         </div>
     </div>
 
+    <!-- MODAL: VER RAIO-X COMPLETO DA NOTA -->
+    <div id="modal-raiox-admin" class="modal-overlay">
+        <div class="modal-box wide">
+            <div class="modal-head">
+                <div>
+                    <h3 id="mra-titulo">Raio-X do Documento Fiscal</h3>
+                    <p id="mra-sub" style="color:var(--text-muted);font-size:0.83rem;"></p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-raiox-admin">&times;</button>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:14px;">
+                <div class="panel" style="margin-bottom:0;padding:14px;"><div class="kpi-label">Valor Total</div><div class="kpi-value" id="mra-valor" style="font-size:1.25rem;">R$ 0,00</div></div>
+                <div class="panel" style="margin-bottom:0;padding:14px;"><div class="kpi-label">Impostos</div><div class="kpi-value" id="mra-impostos" style="font-size:1.25rem;color:var(--warning);">R$ 0,00</div></div>
+                <div class="panel" style="margin-bottom:0;padding:14px;"><div class="kpi-label">Carga Efetiva</div><div class="kpi-value" id="mra-carga" style="font-size:1.25rem;color:var(--primary);">0,00%</div></div>
+                <div class="panel" style="margin-bottom:0;padding:14px;"><div class="kpi-label">Crédito CBS/IBS</div><div class="kpi-value" id="mra-credito" style="font-size:1.25rem;color:var(--success);">R$ 0,00</div></div>
+            </div>
+            <div id="mra-chave" style="background:rgba(0,0,0,0.28);padding:10px 12px;border-radius:9px;font-family:monospace;font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;word-break:break-all;"></div>
+            <div class="table-wrap" style="margin-bottom:16px;">
+                <table>
+                    <thead><tr><th>Tributo</th><th>Categoria</th><th>Nominal</th><th>Efetiva</th><th>Valor (R$)</th><th>Explicação</th></tr></thead>
+                    <tbody id="mra-tbody"></tbody>
+                </table>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <button type="button" class="btn btn-primary" id="btn-mra-pdf">🖨️ Imprimir / Salvar PDF</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast-container" class="toast-container"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -750,12 +996,39 @@
             const Neg = window.PrismaNegociacoes;
 
             const state = {
+                tabAtiva: 'visao',
                 escritorio: null,
                 empresas: [],
+                empresasFiltradas: [],
+                equipe: [],
                 docs: [],
+                docsFiltrados: [],
                 negociacoes: [],
-                chatCnpjAtivo: ''
+                docRaioXAtual: null,
+                chatCnpjAtivo: '',
+                unreadPorCnpj: {},
+                totalChatUnread: 0,
+                realtimeChannel: null
             };
+
+            function parseTributos(raw) {
+                if (Array.isArray(raw)) return raw;
+                if (typeof raw === 'string') {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        return Array.isArray(parsed) ? parsed : [];
+                    } catch (e) {
+                        return [];
+                    }
+                }
+                return [];
+            }
+
+            function nomeEmpresaPorCnpj(cnpjRaw) {
+                const digits = Cfg.onlyDigits(cnpjRaw);
+                const emp = state.empresas.find((e) => Cfg.onlyDigits(e.cnpj) === digits);
+                return emp ? emp.nome : Cfg.formatCnpjCpf(cnpjRaw);
+            }
 
             function abrirModal(id) {
                 const el = document.getElementById(id);
@@ -766,7 +1039,32 @@
                 if (el) el.classList.remove('ativo');
             }
 
+            // --- MOBILE DRAWER ---
+            const sidebarEl = document.getElementById('app-sidebar');
+            const backdropEl = document.getElementById('sidebar-backdrop');
+            function abrirDrawer() {
+                sidebarEl.classList.add('open');
+                backdropEl.classList.add('open');
+            }
+            function fecharDrawer() {
+                sidebarEl.classList.remove('open');
+                backdropEl.classList.remove('open');
+            }
+            document.getElementById('btn-open-sidebar').addEventListener('click', abrirDrawer);
+            document.getElementById('btn-close-sidebar').addEventListener('click', fecharDrawer);
+            backdropEl.addEventListener('click', fecharDrawer);
+
+            function atualizarBadgeChatAdmin() {
+                const badge = document.getElementById('badge-chat-admin-unread');
+                if (!badge) return;
+                badge.textContent = state.totalChatUnread;
+                badge.style.display = state.totalChatUnread > 0 ? 'inline-block' : 'none';
+            }
+
             function ativarAba(tabId) {
+                state.tabAtiva = tabId;
+                fecharDrawer();
+
                 document.querySelectorAll('.menu-item[data-tab]').forEach((item) => {
                     item.classList.toggle('active', item.getAttribute('data-tab') === tabId);
                 });
@@ -775,34 +1073,83 @@
                 });
 
                 const titulos = {
-                    visao: ['Torre de Controle do Escritório', 'Visão consolidada da carteira de clientes, lançamentos fiscais e demandas da Reforma Tributária.'],
+                    visao: ['Torre de Controle do Escritório', 'Visão consolidada da carteira, lançamentos fiscais e demandas da Reforma 2027.'],
                     carteira: ['Carteira de Empresas & Acessos', 'Gerencie CNPJs, Estados, Regimes Tributários e logins de cada cliente.'],
                     equipe: ['Equipe do Escritório', 'Profissionais autorizados a operar a carteira e responder pareceres.'],
                     diagnosticador: ['Diagnosticador de Notas em Lote', 'Suba XMLs misturados da carteira com roteamento automático por CNPJ e conferência estadual.'],
                     negociacoes: ['Pareceres — Reforma Tributária 2027', 'Avalie solicitações dos clientes com cálculo estadual + CBS/IBS pronto.'],
-                    chamados: ['Central de Chamados', 'Atendimento organizado por empresa com suporte a notas internas da equipe.']
+                    chamados: ['Central de Chamados (Ao Vivo)', 'Atendimento em tempo real com suporte a notas internas da equipe.']
                 };
                 if (titulos[tabId]) {
                     document.getElementById('painel-titulo').textContent = titulos[tabId][0];
                     document.getElementById('painel-subtitulo').textContent = titulos[tabId][1];
                 }
-                if (tabId === 'chamados') renderizarListaClientesChat();
+                if (tabId === 'chamados') {
+                    state.totalChatUnread = 0;
+                    atualizarBadgeChatAdmin();
+                    renderizarListaClientesChat();
+                }
+            }
+
+            // --- TRAVA DE PERMISSÃO EXCLUSIVA DA EQUIPE ---
+            async function validarPermissaoEquipe(emailRaw) {
+                const emailNorm = String(emailRaw || '').trim().toLowerCase();
+                const { data: membro } = await Cfg.db
+                    .from('equipe_prisma')
+                    .select('*')
+                    .ilike('email', emailNorm)
+                    .limit(1)
+                    .maybeSingle();
+
+                if (membro) {
+                    if (String(membro.status || 'Ativo').toLowerCase() === 'inativo') {
+                        return { permitido: false, motivo: 'Seu acesso de profissional está inativo.' };
+                    }
+                    return { permitido: true, membro: membro };
+                }
+
+                // Se for cliente tentando abrir admin.html, redireciona para dashboard.html
+                const { data: cliente } = await Cfg.db
+                    .from('acessos_clientes')
+                    .select('cnpj, nome')
+                    .ilike('email', emailNorm)
+                    .limit(1)
+                    .maybeSingle();
+
+                if (cliente && cliente.cnpj) {
+                    localStorage.setItem('cnpjLogado', cliente.cnpj);
+                    return { permitido: false, redirecionarCliente: true };
+                }
+
+                // Bootstrap seguro: se equipe_prisma estiver totalmente vazia, libera para cadastrar o primeiro sócio
+                const { count } = await Cfg.db
+                    .from('equipe_prisma')
+                    .select('*', { count: 'exact', head: true });
+
+                if (count === 0) {
+                    return { permitido: true, bootstrap: true };
+                }
+
+                return { permitido: false, motivo: 'Este e-mail não está autorizado na equipe do escritório.' };
             }
 
             async function carregarTudo() {
                 state.escritorio = await Cfg.getEscritorioPadrao();
                 if (state.escritorio) {
                     document.getElementById('admin-firm-title').textContent = state.escritorio.nome_fantasia || 'Prisma Finance';
+                    document.getElementById('mobile-admin-firm').textContent = state.escritorio.nome_fantasia || 'Prisma Escritório';
                     document.getElementById('admin-firm-plan').textContent = 'Plano ' + String(state.escritorio.plano || 'Ativo').toUpperCase() + ' • Limite ' + (state.escritorio.limite_clientes || 50) + ' CNPJs';
                 }
+                await carregarEmpresas();
                 await Promise.all([
-                    carregarEmpresas(),
                     carregarHistoricoAdmin(),
                     carregarEquipe(),
                     carregarNegociacoesAdmin()
                 ]);
+                assinarRealtimeAdmin();
             }
 
+            // --- CARTEIRA DE CLIENTES ---
             async function carregarEmpresas() {
                 const { data, error } = await Cfg.db.from('empresas').select('*').order('nome', { ascending: true });
                 if (error) {
@@ -812,7 +1159,6 @@
                 state.empresas = data || [];
                 document.getElementById('kpi-admin-clientes').textContent = state.empresas.length;
 
-                // Popula dropdowns (Lançamento manual e Diagnosticador em lote)
                 const selLanc = document.getElementById('clienteSelect');
                 const selLote = document.getElementById('lote-cliente-padrao');
                 selLanc.innerHTML = '<option value="">-- Selecione a empresa --</option>' + state.empresas.map((e) =>
@@ -822,30 +1168,43 @@
                     '<option value="' + Cfg.escapeHtml(e.cnpj) + '">' + Cfg.escapeHtml((e.nome || 'Sem Nome') + ' — ' + (e.uf || 'UF')) + '</option>'
                 ).join('');
 
+                aplicarFiltroCarteira();
+            }
+
+            function aplicarFiltroCarteira() {
+                const termo = String(document.getElementById('filtro-carteira-busca').value || '').trim().toLowerCase();
+                state.empresasFiltradas = state.empresas.filter((emp) => {
+                    if (!termo) return true;
+                    const alvo = [emp.nome || '', emp.cnpj || '', Cfg.onlyDigits(emp.cnpj), emp.uf || '', emp.regime_tributario || ''].join(' ').toLowerCase();
+                    return alvo.includes(termo);
+                });
+
                 const tbody = document.getElementById('lista-clientes-carteira');
-                if (!state.empresas.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma empresa cadastrada na carteira.</td></tr>';
+                if (!state.empresasFiltradas.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma empresa encontrada.</td></tr>';
                     return;
                 }
-                tbody.innerHTML = state.empresas.map((emp, idx) =>
+                tbody.innerHTML = state.empresasFiltradas.map((emp, idx) =>
                     '<tr>' +
                         '<td><strong>' + Cfg.escapeHtml(emp.nome || 'Sem Nome') + '</strong></td>' +
                         '<td style="font-family:monospace;color:var(--text-muted);">' + Cfg.escapeHtml(Cfg.formatCnpjCpf(emp.cnpj)) + '</td>' +
-                        '<td><span class="pill">' + Cfg.escapeHtml((emp.uf || 'RN').toUpperCase()) + '</span> <small style="color:var(--text-muted);margin-left:6px;">' + Cfg.escapeHtml(emp.regime_tributario || 'simples_fechado') + '</small></td>' +
+                        '<td><span class="pill">' + Cfg.escapeHtml((emp.uf || 'RN').toUpperCase()) + '</span> <small style="color:var(--text-muted);margin-left:5px;">' + Cfg.escapeHtml(emp.regime_tributario || 'simples_fechado') + '</small></td>' +
                         '<td>' + Cfg.escapeHtml(emp.limite_usuarios || 5) + ' usuários</td>' +
-                        '<td style="text-align:right;">' +
+                        '<td style="text-align:right;white-space:nowrap;">' +
                             '<button type="button" class="btn btn-outline btn-sm btn-gerir-acessos" data-idx="' + idx + '">🔑 Acessos</button> ' +
-                            '<button type="button" class="btn btn-outline btn-sm btn-abrir-chat-emp" data-idx="' + idx + '">💬 Chat</button>' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-editar-emp" data-idx="' + idx + '">✏️</button> ' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-abrir-chat-emp" data-idx="' + idx + '">💬</button> ' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-excluir-emp" data-idx="' + idx + '">🗑️</button>' +
                         '</td>' +
                     '</tr>'
                 ).join('');
             }
 
+            // --- AUDITORIA GLOBAL DE DOCUMENTOS + FILTROS + RAIO-X + CSV ---
             async function carregarHistoricoAdmin() {
-                const tbody = document.getElementById('tabela-historico-admin');
                 const { data, error } = await Cfg.db.from('documentos_fiscais').select('*').order('created_at', { ascending: false });
                 if (error) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="color:var(--danger);">Erro ao carregar lançamentos.</td></tr>';
+                    document.getElementById('tabela-historico-admin').innerHTML = '<tr><td colspan="7" style="color:var(--danger);">Erro ao carregar lançamentos.</td></tr>';
                     return;
                 }
 
@@ -856,49 +1215,118 @@
                 document.getElementById('kpi-admin-volume').textContent = Cfg.fmtBRL(vol);
                 document.getElementById('kpi-admin-impostos').textContent = Cfg.fmtBRL(imp);
 
-                if (!state.docs.length) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhum lançamento encontrado.</td></tr>';
+                aplicarFiltrosDocsAdmin();
+            }
+
+            function aplicarFiltrosDocsAdmin() {
+                const termo = String(document.getElementById('filtro-admin-doc-busca').value || '').trim().toLowerCase();
+                const dirF = document.getElementById('filtro-admin-doc-dir').value;
+                const stF = document.getElementById('filtro-admin-doc-status').value;
+
+                state.docsFiltrados = state.docs.filter((doc) => {
+                    const dir = (doc.direcao || 'saida').toLowerCase();
+                    const st = (doc.status_sefaz || 'autorizada').toLowerCase();
+                    if (dirF !== 'todas' && dir !== dirF) return false;
+                    if (stF !== 'todos' && st !== stF) return false;
+                    if (termo) {
+                        const alvo = [
+                            nomeEmpresaPorCnpj(doc.cliente_doc),
+                            doc.cliente_doc || '',
+                            Cfg.onlyDigits(doc.cliente_doc),
+                            doc.chave_acesso || '',
+                            doc.uf_origem || '',
+                            doc.uf_destino || '',
+                            Cfg.fmtDateBR(doc.created_at)
+                        ].join(' ').toLowerCase();
+                        if (!alvo.includes(termo)) return false;
+                    }
+                    return true;
+                });
+
+                const tbody = document.getElementById('tabela-historico-admin');
+                if (!state.docsFiltrados.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhum lançamento encontrado para os filtros aplicados.</td></tr>';
                     return;
                 }
 
-                tbody.innerHTML = state.docs.map((nota) => {
+                tbody.innerHTML = state.docsFiltrados.map((nota, idx) => {
                     const status = nota.status_sefaz || 'autorizada';
                     const rota = (nota.uf_origem && nota.uf_destino) ? (nota.uf_origem + ' → ' + nota.uf_destino) : '—';
                     return '<tr>' +
                         '<td>' + Cfg.escapeHtml(Cfg.fmtDateBR(nota.created_at)) + '</td>' +
-                        '<td style="font-family:monospace;color:var(--text-muted);">' + Cfg.escapeHtml(Cfg.formatCnpjCpf(nota.cliente_doc || 'N/A')) + '</td>' +
-                        '<td><span class="pill">' + Cfg.escapeHtml((nota.direcao || 'saida').toUpperCase()) + '</span> <small style="color:var(--text-muted);margin-left:5px;">' + Cfg.escapeHtml(rota) + '</small></td>' +
+                        '<td><strong>' + Cfg.escapeHtml(nomeEmpresaPorCnpj(nota.cliente_doc)) + '</strong><br><small style="font-family:monospace;color:var(--text-muted);">' + Cfg.escapeHtml(Cfg.formatCnpjCpf(nota.cliente_doc || 'N/A')) + '</small></td>' +
+                        '<td><span class="pill">' + Cfg.escapeHtml((nota.direcao || 'saida').toUpperCase()) + '</span> <small style="color:var(--text-muted);margin-left:4px;">' + Cfg.escapeHtml(rota) + '</small></td>' +
                         '<td style="color:var(--success);font-weight:700;">' + Cfg.escapeHtml(Cfg.fmtBRL(nota.valor || 0)) + '</td>' +
-                        '<td>' + Cfg.escapeHtml(Cfg.fmtBRL(nota.total_impostos || 0)) + '</td>' +
+                        '<td>' + Cfg.escapeHtml(Cfg.fmtBRL(nota.total_impostos || 0)) + ' <small style="color:var(--text-muted);">(' + Cfg.escapeHtml(Cfg.fmtPct(nota.carga_efetiva_pct || 0)) + ')</small></td>' +
                         '<td><span class="pill ' + (status === 'autorizada' ? 'green' : 'red') + '">' + Cfg.escapeHtml(status.toUpperCase()) + '</span></td>' +
-                        '<td style="text-align:right;"><button type="button" class="btn btn-danger btn-sm btn-excluir-doc" data-doc-id="' + Cfg.escapeHtml(nota.id) + '">Excluir</button></td>' +
+                        '<td style="text-align:right;white-space:nowrap;">' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-ver-raiox-admin" data-idx="' + idx + '">🔍 Raio-X</button> ' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-excluir-doc" data-doc-id="' + Cfg.escapeHtml(nota.id) + '">Excluir</button>' +
+                        '</td>' +
                     '</tr>';
                 }).join('');
             }
 
+            function abrirModalRaioXAdmin(doc) {
+                state.docRaioXAtual = doc;
+                const tributos = parseTributos(doc.detalhamento_impostos);
+                const rota = (doc.uf_origem && doc.uf_destino) ? (doc.uf_origem + ' → ' + doc.uf_destino) : 'Rota não informada';
+
+                document.getElementById('mra-titulo').textContent = 'Raio-X • ' + nomeEmpresaPorCnpj(doc.cliente_doc);
+                document.getElementById('mra-sub').textContent = 'Data: ' + Cfg.fmtDateBR(doc.created_at) + ' • Direção: ' + String(doc.direcao || 'saida').toUpperCase() + ' • Rota: ' + rota;
+                document.getElementById('mra-valor').textContent = Cfg.fmtBRL(doc.valor || 0);
+                document.getElementById('mra-impostos').textContent = Cfg.fmtBRL(doc.total_impostos || 0);
+                document.getElementById('mra-carga').textContent = Cfg.fmtPct(doc.carga_efetiva_pct || 0);
+                document.getElementById('mra-credito').textContent = Cfg.fmtBRL(doc.credito_cbs_ibs || 0);
+                document.getElementById('mra-chave').textContent = 'Chave SEFAZ: ' + (doc.chave_acesso || 'Lançamento manual sem chave XML');
+
+                const tbody = document.getElementById('mra-tbody');
+                if (!tributos.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:14px;">Sem tags individuais de tributos neste registro.</td></tr>';
+                } else {
+                    tbody.innerHTML = tributos.map((t) =>
+                        '<tr>' +
+                            '<td><strong>' + Cfg.escapeHtml(t.nome || t.codigo) + '</strong></td>' +
+                            '<td><span class="pill">' + Cfg.escapeHtml(t.categoria || 'fiscal') + '</span></td>' +
+                            '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.aliquotaNominalPct || 0)) + '</td>' +
+                            '<td>' + Cfg.escapeHtml(Cfg.fmtPct(t.cargaEfetivaPct || 0)) + '</td>' +
+                            '<td style="font-weight:700;">' + Cfg.escapeHtml(Cfg.fmtBRL(t.valor || 0)) + '</td>' +
+                            '<td style="color:var(--text-muted);font-size:0.81rem;">' + Cfg.escapeHtml(t.explicacao || '—') + '</td>' +
+                        '</tr>'
+                    ).join('');
+                }
+                abrirModal('modal-raiox-admin');
+            }
+
+            // --- EQUIPE DO ESCRITÓRIO (CRIAR, EDITAR E REMOVER) ---
             async function carregarEquipe() {
                 const tbody = document.getElementById('lista-equipe-prisma');
                 const { data, error } = await Cfg.db.from('equipe_prisma').select('*').order('nome', { ascending: true });
                 if (error) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--danger);">Erro ao carregar equipe.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--danger);">Erro ao carregar equipe.</td></tr>';
                     return;
                 }
-                const lista = data || [];
-                if (!lista.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">Nenhum profissional cadastrado ainda. Clique em "+ Adicionar Profissional".</td></tr>';
+                state.equipe = data || [];
+                if (!state.equipe.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Cadastre seu próprio e-mail e sua equipe clicando em "+ Adicionar Profissional".</td></tr>';
                     return;
                 }
-                tbody.innerHTML = lista.map((c) =>
+                tbody.innerHTML = state.equipe.map((c, idx) =>
                     '<tr>' +
                         '<td><strong>' + Cfg.escapeHtml(c.nome || 'Sem Nome') + '</strong></td>' +
                         '<td style="font-family:monospace;color:var(--text-muted);">' + Cfg.escapeHtml(c.email || '—') + '</td>' +
                         '<td><span class="pill">' + Cfg.escapeHtml(c.cargo || 'Analista') + '</span></td>' +
                         '<td>' + Cfg.escapeHtml(c.clientes_alocados || 'Todos') + '</td>' +
-                        '<td><span class="pill green">' + Cfg.escapeHtml(c.status || 'Ativo') + '</span></td>' +
+                        '<td><span class="pill ' + (String(c.status || 'Ativo').toLowerCase() === 'ativo' ? 'green' : 'red') + '">' + Cfg.escapeHtml(c.status || 'Ativo') + '</span></td>' +
+                        '<td style="text-align:right;white-space:nowrap;">' +
+                            '<button type="button" class="btn btn-outline btn-sm btn-editar-analista" data-idx="' + idx + '">✏️</button> ' +
+                            '<button type="button" class="btn btn-danger btn-sm btn-excluir-analista" data-idx="' + idx + '">🗑️</button>' +
+                        '</td>' +
                     '</tr>'
                 ).join('');
             }
 
+            // --- NEGOCIAÇÕES REFORMA 2027 ---
             async function carregarNegociacoesAdmin() {
                 const tbody = document.getElementById('tbody-negociacoes-admin');
                 try {
@@ -911,13 +1339,12 @@
                     badge.style.display = pendentes > 0 ? 'inline-block' : 'none';
 
                     if (!lista.length) {
-                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma solicitação de negociação enviada pelos clientes ainda.</td></tr>';
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma solicitação enviada pelos clientes ainda.</td></tr>';
                         return;
                     }
 
                     tbody.innerHTML = lista.map((n, idx) => {
-                        const emp = state.empresas.find((e) => Cfg.onlyDigits(e.cnpj) === Cfg.onlyDigits(n.cnpj_cliente));
-                        const nomeCliente = emp ? emp.nome : Cfg.formatCnpjCpf(n.cnpj_cliente);
+                        const nomeCliente = nomeEmpresaPorCnpj(n.cnpj_cliente);
                         const pillCls = n.parecer_escritorio === 'aprovado' ? 'green' : (n.parecer_escritorio === 'nao_recomendado' ? 'red' : 'warn');
                         const statusTxt = n.parecer_escritorio ? n.parecer_escritorio.toUpperCase() : 'AGUARDANDO PARECER';
 
@@ -935,6 +1362,7 @@
                 }
             }
 
+            // --- DIAGNOSTICADOR EM LOTE ---
             async function processarLoteXmls(fileList) {
                 const files = Array.from(fileList || []);
                 if (!files.length) return;
@@ -953,7 +1381,6 @@
                             continue;
                         }
 
-                        // Roteamento automático pelo CNPJ da carteira
                         let cnpjDestino = clienteFixo;
                         let nomeDestino = 'Identificado no XML';
                         if (!cnpjDestino) {
@@ -969,8 +1396,7 @@
                                 nomeDestino = Cfg.formatCnpjCpf(cnpjDestino) + ' (fora da carteira)';
                             }
                         } else {
-                            const emp = state.empresas.find((e) => e.cnpj === cnpjDestino);
-                            nomeDestino = emp ? emp.nome : cnpjDestino;
+                            nomeDestino = nomeEmpresaPorCnpj(cnpjDestino);
                         }
 
                         const res = await Diag.salvarDiagnosticoNoSupabase(diag, {
@@ -1002,6 +1428,7 @@
                 await carregarHistoricoAdmin();
             }
 
+            // --- GESTÃO DE ACESSOS ---
             async function abrirGestaoAcessos(emp) {
                 document.getElementById('acessos-cnpj').value = emp.cnpj;
                 document.getElementById('acessos-nome').value = emp.nome || '';
@@ -1031,6 +1458,7 @@
                 ).join('');
             }
 
+            // --- CHAT & REALTIME ---
             function renderizarListaClientesChat() {
                 const box = document.getElementById('lista-clientes-chat');
                 if (!state.empresas.length) {
@@ -1041,9 +1469,11 @@
 
                 box.innerHTML = state.empresas.map((e) => {
                     const ativo = e.cnpj === state.chatCnpjAtivo ? ' active' : '';
+                    const unread = state.unreadPorCnpj[Cfg.onlyDigits(e.cnpj)] || 0;
+                    const badgeHtml = unread > 0 ? '<span class="badge-count" style="display:inline-block;">' + unread + '</span>' : '';
                     return '<button type="button" class="chat-client-btn' + ativo + '" data-chat-cnpj="' + Cfg.escapeHtml(e.cnpj) + '">' +
-                        '<strong>' + Cfg.escapeHtml(e.nome || 'Empresa') + '</strong>' +
-                        '<small>' + Cfg.escapeHtml(Cfg.formatCnpjCpf(e.cnpj)) + '</small>' +
+                        '<div><strong>' + Cfg.escapeHtml(e.nome || 'Empresa') + '</strong><small>' + Cfg.escapeHtml(Cfg.formatCnpjCpf(e.cnpj)) + '</small></div>' +
+                        badgeHtml +
                     '</button>';
                 }).join('');
 
@@ -1052,6 +1482,7 @@
 
             async function carregarMensagensChatAdmin() {
                 if (!state.chatCnpjAtivo) return;
+                state.unreadPorCnpj[Cfg.onlyDigits(state.chatCnpjAtivo)] = 0;
                 const emp = state.empresas.find((e) => e.cnpj === state.chatCnpjAtivo);
                 document.getElementById('chat-admin-titulo').textContent = emp ? (emp.nome + ' (' + Cfg.formatCnpjCpf(emp.cnpj) + ')') : state.chatCnpjAtivo;
 
@@ -1065,20 +1496,69 @@
                     const cls = m.nota_interna ? 'interna' : (m.remetente === 'cliente' ? 'cliente' : 'escritorio');
                     const autor = m.nota_interna ? '🔒 Nota Interna da Equipe' : (m.remetente === 'cliente' ? 'Cliente' : 'Escritório');
                     return '<div class="msg-bubble ' + cls + '">' +
-                        '<div class="msg-meta">' + autor + ' • ' + Cfg.escapeHtml(Cfg.fmtDateBR(m.created_at)) + '</div>' +
+                        '<div class="msg-meta">' + autor + ' • ' + Cfg.escapeHtml(Cfg.fmtDateTimeBR(m.created_at)) + '</div>' +
                         '<div>' + Cfg.escapeHtml(m.mensagem) + '</div>' +
                     '</div>';
                 }).join('');
                 box.scrollTop = box.scrollHeight;
             }
 
-            // Autenticação
+            function assinarRealtimeAdmin() {
+                if (!Cfg.db || state.realtimeChannel) return;
+                state.realtimeChannel = Cfg.db
+                    .channel('admin-live-updates')
+                    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chamados_suporte' }, (payload) => {
+                        const nova = payload && payload.new;
+                        if (!nova) return;
+                        const cnpjDig = Cfg.onlyDigits(nova.cnpj_cliente);
+                        const ativoDig = Cfg.onlyDigits(state.chatCnpjAtivo);
+
+                        if (state.tabAtiva === 'chamados' && cnpjDig === ativoDig) {
+                            carregarMensagensChatAdmin();
+                        } else if (nova.remetente === 'cliente') {
+                            state.unreadPorCnpj[cnpjDig] = (state.unreadPorCnpj[cnpjDig] || 0) + 1;
+                            state.totalChatUnread += 1;
+                            atualizarBadgeChatAdmin();
+                            if (state.tabAtiva === 'chamados') renderizarListaClientesChat();
+                            Cfg.notify('Nova mensagem de ' + nomeEmpresaPorCnpj(nova.cnpj_cliente));
+                        }
+                    })
+                    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'negociacoes_reforma' }, () => {
+                        carregarNegociacoesAdmin();
+                        Cfg.notify('Nova solicitação de negociação Reforma 2027 na fila!');
+                    })
+                    .subscribe();
+            }
+
+            // --- AUTENTICAÇÃO COM TRAVA ---
+            async function liberarAcessoSePermitido(user) {
+                const email = user && user.email ? user.email.toLowerCase() : '';
+                const check = await validarPermissaoEquipe(email);
+
+                if (check.redirecionarCliente) {
+                    window.location.href = 'dashboard.html';
+                    return false;
+                }
+                if (!check.permitido) {
+                    await Cfg.db.auth.signOut();
+                    Cfg.notify(check.motivo || 'Acesso restrito à equipe do escritório.', true);
+                    document.getElementById('admin-login-screen').style.display = 'flex';
+                    return false;
+                }
+
+                document.getElementById('admin-login-screen').style.display = 'none';
+                document.getElementById('admin-user-email').textContent = email || 'Equipe Contábil';
+                if (check.bootstrap) {
+                    Cfg.notify('Primeiro acesso detectado: cadastre seu e-mail na aba "Equipe do Escritório" antes de ativar o RLS.', false);
+                }
+                await carregarTudo();
+                return true;
+            }
+
             async function inicializarSessaoAdmin() {
                 const { data } = await Cfg.db.auth.getSession();
-                if (data && data.session) {
-                    document.getElementById('admin-login-screen').style.display = 'none';
-                    document.getElementById('admin-user-email').textContent = data.session.user.email || 'Equipe Contábil';
-                    await carregarTudo();
+                if (data && data.session && data.session.user) {
+                    await liberarAcessoSePermitido(data.session.user);
                 }
             }
 
@@ -1088,27 +1568,27 @@
                 const pwd = document.getElementById('master-pwd').value;
                 const btn = document.getElementById('btn-login-master');
                 btn.disabled = true;
-                btn.textContent = 'Autenticando...';
+                btn.textContent = 'Validando permissões...';
                 try {
                     const { data, error } = await Cfg.db.auth.signInWithPassword({ email: email, password: pwd });
                     if (error) throw error;
-                    document.getElementById('admin-login-screen').style.display = 'none';
-                    document.getElementById('admin-user-email').textContent = data.user.email;
-                    await carregarTudo();
-                    Cfg.notify('Acesso ao Portal do Escritório liberado.');
+                    const ok = await liberarAcessoSePermitido(data.user);
+                    if (ok) Cfg.notify('Acesso ao Portal do Escritório liberado.');
                 } catch (err) {
-                    Cfg.notify('Credenciais inválidas.', true);
+                    Cfg.notify('E-mail ou senha inválidos.', true);
+                } finally {
                     btn.disabled = false;
                     btn.textContent = 'Autenticar no Escritório';
                 }
             });
 
             document.getElementById('btn-logout-master').addEventListener('click', async () => {
+                if (state.realtimeChannel) Cfg.db.removeChannel(state.realtimeChannel);
                 await Cfg.db.auth.signOut();
                 window.location.reload();
             });
 
-            // Navegação única (usando currentTarget — nunca falha em ícones internos)
+            // --- EVENTOS GERAIS ---
             document.querySelectorAll('.menu-item[data-tab]').forEach((item) => {
                 item.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -1119,6 +1599,11 @@
             document.querySelectorAll('[data-close-modal]').forEach((btn) => {
                 btn.addEventListener('click', (e) => fecharModal(e.currentTarget.getAttribute('data-close-modal')));
             });
+            document.querySelectorAll('.modal-overlay').forEach((ov) => {
+                ov.addEventListener('click', (e) => {
+                    if (e.target === ov) ov.classList.remove('ativo');
+                });
+            });
 
             document.getElementById('btn-recarregar-tudo').addEventListener('click', async () => {
                 await carregarTudo();
@@ -1126,11 +1611,91 @@
             });
             document.getElementById('btn-abrir-novo-cliente').addEventListener('click', () => abrirModal('modal-novo-cliente'));
             document.getElementById('btn-carteira-novo-cliente').addEventListener('click', () => abrirModal('modal-novo-cliente'));
-            document.getElementById('btn-abrir-novo-analista').addEventListener('click', () => abrirModal('modal-novo-analista'));
-            document.getElementById('btn-menu-novo-lancamento').addEventListener('click', () => abrirModal('modal-lancamento-fiscal'));
+            document.getElementById('btn-menu-novo-lancamento').addEventListener('click', () => { fecharDrawer(); abrirModal('modal-lancamento-fiscal'); });
             document.getElementById('btn-atalho-lancamento').addEventListener('click', () => abrirModal('modal-lancamento-fiscal'));
 
-            // Formulários de cadastro
+            document.getElementById('btn-abrir-novo-analista').addEventListener('click', () => {
+                document.getElementById('form-novo-analista').reset();
+                document.getElementById('analista-edit-id').value = '';
+                document.getElementById('prisma-analista-clientes').value = 'Todos os Clientes';
+                document.getElementById('prisma-analista-status').value = 'Ativo';
+                document.getElementById('titulo-modal-analista').textContent = 'Adicionar Profissional ao Escritório';
+                abrirModal('modal-novo-analista');
+            });
+
+            // Auto-CNPJ no cadastro de cliente
+            Cfg.aplicarMascaraCnpj(document.getElementById('admin-cad-cnpj'));
+            document.getElementById('btn-auto-cnpj-cad').addEventListener('click', async (e) => {
+                const btn = e.currentTarget;
+                btn.disabled = true;
+                btn.textContent = '...';
+                try {
+                    const info = await Cfg.consultarCNPJ(document.getElementById('admin-cad-cnpj').value);
+                    document.getElementById('admin-cad-cnpj').value = info.cnpj;
+                    if (info.nomeFantasia) document.getElementById('admin-cad-nome').value = info.nomeFantasia;
+                    if (info.uf) document.getElementById('admin-cad-uf').value = info.uf;
+                    if (info.regimeSugerido) document.getElementById('admin-cad-regime').value = info.regimeSugerido;
+                    Cfg.notify('CNPJ preenchido: ' + info.nomeFantasia + ' (' + info.uf + ').');
+                } catch (err) {
+                    Cfg.notify(err.message || 'Falha ao consultar CNPJ.', true);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '🔍';
+                }
+            });
+
+            // Filtros & Exportações CSV
+            ['filtro-admin-doc-busca', 'filtro-admin-doc-dir', 'filtro-admin-doc-status'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', aplicarFiltrosDocsAdmin);
+                    el.addEventListener('change', aplicarFiltrosDocsAdmin);
+                }
+            });
+            document.getElementById('filtro-carteira-busca').addEventListener('input', aplicarFiltroCarteira);
+
+            document.getElementById('btn-exportar-docs-admin').addEventListener('click', () => {
+                if (!state.docsFiltrados.length) {
+                    Cfg.notify('Nenhum documento filtrado para exportar.', true);
+                    return;
+                }
+                const cab = ['Data', 'Empresa', 'CNPJ', 'Direcao', 'UF Origem', 'UF Destino', 'Chave SEFAZ', 'Valor (R$)', 'Impostos (R$)', 'Carga (%)', 'Credito CBS/IBS (R$)', 'Status'];
+                const linhas = state.docsFiltrados.map((d) => [
+                    Cfg.fmtDateBR(d.created_at),
+                    nomeEmpresaPorCnpj(d.cliente_doc),
+                    Cfg.formatCnpjCpf(d.cliente_doc),
+                    (d.direcao || 'saida').toUpperCase(),
+                    d.uf_origem || '',
+                    d.uf_destino || '',
+                    d.chave_acesso || '',
+                    Number(d.valor || 0).toFixed(2).replace('.', ','),
+                    Number(d.total_impostos || 0).toFixed(2).replace('.', ','),
+                    Number(d.carga_efetiva_pct || 0).toFixed(2).replace('.', ','),
+                    Number(d.credito_cbs_ibs || 0).toFixed(2).replace('.', ','),
+                    (d.status_sefaz || 'autorizada').toUpperCase()
+                ]);
+                Cfg.exportarCSV('auditoria_fiscal_escritorio', cab, linhas);
+                Cfg.notify('Auditoria exportada para Excel (CSV)!');
+            });
+
+            document.getElementById('btn-exportar-carteira').addEventListener('click', () => {
+                if (!state.empresasFiltradas.length) {
+                    Cfg.notify('Nenhuma empresa para exportar.', true);
+                    return;
+                }
+                const cab = ['Empresa', 'CNPJ', 'UF', 'Regime Tributario', 'Limite Usuarios'];
+                const linhas = state.empresasFiltradas.map((e) => [
+                    e.nome || '',
+                    Cfg.formatCnpjCpf(e.cnpj),
+                    e.uf || '',
+                    e.regime_tributario || '',
+                    e.limite_usuarios || 5
+                ]);
+                Cfg.exportarCSV('carteira_clientes_escritorio', cab, linhas);
+                Cfg.notify('Carteira de clientes exportada para Excel (CSV)!');
+            });
+
+            // Salvar novo cliente
             document.getElementById('form-novo-cliente').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const btn = document.getElementById('btn-salvar-cliente');
@@ -1166,31 +1731,65 @@
                 }
             });
 
-            document.getElementById('form-novo-analista').addEventListener('submit', async (e) => {
+            // Salvar edição de empresa
+            document.getElementById('form-editar-cliente').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const btn = document.getElementById('btn-salvar-analista');
+                const btn = document.getElementById('btn-salvar-edicao-cli');
                 btn.disabled = true;
                 try {
-                    const { error } = await Cfg.db.from('equipe_prisma').insert([{
-                        escritorio_id: state.escritorio ? state.escritorio.id : null,
-                        nome: document.getElementById('prisma-analista-nome').value.trim(),
-                        email: document.getElementById('prisma-analista-email').value.trim().toLowerCase(),
-                        cargo: document.getElementById('prisma-analista-cargo').value.trim(),
-                        clientes_alocados: document.getElementById('prisma-analista-clientes').value.trim() || 'Todos',
-                        status: 'Ativo'
-                    }]);
+                    const cnpjOrig = document.getElementById('edit-cli-cnpj-original').value;
+                    const { error } = await Cfg.db.from('empresas').update({
+                        nome: document.getElementById('edit-cli-nome').value.trim(),
+                        uf: document.getElementById('edit-cli-uf').value,
+                        regime_tributario: document.getElementById('edit-cli-regime').value,
+                        limite_usuarios: parseInt(document.getElementById('edit-cli-limite').value, 10) || 5
+                    }).eq('cnpj', cnpjOrig);
                     if (error) throw error;
-                    Cfg.notify('Profissional adicionado à equipe!');
-                    document.getElementById('form-novo-analista').reset();
-                    fecharModal('modal-novo-analista');
-                    await carregarEquipe();
+                    Cfg.notify('Dados da empresa atualizados!');
+                    fecharModal('modal-editar-cliente');
+                    await carregarEmpresas();
                 } catch (err) {
-                    Cfg.notify('Erro ao cadastrar profissional: ' + err.message, true);
+                    Cfg.notify('Erro ao editar empresa: ' + err.message, true);
                 } finally {
                     btn.disabled = false;
                 }
             });
 
+            // Salvar ou editar profissional da equipe
+            document.getElementById('form-novo-analista').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btn-salvar-analista');
+                btn.disabled = true;
+                try {
+                    const editId = document.getElementById('analista-edit-id').value;
+                    const payload = {
+                        escritorio_id: state.escritorio ? state.escritorio.id : null,
+                        nome: document.getElementById('prisma-analista-nome').value.trim(),
+                        email: document.getElementById('prisma-analista-email').value.trim().toLowerCase(),
+                        cargo: document.getElementById('prisma-analista-cargo').value.trim(),
+                        clientes_alocados: document.getElementById('prisma-analista-clientes').value.trim() || 'Todos',
+                        status: document.getElementById('prisma-analista-status').value || 'Ativo'
+                    };
+                    let err;
+                    if (editId) {
+                        const res = await Cfg.db.from('equipe_prisma').update(payload).eq('id', editId);
+                        err = res.error;
+                    } else {
+                        const res = await Cfg.db.from('equipe_prisma').insert([payload]);
+                        err = res.error;
+                    }
+                    if (err) throw err;
+                    Cfg.notify(editId ? 'Profissional atualizado!' : 'Profissional adicionado à equipe!');
+                    fecharModal('modal-novo-analista');
+                    await carregarEquipe();
+                } catch (err) {
+                    Cfg.notify('Erro ao salvar profissional: ' + err.message, true);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            // Lançamento fiscal manual
             document.getElementById('form-lancamento-fiscal').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const btn = document.getElementById('btnSalvarLancamento');
@@ -1217,6 +1816,7 @@
                     if (error) throw error;
                     Cfg.notify('Lançamento registrado com sucesso!');
                     document.getElementById('form-lancamento-fiscal').reset();
+                    document.getElementById('dataNota').value = new Date().toISOString().slice(0, 10);
                     fecharModal('modal-lancamento-fiscal');
                     await carregarHistoricoAdmin();
                 } catch (err) {
@@ -1226,38 +1826,117 @@
                 }
             });
 
-            // Exclusão direta na fonte + delegação de botões das tabelas
+            // Delegação: Auditoria Global (Ver Raio-X e Excluir)
             document.getElementById('tabela-historico-admin').addEventListener('click', async (e) => {
-                const btn = e.target.closest('.btn-excluir-doc');
-                if (!btn) return;
-                if (!confirm('Tem certeza que deseja excluir este lançamento permanentemente?')) return;
-                try {
-                    const { error } = await Cfg.db.from('documentos_fiscais').delete().eq('id', btn.getAttribute('data-doc-id'));
-                    if (error) throw error;
-                    Cfg.notify('Lançamento excluído da base de dados.');
-                    await carregarHistoricoAdmin();
-                } catch (err) {
-                    Cfg.notify('Erro ao excluir: ' + err.message, true);
-                }
-            });
-
-            document.getElementById('lista-clientes-carteira').addEventListener('click', (e) => {
-                const btnAcessos = e.target.closest('.btn-gerir-acessos');
-                if (btnAcessos) {
-                    const emp = state.empresas[Number(btnAcessos.getAttribute('data-idx'))];
-                    if (emp) abrirGestaoAcessos(emp);
+                const btnRaio = e.target.closest('.btn-ver-raiox-admin');
+                if (btnRaio) {
+                    const doc = state.docsFiltrados[Number(btnRaio.getAttribute('data-idx'))];
+                    if (doc) abrirModalRaioXAdmin(doc);
                     return;
                 }
-                const btnChat = e.target.closest('.btn-abrir-chat-emp');
-                if (btnChat) {
-                    const emp = state.empresas[Number(btnChat.getAttribute('data-idx'))];
-                    if (emp) {
-                        state.chatCnpjAtivo = emp.cnpj;
-                        ativarAba('chamados');
+                const btnDel = e.target.closest('.btn-excluir-doc');
+                if (btnDel) {
+                    if (!confirm('Tem certeza que deseja excluir este lançamento permanentemente?')) return;
+                    try {
+                        const { error } = await Cfg.db.from('documentos_fiscais').delete().eq('id', btnDel.getAttribute('data-doc-id'));
+                        if (error) throw error;
+                        Cfg.notify('Lançamento excluído.');
+                        await carregarHistoricoAdmin();
+                    } catch (err) {
+                        Cfg.notify('Erro ao excluir: ' + err.message, true);
                     }
                 }
             });
 
+            document.getElementById('btn-mra-pdf').addEventListener('click', () => {
+                if (!state.docRaioXAtual) return;
+                const clone = Object.assign({}, state.docRaioXAtual, {
+                    detalhamento_impostos: parseTributos(state.docRaioXAtual.detalhamento_impostos)
+                });
+                Cfg.imprimirRaioX(clone, nomeEmpresaPorCnpj(clone.cliente_doc));
+            });
+
+            // Delegação: Carteira de Clientes (Acessos, Editar, Chat, Excluir)
+            document.getElementById('lista-clientes-carteira').addEventListener('click', async (e) => {
+                const btnAcessos = e.target.closest('.btn-gerir-acessos');
+                if (btnAcessos) {
+                    const emp = state.empresasFiltradas[Number(btnAcessos.getAttribute('data-idx'))];
+                    if (emp) abrirGestaoAcessos(emp);
+                    return;
+                }
+                const btnEditar = e.target.closest('.btn-editar-emp');
+                if (btnEditar) {
+                    const emp = state.empresasFiltradas[Number(btnEditar.getAttribute('data-idx'))];
+                    if (!emp) return;
+                    document.getElementById('edit-cli-cnpj-original').value = emp.cnpj;
+                    document.getElementById('edit-cli-nome').value = emp.nome || '';
+                    Matriz.popularSelectEstados(document.getElementById('edit-cli-uf'), emp.uf || 'RN');
+                    document.getElementById('edit-cli-regime').value = emp.regime_tributario || 'simples_fechado';
+                    document.getElementById('edit-cli-limite').value = emp.limite_usuarios || 5;
+                    abrirModal('modal-editar-cliente');
+                    return;
+                }
+                const btnChat = e.target.closest('.btn-abrir-chat-emp');
+                if (btnChat) {
+                    const emp = state.empresasFiltradas[Number(btnChat.getAttribute('data-idx'))];
+                    if (emp) {
+                        state.chatCnpjAtivo = emp.cnpj;
+                        ativarAba('chamados');
+                    }
+                    return;
+                }
+                const btnDel = e.target.closest('.btn-excluir-emp');
+                if (btnDel) {
+                    const emp = state.empresasFiltradas[Number(btnDel.getAttribute('data-idx'))];
+                    if (!emp) return;
+                    if (!confirm('Remover a empresa "' + emp.nome + '" e revogar os acessos dela?')) return;
+                    try {
+                        await Cfg.db.from('acessos_clientes').delete().eq('cnpj', emp.cnpj);
+                        const { error } = await Cfg.db.from('empresas').delete().eq('cnpj', emp.cnpj);
+                        if (error) throw error;
+                        Cfg.notify('Empresa removida da carteira.');
+                        await carregarEmpresas();
+                    } catch (err) {
+                        Cfg.notify('Erro ao remover empresa: ' + err.message, true);
+                    }
+                }
+            });
+
+            // Delegação: Equipe do Escritório (Editar e Remover)
+            document.getElementById('lista-equipe-prisma').addEventListener('click', async (e) => {
+                const btnEdit = e.target.closest('.btn-editar-analista');
+                if (btnEdit) {
+                    const c = state.equipe[Number(btnEdit.getAttribute('data-idx'))];
+                    if (!c) return;
+                    document.getElementById('analista-edit-id').value = c.id || '';
+                    document.getElementById('prisma-analista-nome').value = c.nome || '';
+                    document.getElementById('prisma-analista-email').value = c.email || '';
+                    document.getElementById('prisma-analista-cargo').value = c.cargo || '';
+                    document.getElementById('prisma-analista-clientes').value = c.clientes_alocados || 'Todos';
+                    document.getElementById('prisma-analista-status').value = c.status || 'Ativo';
+                    document.getElementById('titulo-modal-analista').textContent = 'Editar Profissional';
+                    abrirModal('modal-novo-analista');
+                    return;
+                }
+                const btnDel = e.target.closest('.btn-excluir-analista');
+                if (btnDel) {
+                    const c = state.equipe[Number(btnDel.getAttribute('data-idx'))];
+                    if (!c) return;
+                    if (!confirm('Remover ' + (c.nome || c.email) + ' da equipe do escritório?')) return;
+                    try {
+                        let query = Cfg.db.from('equipe_prisma').delete();
+                        query = c.id ? query.eq('id', c.id) : query.eq('email', c.email);
+                        const { error } = await query;
+                        if (error) throw error;
+                        Cfg.notify('Profissional removido.');
+                        await carregarEquipe();
+                    } catch (err) {
+                        Cfg.notify('Erro ao remover profissional: ' + err.message, true);
+                    }
+                }
+            });
+
+            // Acessos do Cliente
             document.getElementById('form-novo-acesso').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const cnpj = document.getElementById('acessos-cnpj').value;
@@ -1299,7 +1978,7 @@
                 e.target.value = '';
             });
 
-            // Parecer da Reforma Tributária
+            // Parecer Reforma 2027
             document.getElementById('tbody-negociacoes-admin').addEventListener('click', (e) => {
                 const btn = e.target.closest('.btn-responder-neg');
                 if (!btn) return;
