@@ -3,164 +3,923 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prisma OS — Acesso Seguro</title>
+    <title>Prisma Finance — Portal Contábil, Diagnosticador Fiscal & Reforma 2027</title>
+    <meta name="description" content="Plataforma completa para escritórios de contabilidade e seus clientes: gestão de documentos, diagnosticador de notas fiscais, matriz dos 27 Estados, chat integrado e mesa de negociações da Reforma Tributária 2027.">
     <link rel="icon" type="image/png" href="assets/prisma-brasao.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/prisma-brasao.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/prisma-brasao.png">
     <meta name="apple-mobile-web-app-title" content="Prisma OS">
     <meta name="application-name" content="Prisma OS">
     <link rel="manifest" href="manifest.json">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #030712;
             --bg-surface: #111827;
-            --bg-input: #1f2937;
+            --bg-card: #1f2937;
             --primary: #10b981;
+            --primary-soft: rgba(16, 185, 129, 0.14);
             --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.14);
+            --warning: #f59e0b;
             --danger: #ef4444;
             --text-main: #f9fafb;
             --text-muted: #9ca3af;
             --border: rgba(255, 255, 255, 0.08);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html { scroll-behavior: smooth; }
         body {
-            background: radial-gradient(circle at top, #0f172a 0%, var(--bg-dark) 65%);
+            background: var(--bg-dark);
             color: var(--text-main);
-            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .login-card {
-            width: 100%;
-            max-width: 440px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 36px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            justify-content: space-between;
+            height: 76px;
+            gap: 16px;
         }
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 24px;
+            text-decoration: none;
+            color: var(--text-main);
         }
         .brand img {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             object-fit: cover;
         }
-        .brand h1 { font-size: 1.35rem; font-weight: 800; }
-        .brand span { font-size: 0.78rem; color: var(--primary); font-weight: 700; display: block; }
-        .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.45; }
-        .field { margin-bottom: 16px; }
-        .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
-        .field input {
-            width: 100%;
-            padding: 13px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--bg-input);
-            color: var(--text-main);
-            font-size: 0.95rem;
-            outline: none;
+        .brand strong { font-size: 1.15rem; font-weight: 800; display: block; line-height: 1.1; }
+        .brand small { font-size: 0.72rem; color: var(--primary); font-weight: 700; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
         }
-        .field input:focus { border-color: var(--primary); }
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: var(--primary);
-            color: #022c22;
-            font-weight: 800;
-            font-size: 0.98rem;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: opacity 0.2s;
-        }
-        .btn-primary:hover { opacity: 0.92; }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-        .divider {
-            text-align: center;
-            margin: 20px 0 14px;
-            font-size: 0.8rem;
+        .nav-links a {
             color: var(--text-muted);
-        }
-        .link-admin {
-            display: block;
-            text-align: center;
-            padding: 11px;
-            border-radius: 10px;
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            color: #93c5fd;
             text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: #022c22; }
+        .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.2); }
+        .btn-lg { padding: 14px 24px; font-size: 0.96rem; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Hero */
+        .hero {
+            padding: 78px 0 64px;
+            background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.14), transparent 45%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.04rem;
+            margin-bottom: 28px;
+            max-width: 600px;
+        }
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stat strong { display: block; font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
+        .hero-stat span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Hero Preview Panel */
+        .preview-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+        .preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .preview-head strong { font-size: 0.95rem; }
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: #93c5fd;
+        }
+        .pill.green { background: var(--primary-soft); color: #6ee7b7; }
+        .pill.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+        .preview-row {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .preview-row:last-child { margin-bottom: 0; }
+        .preview-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .preview-row strong { font-size: 0.9rem; }
+        .preview-row p { font-size: 0.82rem; color: var(--text-muted); }
+
+        /* Sections */
+        .section { padding: 72px 0; border-top: 1px solid var(--border); }
+        .section-head {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 44px;
+        }
+        .section-head h2 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .section-head p { color: var(--text-muted); font-size: 0.98rem; }
+
+        /* Feature Grid */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .feature-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+        }
+        .feature-icon.blue { background: var(--accent-soft); }
+        .feature-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+        .feature-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
+        .check-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        .check-list li { font-size: 0.85rem; color: #d1d5db; display: flex; gap: 8px; align-items: flex-start; }
+        .check-list li::before { content: "✓"; color: var(--primary); font-weight: 800; flex-shrink: 0; }
+
+        /* Steps */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+        .step-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: #93c5fd;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+        .step-card h3 { font-size: 1rem; margin-bottom: 6px; }
+        .step-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+        /* Two Portals Comparison */
+        .portal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .portal-card.firm { border-top: 3px solid var(--accent); }
+        .portal-card.client { border-top: 3px solid var(--primary); }
+
+        /* Interactive Live Demo */
+        .demo-box {
+            background: var(--bg-surface);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+        }
+        .demo-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .demo-tab-btn {
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-muted);
             font-weight: 700;
             font-size: 0.86rem;
+            cursor: pointer;
         }
-        .link-admin:hover { background: rgba(59, 130, 246, 0.1); }
+        .demo-tab-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: #6ee7b7;
+        }
+        .demo-pane { display: none; }
+        .demo-pane.active { display: block; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+        .field label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+        .field input, .field select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .field input:focus, .field select:focus { border-color: var(--primary); }
+
+        .demo-output {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid var(--border);
+        }
+        .demo-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .demo-metric {
+            background: var(--bg-card);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        .demo-metric small { display: block; font-size: 0.74rem; color: var(--text-muted); }
+        .demo-metric strong { display: block; font-size: 1.15rem; margin-top: 4px; }
+
+        /* Pricing */
+        .plan-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+        .plan-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+        }
+        .plan-price { font-size: 2rem; font-weight: 800; margin: 14px 0 6px; }
+        .plan-price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+        .plan-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .plan-card .btn { margin-top: auto; width: 100%; }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+        .footer-links a:hover { color: var(--text-main); }
+
+        /* Login Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .modal-overlay.ativo { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        }
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
         .msg-box {
-            margin-top: 14px;
+            margin-top: 12px;
             padding: 10px 12px;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             display: none;
         }
         .msg-box.error { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: #fecaca; }
         .msg-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid var(--primary); color: #a7f3d0; }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero { padding: 48px 0 42px; }
+        }
     </style>
 </head>
 <body>
-    <main class="login-card">
-        <div class="brand">
-            <img src="assets/prisma-brasao.png" alt="Prisma OS" onerror="this.style.display='none'">
-            <div>
-                <h1>Prisma Finance</h1>
-                <span>Portal Contábil, Fiscal & Reforma 2027</span>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#topo" class="brand">
+                <img src="assets/prisma-brasao.png" alt="Prisma Finance" onerror="this.style.display='none'">
+                <div>
+                    <strong>Prisma Finance</strong>
+                    <small>Contabilidade, Fiscal &amp; Reforma 2027</small>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#recursos">O que o sistema faz</a>
+                <a href="#portais">Escritório &amp; Clientes</a>
+                <a href="#simulador">Simulador ao Vivo</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#planos">Planos</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="admin.html" class="btn btn-outline">Portal do Escritório</a>
+                <button type="button" class="btn btn-primary" data-open-login>Entrar</button>
             </div>
         </div>
-        <p class="subtitle">Entre com seu e-mail corporativo e senha para acessar suas documentações, diagnosticador de notas e mesa de negociações.</p>
+    </header>
 
-        <form id="login-form">
-            <div class="field">
-                <label for="login-email">E-mail de acesso</label>
-                <input type="email" id="login-email" required autocomplete="email" placeholder="voce@empresa.com.br">
-            </div>
-            <div class="field">
-                <label for="login-password">Senha</label>
-                <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
-            </div>
-            <button type="submit" id="btn-entrar" class="btn-primary">Entrar no Sistema</button>
-            <div id="login-msg" class="msg-box"></div>
-        </form>
+    <!-- HERO -->
+    <section id="topo" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow">🚀 Plataforma B2B2B para Escritórios de Contabilidade</div>
+                <h1>Seu escritório contrata uma vez e entrega <span>inteligência fiscal</span> para todos os seus clientes.</h1>
+                <p class="hero-desc">
+                    Unifique o portal de documentações da carteira, o <strong>Diagnosticador de Notas Fiscais</strong> com reconhecimento automático dos <strong>27 Estados</strong>, o canal direto de atendimento e a <strong>Mesa de Negociações da Reforma Tributária 2027</strong> em um só sistema.
+                </p>
 
-        <div class="divider">Acesso exclusivo da equipe contábil</div>
-        <a href="admin.html" class="link-admin">Ir para o Portal do Escritório (Admin)</a>
-    </main>
+                <div class="hero-ctas">
+                    <button type="button" class="btn btn-primary btn-lg" data-open-login>Acessar Portal do Cliente</button>
+                    <a href="admin.html" class="btn btn-accent btn-lg">Entrar como Escritório</a>
+                    <a href="#simulador" class="btn btn-outline btn-lg">Testar Simulador Grátis</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>27 UFs</strong>
+                        <span>Alíquotas internas, interestaduais e DIFAL</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>NF-e, NFC-e, CT-e e NFS-e</strong>
+                        <span>Leitura instantânea + cancelamentos</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>CBS / IBS 2027</strong>
+                        <span>Parecer oficial do contador por negociação</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-head">
+                    <strong>Fluxo Integrado em Tempo Real</strong>
+                    <span class="pill green">100% Web</span>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-row-top">
+                        <strong>🔍 Diagnosticador de Notas Fiscais</strong>
+                        <span class="pill">XML + Chave 44</span>
+                    </div>
+                    <p>Classifica Entrada, Saída e Devolução, barra notas canceladas e traduz mais de 16 tributos em português claro.</p>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-row-top">
+                        <strong>🗺️ Matriz Tributária dos 27 Estados</strong>
+                        <span class="pill warn">ICMS / DIFAL / FCP</span>
+                    </div>
+                    <p>Reconhece automaticamente origem e destino (4%, 7% ou 12% interestadual) e compara com a alíquota interna de cada Estado.</p>
+                </div>
+                <div class="preview-row">
+                    <div class="preview-row-top">
+                        <strong>⚖️ Mesa de Negociações Reforma 2027</strong>
+                        <span class="pill green">Cliente ↔ Contador</span>
+                    </div>
+                    <p>O empresário simula a compra antes de fechar e envia em 1 clique para receber o parecer oficial do escritório.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE O SISTEMA FAZ -->
+    <section id="recursos" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Tudo o que o Prisma Finance faz em um único ecossistema</h2>
+                <p>Projetado para eliminar planilhas soltas, WhatsApp desorganizado e erros tributários antes e depois de cada nota fiscal.</p>
+            </div>
+
+            <div class="grid-3">
+                <article class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Acesso Automático para Toda a Carteira</h3>
+                    <p>O escritório de contabilidade contrata o plano e todos os profissionais e empresas atendidas passam a operar dentro da plataforma.</p>
+                    <ul class="check-list">
+                        <li>Equipe contábil inteira no Portal do Escritório</li>
+                        <li>Cofre isolado por CNPJ para cada cliente</li>
+                        <li>Controle granular de acessos (Master, Financeiro, Compras)</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">🔍</div>
+                    <h3>Diagnosticador de Notas Fiscais (Raio-X)</h3>
+                    <p>Leitura local e imediata de XMLs com roteamento automático por CNPJ no portal do contador e visualização clara para o empresário.</p>
+                    <ul class="check-list">
+                        <li>NF-e (55), NFC-e (65), CT-e (57) e NFS-e</li>
+                        <li>Detecção automática de notas canceladas e denegadas</li>
+                        <li>Validador de Chave de 44 dígitos (Módulo 11 SEFAZ)</li>
+                        <li>Deduplicação por hash SHA-256 (nunca duplica nota)</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Reconhecimento Automático dos 27 Estados</h3>
+                    <p>O sistema identifica a UF de origem e de destino pelo XML, pela chave de acesso ou pelo cadastro das empresas.</p>
+                    <ul class="check-list">
+                        <li>Alíquota modal interna atualizada de todas as 27 UFs</li>
+                        <li>Cálculo interestadual automático (4%, 7% ou 12%)</li>
+                        <li>Estimativa de DIFAL, FCP/FECOEP e transição 2026–2033</li>
+                        <li>Alerta automático de divergência tributária na nota</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">⚖️</div>
+                    <h3>Mesa de Negociações — Reforma 2027</h3>
+                    <p>Antes de fechar compra ou precificar venda, o cliente simula o custo líquido real considerando créditos de CBS e IBS.</p>
+                    <ul class="check-list">
+                        <li>Compara fornecedor Simples Fechado vs. Híbrido/Real/Presumido</li>
+                        <li>Botão "Pedir Auxílio Oficial do Escritório" em 1 clique</li>
+                        <li>Parecer formal do contador: Aprovado, Renegociar ou Não Recomendado</li>
+                        <li>Sugestão de preço-alvo registrada no histórico</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Central de Contato &amp; Notas Internas</h3>
+                    <p>Chega de dúvidas perdidas no WhatsApp. Cada conversa nasce organizada por CNPJ, categoria e vinculada à nota ou negociação.</p>
+                    <ul class="check-list">
+                        <li>Canal direto entre cliente e equipe contábil</li>
+                        <li>Atalho "Tirar Dúvida" dentro de cada nota diagnosticada</li>
+                        <li>Notas internas visíveis exclusivamente para a equipe do escritório</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">🛡️</div>
+                    <h3>Auditoria, Governança &amp; Segurança</h3>
+                    <p>Arquitetura pensada para crescer de 50 para milhares de CNPJs com rastreabilidade total e proteção de dados corporativos.</p>
+                    <ul class="check-list">
+                        <li>Auditoria global de lançamentos com exclusão controlada</li>
+                        <li>Separação estrita entre área do contador e área do cliente</li>
+                        <li>Pronto para Progressive Web App (ícone no celular e desktop)</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOIS AMBIENTES -->
+    <section id="portais" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Dois ambientes conectados em tempo real</h2>
+                <p>Cada perfil enxerga exatamente o que precisa para trabalhar com agilidade e clareza.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="portal-card firm">
+                    <div>
+                        <span class="pill">Para a Contabilidade</span>
+                        <h3 style="font-size:1.35rem; margin-top:10px;">Portal do Escritório (Torre de Controle)</h3>
+                    </div>
+                    <p style="color:var(--text-muted); font-size:0.92rem;">
+                        Acesso completo para sócios, coordenadores e analistas operarem toda a carteira em um só painel.
+                    </p>
+                    <ul class="check-list">
+                        <li>Torre de Controle com volume auditado, impostos e pendências</li>
+                        <li>Cadastro de empresas com UF, regime tributário e gestão de logins</li>
+                        <li>Gestão da equipe de profissionais do escritório</li>
+                        <li>Diagnosticador em Lote: arraste XMLs misturados e o sistema separa por CNPJ</li>
+                        <li>Fila de pareceres da Reforma Tributária 2027 com notificação automática</li>
+                        <li>Central de chamados com alternância rápida entre clientes e notas internas</li>
+                    </ul>
+                    <div style="margin-top:8px;">
+                        <a href="admin.html" class="btn btn-accent">Acessar Portal do Escritório →</a>
+                    </div>
+                </div>
+
+                <div class="portal-card client">
+                    <div>
+                        <span class="pill green">Para as Empresas Atendidas</span>
+                        <h3 style="font-size:1.35rem; margin-top:10px;">Portal do Cliente (Cofre da Empresa)</h3>
+                    </div>
+                    <p style="color:var(--text-muted); font-size:0.92rem;">
+                        Experiência simples e transparente para o empresário, financeiro e compras acompanharem tudo do próprio CNPJ.
+                    </p>
+                    <ul class="check-list">
+                        <li>Visão executiva com gráficos mensais, impostos e créditos CBS/IBS</li>
+                        <li>Acompanhamento de todas as documentações e notas da empresa</li>
+                        <li>Diagnosticador individual de XML e validador de chave de 44 dígitos</li>
+                        <li>Simulador de negociações da Reforma 2027 com regras dos 27 Estados</li>
+                        <li>Envio de pedidos de auxílio e leitura dos pareceres oficiais do contador</li>
+                        <li>Chat direto com o escritório organizado por assunto</li>
+                    </ul>
+                    <div style="margin-top:8px;">
+                        <button type="button" class="btn btn-primary" data-open-login>Acessar Portal do Cliente →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR AO VIVO (USANDO OS MÓDULOS REAIS DO SISTEMA) -->
+    <section id="simulador" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Teste agora o motor tributário do Prisma Finance</h2>
+                <p>Experimente ao vivo o cálculo automático dos 27 Estados + Reforma 2027 ou valide uma chave de nota fiscal de 44 dígitos.</p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-tabs">
+                    <button type="button" class="demo-tab-btn active" data-demo-tab="estados">🗺️ Simulador Estadual + Reforma 2027</button>
+                    <button type="button" class="demo-tab-btn" data-demo-tab="chave">🔑 Validador de Chave SEFAZ (44 dígitos)</button>
+                </div>
+
+                <!-- PANE 1: SIMULADOR ESTADUAL -->
+                <div id="demo-pane-estados" class="demo-pane active">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="demo-uf-orig">Estado do Fornecedor (Origem)</label>
+                            <select id="demo-uf-orig"></select>
+                        </div>
+                        <div class="field">
+                            <label for="demo-uf-dest">Estado da Sua Empresa (Destino)</label>
+                            <select id="demo-uf-dest"></select>
+                        </div>
+                        <div class="field">
+                            <label for="demo-regime-forn">Regime do Fornecedor</label>
+                            <select id="demo-regime-forn">
+                                <option value="lucro_real">Lucro Real / Presumido</option>
+                                <option value="simples_hibrido">Simples Nacional Híbrido</option>
+                                <option value="simples_fechado">Simples Nacional Fechado</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="demo-valor">Valor da Negociação (R$)</label>
+                            <input type="number" id="demo-valor" value="10000" min="1" step="100">
+                        </div>
+                    </div>
+                    <div id="demo-estados-output" class="demo-output"></div>
+                </div>
+
+                <!-- PANE 2: VALIDADOR DE CHAVE 44 -->
+                <div id="demo-pane-chave" class="demo-pane">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+                        <div class="field" style="flex:1; min-width:260px;">
+                            <label for="demo-input-chave">Chave de Acesso da NF-e / NFC-e / CT-e (44 dígitos)</label>
+                            <input type="text" id="demo-input-chave" maxlength="55" placeholder="Cole aqui os 44 números da nota fiscal">
+                        </div>
+                        <button type="button" class="btn btn-primary" id="btn-demo-chave">Validar Chave</button>
+                    </div>
+                    <div id="demo-chave-output" class="demo-output" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Como funciona na prática em 4 passos</h2>
+                <p>Da contratação do escritório até a tomada de decisão mais segura do empresário.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>O Escritório ativa a plataforma</h3>
+                    <p>A contabilidade cadastra sua equipe e importa sua carteira de clientes com UF e regime tributário.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Clientes herdam acesso imediato</h3>
+                    <p>Cada empresa recebe seus logins isolados para acompanhar documentações e notas em tempo real.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Notas e negociações entram no radar</h3>
+                    <p>XMLs são diagnosticados com regras estaduais e o cliente solicita auxílio antes de fechar compras na Reforma 2027.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>Parecer oficial e histórico salvo</h3>
+                    <p>O contador responde no próprio sistema com decisão técnica e preço-alvo, valorizando a consultoria do escritório.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS PARA ESCRITÓRIOS -->
+    <section id="planos" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Planos por porte de escritório</h2>
+                <p>Uma assinatura única para a contabilidade — toda a equipe e todos os clientes da faixa inclusos.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="plan-card">
+                    <span class="pill">Starter</span>
+                    <div class="plan-price">Até 50 <span>CNPJs ativos</span></div>
+                    <p class="plan-desc">Ideal para escritórios em expansão que querem profissionalizar o relacionamento e a consultoria fiscal.</p>
+                    <ul class="check-list" style="margin-bottom:22px;">
+                        <li>Equipe ilimitada do escritório</li>
+                        <li>Portal do Cliente para até 50 empresas</li>
+                        <li>Diagnosticador Fiscal + 27 Estados</li>
+                        <li>Mesa de Negociações Reforma 2027 + Chat</li>
+                    </ul>
+                    <a href="admin.html" class="btn btn-outline">Começar no Starter</a>
+                </div>
+
+                <div class="plan-card featured">
+                    <span class="pill green">Mais Escolhido • Growth</span>
+                    <div class="plan-price">Até 150 <span>CNPJs ativos</span></div>
+                    <p class="plan-desc">Para escritórios consolidados que querem escalar atendimento consultivo e auditoria em lote.</p>
+                    <ul class="check-list" style="margin-bottom:22px;">
+                        <li>Tudo do plano Starter</li>
+                        <li>Portal do Cliente para até 150 empresas</li>
+                        <li>Diagnosticador em lote com roteamento automático</li>
+                        <li>Notas internas da equipe e histórico completo</li>
+                    </ul>
+                    <a href="admin.html" class="btn btn-primary">Começar no Growth</a>
+                </div>
+
+                <div class="plan-card">
+                    <span class="pill">Scale / Enterprise</span>
+                    <div class="plan-price">500+ <span>CNPJs ativos</span></div>
+                    <p class="plan-desc">Operação de alto volume com personalização de marca do escritório e suporte dedicado.</p>
+                    <ul class="check-list" style="margin-bottom:22px;">
+                        <li>Tudo do plano Growth</li>
+                        <li>Personalização visual do escritório</li>
+                        <li>Integrações fiscais dedicadas (SEFAZ / Open Finance)</li>
+                        <li>Implantação assistida da carteira</li>
+                    </ul>
+                    <a href="admin.html" class="btn btn-outline">Falar com Especialista</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <strong style="color:var(--text-main);">Prisma Finance</strong> — Plataforma B2B2B de Inteligência Fiscal, Documentação e Reforma Tributária 2027.
+            </div>
+            <div class="footer-links">
+                <a href="#recursos">Recursos</a>
+                <a href="#simulador">Simulador</a>
+                <a href="admin.html">Portal do Escritório</a>
+                <a href="#" data-open-login>Portal do Cliente</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE LOGIN UNIFICADO -->
+    <div id="modal-login" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 style="font-size:1.3rem;">Entrar no Prisma Finance</h2>
+                    <p style="color:var(--text-muted); font-size:0.84rem;">Identificamos automaticamente se seu acesso é de Escritório ou Cliente.</p>
+                </div>
+                <button type="button" class="modal-close" id="btn-fechar-login" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="login-form" style="margin-top:16px;">
+                <div class="field" style="margin-bottom:14px;">
+                    <label for="login-email">E-mail corporativo</label>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="voce@empresa.com.br">
+                </div>
+                <div class="field" style="margin-bottom:18px;">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <button type="submit" id="btn-entrar" class="btn btn-primary" style="width:100%; padding:13px;">Entrar no Sistema</button>
+                <div id="login-msg" class="msg-box"></div>
+            </form>
+
+            <div style="text-align:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+                <a href="admin.html" style="color:#93c5fd; font-size:0.84rem; font-weight:700; text-decoration:none;">Acesso direto ao Portal do Escritório →</a>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
+    <script src="js/matriz-estados.js"></script>
+    <script src="js/diagnosticador-fiscal.js"></script>
     <script>
         (function () {
             'use strict';
 
-            const form = document.getElementById('login-form');
-            const btn = document.getElementById('btn-entrar');
+            const Cfg = window.PrismaConfig;
+            const Matriz = window.PrismaMatrizEstados;
+            const Diag = window.PrismaDiagnosticador;
+
+            // --- MODAL DE LOGIN ---
+            const modalLogin = document.getElementById('modal-login');
+            const formLogin = document.getElementById('login-form');
+            const btnEntrar = document.getElementById('btn-entrar');
             const msgBox = document.getElementById('login-msg');
+
+            function abrirLogin() {
+                modalLogin.classList.add('ativo');
+                modalLogin.setAttribute('aria-hidden', 'false');
+                const inputEmail = document.getElementById('login-email');
+                if (inputEmail) setTimeout(() => inputEmail.focus(), 100);
+            }
+
+            function fecharLogin() {
+                modalLogin.classList.remove('ativo');
+                modalLogin.setAttribute('aria-hidden', 'true');
+            }
 
             function showMsg(text, isError) {
                 msgBox.textContent = text;
                 msgBox.className = 'msg-box ' + (isError ? 'error' : 'ok');
             }
 
+            document.querySelectorAll('[data-open-login]').forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    abrirLogin();
+                });
+            });
+
+            document.getElementById('btn-fechar-login').addEventListener('click', fecharLogin);
+            modalLogin.addEventListener('click', (e) => {
+                if (e.target === modalLogin) fecharLogin();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') fecharLogin();
+            });
+
             async function redirecionarUsuario(email) {
-                const db = window.PrismaConfig.db;
+                const db = Cfg.db;
                 const emailNorm = String(email || '').trim().toLowerCase();
 
-                // 1. Verifica se é membro do escritório de contabilidade
                 const { data: membroEquipe } = await db
                     .from('equipe_prisma')
                     .select('*')
@@ -175,7 +934,6 @@
                     return;
                 }
 
-                // 2. Verifica se é cliente vinculado a uma empresa
                 const { data: acessoCliente } = await db
                     .from('acessos_clientes')
                     .select('*')
@@ -192,27 +950,26 @@
                     return;
                 }
 
-                // 3. Fallback: se autenticou no Supabase mas ainda não tem linha em acessos_clientes, encaminha ao painel admin se for dono
                 localStorage.setItem('emailLogado', emailNorm);
                 window.location.href = 'admin.html';
             }
 
-            form.addEventListener('submit', async (e) => {
+            formLogin.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const email = document.getElementById('login-email').value.trim().toLowerCase();
                 const password = document.getElementById('login-password').value;
 
-                if (!window.PrismaConfig || !window.PrismaConfig.db) {
+                if (!Cfg || !Cfg.db) {
                     showMsg('Falha ao conectar com a nuvem. Recarregue a página.', true);
                     return;
                 }
 
-                btn.disabled = true;
-                btn.textContent = 'Autenticando...';
+                btnEntrar.disabled = true;
+                btnEntrar.textContent = 'Autenticando...';
                 msgBox.className = 'msg-box';
 
                 try {
-                    const { data, error } = await window.PrismaConfig.db.auth.signInWithPassword({
+                    const { data, error } = await Cfg.db.auth.signInWithPassword({
                         email: email,
                         password: password
                     });
@@ -221,8 +978,92 @@
                     await redirecionarUsuario(data.user ? data.user.email : email);
                 } catch (err) {
                     showMsg('E-mail ou senha inválidos. Verifique suas credenciais.', true);
-                    btn.disabled = false;
-                    btn.textContent = 'Entrar no Sistema';
+                    btnEntrar.disabled = false;
+                    btnEntrar.textContent = 'Entrar no Sistema';
+                }
+            });
+
+            // --- SIMULADOR INTERATIVO NA PÁGINA INICIAL ---
+            document.querySelectorAll('[data-demo-tab]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    const target = e.currentTarget.getAttribute('data-demo-tab');
+                    document.querySelectorAll('[data-demo-tab]').forEach((b) => {
+                        b.classList.toggle('active', b === e.currentTarget);
+                    });
+                    document.querySelectorAll('.demo-pane').forEach((p) => {
+                        p.classList.toggle('active', p.id === 'demo-pane-' + target);
+                    });
+                });
+            });
+
+            function atualizarSimuladorEstados() {
+                if (!Matriz || !Cfg) return;
+                const ufOrig = document.getElementById('demo-uf-orig').value || 'SP';
+                const ufDest = document.getElementById('demo-uf-dest').value || 'RN';
+                const regForn = document.getElementById('demo-regime-forn').value;
+                const valor = Math.max(0, parseFloat(document.getElementById('demo-valor').value) || 0);
+
+                const regraUf = Matriz.calcularRegraEstadual({
+                    ufOrigem: ufOrig,
+                    ufDestino: ufDest,
+                    produtoImportado: false,
+                    anoReferencia: 2027
+                });
+
+                const regraRef = Matriz.taxaCreditoReformaPorRegime(regForn, 'lucro_presumido', 2027);
+                const difalFcpVal = valor * (regraUf.difal + regraUf.fcp);
+                const creditoVal = valor * regraRef.taxaAproveitavel;
+                const custoLiquido = Math.max(0, valor + difalFcpVal - creditoVal);
+
+                const out = document.getElementById('demo-estados-output');
+                out.innerHTML =
+                    '<div style="font-size:0.88rem; color:#d1d5db;"><strong>' + Cfg.escapeHtml(regraUf.resumo) + '</strong></div>' +
+                    '<div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">' + Cfg.escapeHtml(regraRef.motivo) + '</div>' +
+                    '<div class="demo-metrics">' +
+                        '<div class="demo-metric"><small>ICMS Aplicado</small><strong>' + Cfg.escapeHtml(Cfg.fmtPct(regraUf.icmsAplicado * 100, 1)) + '</strong></div>' +
+                        '<div class="demo-metric"><small>DIFAL + FCP (' + Cfg.escapeHtml(ufDest) + ')</small><strong style="color:var(--warning);">' + Cfg.escapeHtml(Cfg.fmtBRL(difalFcpVal)) + '</strong></div>' +
+                        '<div class="demo-metric"><small>Crédito CBS/IBS (2027)</small><strong style="color:var(--accent);">-' + Cfg.escapeHtml(Cfg.fmtBRL(creditoVal)) + '</strong></div>' +
+                        '<div class="demo-metric"><small>Custo Líquido Estimado</small><strong style="color:var(--primary);">' + Cfg.escapeHtml(Cfg.fmtBRL(custoLiquido)) + '</strong></div>' +
+                    '</div>';
+            }
+
+            document.getElementById('btn-demo-chave').addEventListener('click', () => {
+                if (!Diag || !Cfg) return;
+                const raw = document.getElementById('demo-input-chave').value;
+                const res = Diag.validarChave44(raw);
+                const out = document.getElementById('demo-chave-output');
+                out.style.display = 'block';
+
+                if (!res.valida) {
+                    out.innerHTML = '<div style="color:#fca5a5; font-weight:700;">⚠️ ' + Cfg.escapeHtml(res.erro) + '</div>';
+                    return;
+                }
+
+                const est = Matriz ? Matriz.porUf(res.ufOrigem) : null;
+                const icmsTxt = est ? (' • ICMS Interno Modal: ' + (est.icmsInterno * 100).toFixed(1) + '%') : '';
+                out.innerHTML =
+                    '<div style="color:#6ee7b7; font-weight:800; margin-bottom:6px;">✅ Chave Oficial Válida (Módulo 11 SEFAZ)</div>' +
+                    '<div style="font-size:0.88rem; color:#d1d5db;">' +
+                        'Estado Emissor: <strong>' + Cfg.escapeHtml(res.ufOrigem + ' — ' + res.nomeEstado) + '</strong>' + Cfg.escapeHtml(icmsTxt) + '<br>' +
+                        'Modelo: <strong>' + Cfg.escapeHtml(res.modeloLabel) + '</strong> • Nº ' + Cfg.escapeHtml(res.numero) + ' (Série ' + Cfg.escapeHtml(res.serie) + ') • Competência ' + Cfg.escapeHtml(res.competencia) + '<br>' +
+                        'CNPJ Emitente: ' + Cfg.escapeHtml(Cfg.formatCnpjCpf(res.cnpjEmitente)) +
+                    '</div>';
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                if (Matriz) {
+                    Matriz.popularSelectEstados(document.getElementById('demo-uf-orig'), 'SP');
+                    Matriz.popularSelectEstados(document.getElementById('demo-uf-dest'), 'RN');
+                    ['demo-uf-orig', 'demo-uf-dest', 'demo-regime-forn', 'demo-valor'].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (el) el.addEventListener('change', atualizarSimuladorEstados);
+                        if (el) el.addEventListener('input', atualizarSimuladorEstados);
+                    });
+                    atualizarSimuladorEstados();
+                }
+
+                if (window.location.search.includes('login=1')) {
+                    abrirLogin();
                 }
             });
         })();
